@@ -106,6 +106,87 @@ final class InventoryStore: ObservableObject {
         }
     }
 
+    // MARK: GitHub sync
+
+    /// Files synced from GitHub are checked again on scans, at most this often.
+    private let syncInterval: TimeInterval = 5 * 60
+
+    var hasRemoteSources: Bool { sources.contains { $0.remote != nil } }
+
+    /// Adds files from a GitHub repository as synced sources. Returns error lines for files that could not be added.
+    func addFromGitHub(_ repo: RepoRef, branch: String, paths: [String]) async -> [String] {
+        let client = GitHubClient(token: GitHubToken.load())
+        var errors: [String] = []
+        var added = 0
+        for path in paths {
+            var ref = RemoteRef(owner: repo.owner, repo: repo.repo, branch: branch, path: path)
+            do {
+                guard case .changed(let data, let etag) = try await client.file(ref) else { continue }
+                let (format, packages) = try InventoryParser.parse(data, filename: path)
+                ref.etag = etag
+                ref.lastSync = Date()
+                sources.removeAll { $0.remote?.repoName == ref.repoName && $0.remote?.path == path }
+                sources.append(InventorySource(name: Self.displayName(ref), format: format, importedAt: Date(), packages: packages, remote: ref))
+                added += 1
+            } catch {
+                errors.append("\(path): \(error.localizedDescription)")
+                if case GitHubClient.Failure.rateLimited = error { break }
+            }
+        }
+        if added > 0 {
+            saveSources()
+            rebuildFindings()
+            while isScanning { try? await Task.sleep(for: .milliseconds(300)) }
+            await scan(force: true, notify: false)
+        }
+        return errors
+    }
+
+    static func displayName(_ ref: RemoteRef) -> String { "\(ref.repo)/\(ref.path)" }
+
+    /// Re-downloads synced files that changed on GitHub. Unchanged files cost no rate limit thanks to ETags.
+    func syncRemote(force: Bool = false) async {
+        let due = sources.indices.filter { i in
+            guard let r = sources[i].remote else { return false }
+            return force || r.lastSync.map { Date().timeIntervalSince($0) >= syncInterval } ?? true
+        }
+        guard !due.isEmpty else { return }
+        let client = GitHubClient(token: GitHubToken.load())
+        var changed = false
+        for i in due {
+            guard var ref = sources[i].remote else { continue }
+            do {
+                switch try await client.file(ref) {
+                case .unchanged:
+                    break
+                case .changed(let data, let etag):
+                    let (format, packages) = try InventoryParser.parse(data, filename: ref.path)
+                    if packages != sources[i].packages {
+                        sources[i].packages = packages
+                        sources[i].importedAt = Date()
+                    }
+                    sources[i].format = format
+                    ref.etag = etag
+                }
+                ref.lastSync = Date()
+                ref.lastError = nil
+            } catch {
+                ref.lastError = error.localizedDescription
+                if case GitHubClient.Failure.rateLimited = error {
+                    sources[i].remote = ref
+                    changed = true
+                    break
+                }
+            }
+            sources[i].remote = ref
+            changed = true
+        }
+        if changed {
+            saveSources()
+            rebuildFindings()
+        }
+    }
+
     func remove(_ source: InventorySource) {
         sources.removeAll { $0.id == source.id }
         saveSources()
@@ -127,6 +208,7 @@ final class InventoryStore: ObservableObject {
         isScanning = true
         defer { isScanning = false }
 
+        await syncRemote(force: force)
         let packages = Array(Set(sources.flatMap(\.packages)))
         var errors: [String] = []
         let result: [String: [OSVClient.Hit]]

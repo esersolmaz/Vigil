@@ -6,6 +6,7 @@ struct InventoryView: View {
     @EnvironmentObject var inventory: InventoryStore
     @EnvironmentObject var triage: TriageStore
     @State private var importing = false
+    @State private var addingGitHub = false
     @State private var importError: String?
 
     var body: some View {
@@ -53,6 +54,7 @@ struct InventoryView: View {
                         }
                         .onDelete { offsets in offsets.map { inventory.sources[$0] }.forEach(inventory.remove) }
                         Button { importing = true } label: { Label("Import a file", systemImage: "plus") }
+                        Button { addingGitHub = true } label: { Label("Add from GitHub", systemImage: "arrow.triangle.branch") }
                     } header: { Text("Sources") } footer: {
                         PrivacyNote()
                     }
@@ -66,6 +68,7 @@ struct InventoryView: View {
                         Text("Import a lockfile or SBOM to see which of your dependencies have known vulnerabilities.")
                     } actions: {
                         Button("Import a file") { importing = true }.buttonStyle(.glassProminent)
+                        Button("Add from GitHub") { addingGitHub = true }.buttonStyle(.glass)
                         Button("Try a sample") { inventory.addSample() }.buttonStyle(.glass)
                         Text("Supported: package-lock.json, package.json, requirements.txt, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, CycloneDX and SPDX JSON.")
                             .font(.caption).foregroundStyle(.secondary).padding(.top, 8)
@@ -82,10 +85,14 @@ struct InventoryView: View {
             .toolbar {
                 if inventory.isScanning { ToolbarItem { ProgressView() } }
                 ToolbarItem {
-                    Button { importing = true } label: { Image(systemName: "plus") }
-                        .accessibilityLabel("Import a file")
+                    Menu {
+                        Button { importing = true } label: { Label("Import a file", systemImage: "doc.badge.plus") }
+                        Button { addingGitHub = true } label: { Label("Add from GitHub", systemImage: "arrow.triangle.branch") }
+                    } label: { Image(systemName: "plus") }
+                        .accessibilityLabel("Add a source")
                 }
             }
+            .sheet(isPresented: $addingGitHub) { GitHubImportView() }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
                 Task { await handleImport(result) }
             }
@@ -167,12 +174,13 @@ struct SourceRow: View {
         let openIDs = Set(triage.open(inventory.findings).flatMap { $0.packages.map(\.package.id) })
         let vulnerable = source.packages.filter { openIDs.contains($0.id) }.count
         HStack(spacing: 12) {
-            Image(systemName: source.format == .sample ? "sparkles" : "doc.text")
+            Image(systemName: source.remote != nil ? "arrow.triangle.branch" : source.format == .sample ? "sparkles" : "doc.text")
                 .frame(width: 32, height: 32)
                 .background(.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 9))
             VStack(alignment: .leading, spacing: 2) {
                 Text(source.name).font(.subheadline.weight(.semibold)).lineLimit(1)
                 Text("\(source.format.title) · \(source.packages.count) packages").font(.caption).foregroundStyle(.secondary)
+                if let remote = source.remote { RemoteStatus(remote: remote) }
             }
             Spacer()
             if vulnerable > 0 {
@@ -312,11 +320,18 @@ struct FindingDetailView: View {
 struct SourceDetailView: View {
     @EnvironmentObject var inventory: InventoryStore
     @Environment(\.dismiss) private var dismiss
-    let source: InventorySource
+    let initial: InventorySource
     @State private var query = ""
     @State private var confirmRemove = false
+    @State private var syncing = false
+
+    init(source: InventorySource) { initial = source }
+
+    /// The current copy, so a sync that happens while this screen is open shows up.
+    private var source: InventorySource { inventory.sources.first { $0.id == initial.id } ?? initial }
 
     var body: some View {
+        let source = source
         let vulnerableIDs = inventory.vulnerablePackageIDs
         let q = query.trimmingCharacters(in: .whitespaces)
         let packages = source.packages.filter { q.isEmpty || $0.name.localizedCaseInsensitiveContains(q) }
@@ -325,10 +340,35 @@ struct SourceDetailView: View {
             Section {
                 LabeledContent("Format", value: source.format.title)
                 LabeledContent("Packages", value: "\(source.packages.count)")
-                LabeledContent("Imported", value: source.importedAt.formatted(date: .abbreviated, time: .shortened))
+                LabeledContent(source.remote == nil ? "Imported" : "Last changed", value: source.importedAt.formatted(date: .abbreviated, time: .shortened))
             } footer: {
                 if source.format.isApproximate {
                     Text("package.json lists version ranges, so the lowest allowed version is checked. Import package-lock.json for exact results.")
+                }
+            }
+            if let remote = source.remote {
+                Section {
+                    LabeledContent("Repository", value: remote.repoName)
+                    LabeledContent("Branch", value: remote.branch)
+                    LabeledContent("Path", value: remote.path)
+                    RemoteStatus(remote: remote)
+                    Button {
+                        Task {
+                            syncing = true
+                            await inventory.syncRemote(force: true)
+                            await inventory.scan(force: true, notify: false)
+                            syncing = false
+                        }
+                    } label: {
+                        HStack {
+                            Label("Sync now", systemImage: "arrow.clockwise")
+                            if syncing { Spacer(); ProgressView() }
+                        }
+                    }
+                    .disabled(syncing)
+                    if let url = remote.webURL { Link(destination: url) { Label("Open on GitHub", systemImage: "safari") } }
+                } header: { Text("GitHub") } footer: {
+                    Text("Checked again on every refresh; unchanged files are not downloaded again.")
                 }
             }
             if !vulnerable.isEmpty {

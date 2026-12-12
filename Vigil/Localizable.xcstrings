@@ -77,6 +77,9 @@
         }
       }
     },
+    "%@/%@ · %@": {
+      "shouldTranslate": false
+    },
     "%@: %lld new CVEs": {
       "localizations": {
         "tr": {
@@ -343,12 +346,42 @@
         }
       }
     },
+    "Add %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ekle"
+          }
+        }
+      }
+    },
+    "Add a source": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak ekle"
+          }
+        }
+      }
+    },
     "Add a word": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kelime ekle"
+          }
+        }
+      }
+    },
+    "Add from GitHub": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub’dan ekle"
           }
         }
       }
@@ -526,6 +559,16 @@
         }
       }
     },
+    "Branch": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dal"
+          }
+        }
+      }
+    },
     "CISA KEV – actively exploited": {
       "localizations": {
         "tr": {
@@ -585,6 +628,16 @@
         }
       }
     },
+    "Cancel": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
     "Check now": {
       "localizations": {
         "tr": {
@@ -601,6 +654,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ kontrol edildi"
+          }
+        }
+      }
+    },
+    "Checked again on every refresh; unchanged files are not downloaded again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her yenilemede yeniden kontrol edilir; değişmeyen dosyalar tekrar indirilmez."
           }
         }
       }
@@ -651,6 +714,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapatılan kayıtlar listelerde gizlenir ve paneldeki sayılara dahil edilmez."
+          }
+        }
+      }
+    },
+    "Create a fine-grained token on GitHub with read-only access to Contents for the repositories you want. It is stored only in this iPhone's Keychain and sent only to api.github.com.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub’da, istediğin depolar için Contents iznine yalnızca okuma erişimi olan ince ayarlı (fine-grained) bir token oluştur. Token yalnızca bu iPhone’un Anahtar Zinciri’nde saklanır ve yalnızca api.github.com’a gönderilir."
           }
         }
       }
@@ -858,6 +931,16 @@
         }
       }
     },
+    "Find inventory files": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envanter dosyalarını bul"
+          }
+        }
+      }
+    },
     "Fixed": {
       "localizations": {
         "tr": {
@@ -908,12 +991,65 @@
         }
       }
     },
+    "GitHub": {
+      "shouldTranslate": false
+    },
     "GitHub advisory": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "GitHub güvenlik duyurusu"
+          }
+        }
+      }
+    },
+    "GitHub rejected the token. Check that it is valid and can read this repository.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub token’ı reddetti. Geçerli olduğunu ve bu depoyu okuyabildiğini kontrol et."
+          }
+        }
+      }
+    },
+    "GitHub returned an error (%lld).": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub bir hata döndürdü (%lld)."
+          }
+        }
+      }
+    },
+    "GitHub token": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub token’ı"
+          }
+        }
+      }
+    },
+    "GitHub's hourly request limit was reached. Try again after %@, or add a token for a higher limit.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub’ın saatlik istek sınırına ulaşıldı. %@ sonrasında tekrar dene ya da daha yüksek sınır için bir token ekle."
+          }
+        }
+      }
+    },
+    "GitHub's hourly request limit was reached. Try again later, or add a token for a higher limit.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub’ın saatlik istek sınırına ulaşıldı. Daha sonra tekrar dene ya da daha yüksek sınır için bir token ekle."
           }
         }
       }
@@ -1104,6 +1240,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biliniyor"
+          }
+        }
+      }
+    },
+    "Last changed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son değişiklik"
           }
         }
       }
@@ -1408,6 +1554,16 @@
         }
       }
     },
+    "No supported files were found in this branch.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dalda desteklenen dosya bulunamadı."
+          }
+        }
+      }
+    },
     "None": {
       "localizations": {
         "tr": {
@@ -1464,6 +1620,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz puanlanmadı"
+          }
+        }
+      }
+    },
+    "Not set": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlanmadı"
           }
         }
       }
@@ -1548,6 +1714,16 @@
         }
       }
     },
+    "Open on GitHub": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub’da aç"
+          }
+        }
+      }
+    },
     "Opens the list": {
       "localizations": {
         "tr": {
@@ -1574,6 +1750,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paket"
+          }
+        }
+      }
+    },
+    "Paste your token": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token’ını yapıştır"
+          }
+        }
+      }
+    },
+    "Path": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yol"
           }
         }
       }
@@ -1634,6 +1830,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son verilerde görülen ürünler"
+          }
+        }
+      }
+    },
+    "Public repositories need no token. A token is needed for private repositories and raises the hourly limit.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herkese açık depolar için token gerekmez. Özel depolar için token gerekir; token saatlik sınırı da yükseltir."
           }
         }
       }
@@ -1748,12 +1954,62 @@
         }
       }
     },
+    "Remove token": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token’ı kaldır"
+          }
+        }
+      }
+    },
     "Reopen": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yeniden aç"
+          }
+        }
+      }
+    },
+    "Replace the saved token": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı token’ı değiştir"
+          }
+        }
+      }
+    },
+    "Repository": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depo"
+          }
+        }
+      }
+    },
+    "Repository or file not found. For a private repository, add a GitHub token.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depo veya dosya bulunamadı. Özel bir depoysa GitHub token’ı ekle."
+          }
+        }
+      }
+    },
+    "Repository root": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depo kökü"
           }
         }
       }
@@ -1774,6 +2030,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Örnek envanter"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı"
           }
         }
       }
@@ -2018,6 +2294,26 @@
         }
       }
     },
+    "Sync now": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi eşitle"
+          }
+        }
+      }
+    },
+    "Synced %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eşitlendi"
+          }
+        }
+      }
+    },
     "Tap a day for details.": {
       "localizations": {
         "tr": {
@@ -2241,6 +2537,16 @@
     "Vigil": {
       "shouldTranslate": false
     },
+    "Vigil looks for lockfiles, requirements.txt, go.mod, Package.resolved and SBOMs in the repository and checks them again on every refresh.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil depoda lockfile, requirements.txt, go.mod, Package.resolved ve SBOM dosyalarını arar ve her yenilemede yeniden kontrol eder."
+          }
+        }
+      }
+    },
     "Vulnerabilities": {
       "localizations": {
         "tr": {
@@ -2430,6 +2736,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "istismar edilmiş olabilir"
+          }
+        }
+      }
+    },
+    "owner/repository or GitHub link": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sahip/depo ya da GitHub bağlantısı"
           }
         }
       }

@@ -75,6 +75,8 @@ struct InventorySource: Codable, Hashable, Identifiable {
     var format: InventoryFormat
     var importedAt: Date
     var packages: [InventoryPackage]
+    /// Set for files synced from GitHub; nil for imported files.
+    var remote: RemoteRef?
 }
 
 // MARK: Parsing

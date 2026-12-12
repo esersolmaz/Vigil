@@ -37,11 +37,12 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 - **Product matching** — follow vendors/products (e.g. *Apple iOS*, *Google Chrome*, *Microsoft Windows*). Matching uses the CNA-reported affected products, NVD CPE data and KEV — not fragile keyword search. Bursts for one product are grouped into a single notification.
 - **Dependency inventory** — import a lockfile or SBOM (`package-lock.json`, `requirements.txt`, `go.mod`, `Gemfile.lock`, `Cargo.lock`, `composer.lock`, `Package.resolved`, CycloneDX or SPDX JSON) and Vigil checks every package version against [OSV.dev](https://osv.dev). You see which packages are vulnerable, the fixed version to upgrade to, and whether the bug is in CISA KEV or has a high EPSS score. New advisories for your packages trigger a notification.
 - **Plain-language explanations** — on iPhones with Apple Intelligence, tap *Explain in plain language* to get a short summary of what a vulnerability lets an attacker do, who is affected and what to do, in the app's language. It runs entirely on the device with Apple's on-device model; nothing is sent to a server.
+- **GitHub sync** — add a repository (`owner/repo` or a link); Vigil finds its lockfiles, manifests and SBOMs and checks them again on every refresh. Unchanged files are not downloaded again (ETag). Public repositories need no token; for private ones, a fine-grained read-only token is stored in the device Keychain and sent only to api.github.com.
 - **Widgets** — a lock screen widget (circular, inline, rectangular) with your status shield and open count, and home screen widgets for your status and the newest actively exploited vulnerabilities with the iOS update state. Tapping opens the matching screen.
 - **Daily digest** — optional: matches for your products and keywords and non-critical inventory advisories arrive together at a time you pick; KEV, critical entries and Apple updates are still notified right away.
 - **Triage** — mark a vulnerability as *fixed* or *not affecting you*, or snooze it for 7 or 30 days with a reminder. Closed items drop out of the lists and dashboard counts; swipe a row or use the status section on the detail screen.
 - **Apple security updates** — tracks Apple's security releases, shows fixed CVE counts and "may have been exploited" notes, and warns when your iOS version is behind.
-- **Private by design** — no account, no backend, no analytics, no third-party SDKs. Everything is fetched from public feeds and stored on the device. The only data that leaves the phone is the package names and versions of an imported inventory, sent to OSV.dev to look up advisories; the files themselves are never uploaded.
+- **Private by design** — no account, no backend, no analytics, no third-party SDKs. Everything is fetched from public feeds and stored on the device. The only data that leaves the phone is the package names and versions of an imported inventory, sent to OSV.dev to look up advisories; the files themselves are never uploaded. Synced repositories are read from the GitHub API; nothing is written to them.
 - **Background checks & local notifications**, light/dark mode, Liquid Glass UI, English and Turkish.
 
 ## Data sources
@@ -52,6 +53,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 | [NVD CVE API 2.0](https://nvd.nist.gov/developers/vulnerabilities) | New CVEs, CVSS, CNA affected products, CPE |
 | [FIRST EPSS](https://www.first.org/epss/) | Exploitation probability (30 days) |
 | [OSV.dev](https://osv.dev) | Advisories for imported packages (GitHub, PyPI, Go, RustSec and more) |
+| [GitHub REST API](https://docs.github.com/rest) | Inventory files from repositories you add (optional) |
 | [Apple security releases](https://support.apple.com/en-us/100100) | Apple OS security updates |
 
 *This product uses the NVD API but is not endorsed or certified by the NVD.*
@@ -97,6 +99,8 @@ Vigil/Sources
 ├── OSV.swift               # OSV.dev client and advisory model
 ├── InventoryStore.swift    # inventory persistence, scanning, finding grouping
 ├── InventoryViews.swift    # inventory screens and dashboard card
+├── GitHub.swift            # GitHub repository sync: file discovery, conditional fetches, Keychain token
+├── GitHubViews.swift       # add-from-GitHub sheet, token screen, sync status
 ├── Digest.swift            # daily digest queue and scheduled notification
 ├── WidgetBridge.swift      # writes the widget snapshot to the App Group
 ├── Explain.swift           # on-device plain-language explanations (Foundation Models)
@@ -110,6 +114,7 @@ VigilTests/                 # unit tests for matching, rules, parsers, CVSS, dig
 ## Roadmap
 
 - [x] Import an inventory (lockfiles, CycloneDX/SPDX SBOMs) and check it against OSV.dev
+- [x] Sync inventory files from GitHub repositories
 - [ ] More inventory formats: `pom.xml`, `yarn.lock`, `pnpm-lock.yaml`, Homebrew list; "Open in Vigil" from the share sheet
 - [ ] More sources: vendor advisories
 - [x] Home Screen and Lock Screen widgets, daily digest
