@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://github.com/esersolmaz/Vigil/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/esersolmaz/Vigil/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="iOS 26+" src="https://img.shields.io/badge/iOS-26%2B-black">
   <img alt="Swift" src="https://img.shields.io/badge/Swift-SwiftUI-orange">
   <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20TR-green">
@@ -56,7 +57,7 @@ Requirements: a Mac with **Xcode 26+**, an iPhone on **iOS 26+**, and a free or 
 
 ```bash
 brew install xcodegen
-git clone https://github.com/<you>/Vigil.git
+git clone https://github.com/esersolmaz/Vigil.git
 cd Vigil
 cp Config/Local.xcconfig.example Config/Local.xcconfig   # set your bundle ID prefix and team ID
 xcodegen generate
