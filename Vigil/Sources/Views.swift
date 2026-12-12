@@ -35,6 +35,11 @@ struct RootView: View {
 extension RootView {
     /// Links from the widgets: vigil://dashboard, vigil://feed, vigil://inventory, vigil://apple, vigil://cve/<id>
     func open(_ url: URL) {
+        if url.isFileURL {
+            store.selectedTab = .inventory
+            Task { await InventoryStore.shared.importOpened(url) }
+            return
+        }
         guard url.scheme == "vigil" else { return }
         switch url.host() {
         case "feed":

@@ -70,7 +70,7 @@ struct InventoryView: View {
                         Button("Import a file") { importing = true }.buttonStyle(.glassProminent)
                         Button("Add from GitHub") { addingGitHub = true }.buttonStyle(.glass)
                         Button("Try a sample") { inventory.addSample() }.buttonStyle(.glass)
-                        Text("Supported: package-lock.json, package.json, requirements.txt, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, CycloneDX and SPDX JSON.")
+                        Text("Supported: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, CycloneDX and SPDX JSON.")
                             .font(.caption).foregroundStyle(.secondary).padding(.top, 8)
                         PrivacyNote()
                     }
@@ -95,6 +95,11 @@ struct InventoryView: View {
             .sheet(isPresented: $addingGitHub) { GitHubImportView() }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
                 Task { await handleImport(result) }
+            }
+            .alert("Open in Vigil", isPresented: Binding(get: { inventory.openNotice != nil }, set: { if !$0 { inventory.openNotice = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(inventory.openNotice ?? "")
             }
             .alert("Import failed", isPresented: Binding(get: { importError != nil }, set: { if !$0 { importError = nil } })) {
                 Button("OK", role: .cancel) {}
@@ -344,6 +349,8 @@ struct SourceDetailView: View {
             } footer: {
                 if source.format.isApproximate {
                     Text("package.json lists version ranges, so the lowest allowed version is checked. Import package-lock.json for exact results.")
+                } else if source.format.isDirectOnly {
+                    Text("pom.xml lists only direct dependencies with a written version. For the full tree, import a CycloneDX SBOM (for example from the CycloneDX Maven plugin).")
                 }
             }
             if let remote = source.remote {

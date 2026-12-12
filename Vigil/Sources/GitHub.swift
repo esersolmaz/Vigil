@@ -55,7 +55,7 @@ enum GitHubFiles {
         let parts = path.split(separator: "/").map { $0.lowercased() }
         guard let name = parts.last, !parts.dropLast().contains(where: skippedFolders.contains) else { return false }
         switch name {
-        case "package-lock.json", "package.json", "go.mod", "gemfile.lock", "cargo.lock", "composer.lock", "package.resolved", "bom.json":
+        case "package-lock.json", "package.json", "yarn.lock", "pnpm-lock.yaml", "pom.xml", "go.mod", "gemfile.lock", "cargo.lock", "composer.lock", "package.resolved", "bom.json":
             return true
         default:
             return name.hasSuffix(".cdx.json") || name.hasSuffix(".spdx.json")
@@ -66,7 +66,8 @@ enum GitHubFiles {
     /// Supported files, dropping a package.json when the same folder has a package-lock.json (exact versions win).
     static func select(_ paths: [String], limit: Int = 40) -> [String] {
         let supported = paths.filter(isSupported)
-        let locked = Set(supported.filter { $0.hasSuffix("package-lock.json") }.map { ($0 as NSString).deletingLastPathComponent })
+        let lockNames = ["package-lock.json", "yarn.lock", "pnpm-lock.yaml"]
+        let locked = Set(supported.filter { p in lockNames.contains { p.hasSuffix($0) } }.map { ($0 as NSString).deletingLastPathComponent })
         return supported
             .filter { !($0.hasSuffix("package.json") && locked.contains(($0 as NSString).deletingLastPathComponent)) }
             .sorted { ($0.components(separatedBy: "/").count, $0) < ($1.components(separatedBy: "/").count, $1) }

@@ -46,12 +46,15 @@ struct InventoryPackage: Codable, Hashable, Identifiable {
 }
 
 enum InventoryFormat: String, Codable, Hashable {
-    case npmLock, npmManifest, pipRequirements, goMod, gemfileLock, cargoLock, composerLock, swiftResolved, cycloneDX, spdx, sample
+    case npmLock, npmManifest, yarnLock, pnpmLock, pipRequirements, goMod, gemfileLock, cargoLock, composerLock, swiftResolved, mavenPom, cycloneDX, spdx, sample
 
     var title: String {
         switch self {
         case .npmLock: "package-lock.json"
         case .npmManifest: "package.json"
+        case .yarnLock: "yarn.lock"
+        case .pnpmLock: "pnpm-lock.yaml"
+        case .mavenPom: "pom.xml"
         case .pipRequirements: "requirements.txt"
         case .goMod: "go.mod"
         case .gemfileLock: "Gemfile.lock"
@@ -66,6 +69,9 @@ enum InventoryFormat: String, Codable, Hashable {
 
     /// Manifests list version ranges, not installed versions, so results are approximate.
     var isApproximate: Bool { self == .npmManifest }
+
+    /// Files that list only direct dependencies, not the full resolved tree.
+    var isDirectOnly: Bool { self == .mavenPom }
 }
 
 /// One imported file (or the built-in sample).
@@ -86,7 +92,7 @@ enum InventoryParser {
         case unsupported, noPackages, tooLarge
         var errorDescription: String? {
             switch self {
-            case .unsupported: String(localized: "This file type is not supported. Use a lockfile, requirements.txt, go.mod or a CycloneDX/SPDX JSON SBOM.")
+            case .unsupported: String(localized: "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml or a CycloneDX/SPDX JSON SBOM.")
             case .noPackages: String(localized: "No packages with exact versions were found in this file.")
             case .tooLarge: String(localized: "The file is larger than 20 MB.")
             }
@@ -118,6 +124,12 @@ enum InventoryParser {
             } else {
                 throw ParseError.unsupported
             }
+        } else if lower == "yarn.lock" || text.contains("# yarn lockfile v1") || text.hasPrefix("__metadata:") || text.contains("\n__metadata:") {
+            result = (.yarnLock, yarnLock(text))
+        } else if lower == "pnpm-lock.yaml" || text.hasPrefix("lockfileVersion:") {
+            result = (.pnpmLock, pnpmLock(text))
+        } else if lower == "pom.xml" || (text.contains("<project") && text.contains("<artifactId>")) {
+            result = (.mavenPom, mavenPom(data))
         } else if lower == "go.mod" || text.hasPrefix("module ") {
             result = (.goMod, goMod(text))
         } else if lower == "gemfile.lock" || text.contains("\nGEM\n") || text.hasPrefix("GEM\n") {

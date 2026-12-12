@@ -30,6 +30,8 @@ final class InventoryStore: ObservableObject {
     @Published private(set) var lastError: String?
     @Published private(set) var findings: [Finding] = []
     @Published var openAdvisory: String?
+    /// Result of a file opened from another app ("Open in Vigil"), shown once on the inventory screen.
+    @Published var openNotice: String?
 
     private let client = OSVClient()
     private let defaults = UserDefaults.standard
@@ -84,6 +86,20 @@ final class InventoryStore: ObservableObject {
         let source = InventorySource(name: url.lastPathComponent, format: format, importedAt: Date(), packages: packages)
         add(source)
         return source
+    }
+
+    /// A file shared to Vigil from Files, Mail, Safari or another app. iOS copies it into Documents/Inbox.
+    func importOpened(_ url: URL) async {
+        defer {
+            let inbox = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Inbox")
+            if url.standardizedFileURL.path.hasPrefix(inbox.standardizedFileURL.path) { try? FileManager.default.removeItem(at: url) }
+        }
+        do {
+            let source = try await importFile(url)
+            openNotice = String(localized: "Added \(source.name): \(source.packages.count) packages. Checking for vulnerabilities…")
+        } catch {
+            openNotice = "\(url.lastPathComponent): \(error.localizedDescription)"
+        }
     }
 
     func addSample() {

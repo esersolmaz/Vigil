@@ -36,6 +36,18 @@ targets:
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).refresh]
         ITSAppUsesNonExemptEncryption: false
         VigilAppGroup: $(APP_GROUP_ID)
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Inventory file
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.json, public.xml, public.yaml, public.plain-text, $(PRODUCT_BUNDLE_IDENTIFIER).lockfile]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER).lockfile
+            UTTypeDescription: Dependency lockfile
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [lock, mod, resolved]
         CFBundleURLTypes:
           - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
             CFBundleURLSchemes: [vigil]

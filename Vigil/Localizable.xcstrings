@@ -406,6 +406,16 @@
         }
       }
     },
+    "Added %@: %lld packages. Checking for vulnerabilities…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ eklendi: %2$lld paket. Zafiyetler kontrol ediliyor…"
+          }
+        }
+      }
+    },
     "Added to catalog": {
       "localizations": {
         "tr": {
@@ -1714,6 +1724,16 @@
         }
       }
     },
+    "Open in Vigil": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil’de aç"
+          }
+        }
+      }
+    },
     "Open on GitHub": {
       "localizations": {
         "tr": {
@@ -2284,12 +2304,12 @@
         }
       }
     },
-    "Supported: package-lock.json, package.json, requirements.txt, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, CycloneDX and SPDX JSON.": {
+    "Supported: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, CycloneDX and SPDX JSON.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desteklenenler: package-lock.json, package.json, requirements.txt, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, CycloneDX ve SPDX JSON."
+            "value": "Desteklenenler: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, CycloneDX ve SPDX JSON."
           }
         }
       }
@@ -2414,12 +2434,12 @@
         }
       }
     },
-    "This file type is not supported. Use a lockfile, requirements.txt, go.mod or a CycloneDX/SPDX JSON SBOM.": {
+    "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml or a CycloneDX/SPDX JSON SBOM.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu dosya türü desteklenmiyor. Bir kilit dosyası, requirements.txt, go.mod veya CycloneDX/SPDX JSON SBOM kullan."
+            "value": "Bu dosya türü desteklenmiyor. Bir lockfile, requirements.txt, go.mod, pom.xml ya da CycloneDX/SPDX JSON SBOM kullan."
           }
         }
       }
@@ -2756,6 +2776,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "package.json sürüm aralıkları içerir, bu yüzden izin verilen en düşük sürüm kontrol edilir. Kesin sonuç için package-lock.json içe aktar."
+          }
+        }
+      }
+    },
+    "pom.xml lists only direct dependencies with a written version. For the full tree, import a CycloneDX SBOM (for example from the CycloneDX Maven plugin).": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pom.xml yalnızca sürümü yazılı doğrudan bağımlılıkları listeler. Tüm bağımlılık ağacı için bir CycloneDX SBOM içe aktar (örneğin CycloneDX Maven eklentisiyle)."
           }
         }
       }

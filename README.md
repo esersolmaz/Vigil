@@ -35,7 +35,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 - **CISA KEV alerts** — get notified when a vulnerability is added to the Known Exploited Vulnerabilities catalog.
 - **EPSS-aware critical alerts** — "CVSS ≥ 9 *and* EPSS ≥ 3%" instead of every critical CVE (thresholds are adjustable). On a 3-day sample of live data this cut 161 critical CVEs down to fewer than 20.
 - **Product matching** — follow vendors/products (e.g. *Apple iOS*, *Google Chrome*, *Microsoft Windows*). Matching uses the CNA-reported affected products, NVD CPE data and KEV — not fragile keyword search. Bursts for one product are grouped into a single notification.
-- **Dependency inventory** — import a lockfile or SBOM (`package-lock.json`, `requirements.txt`, `go.mod`, `Gemfile.lock`, `Cargo.lock`, `composer.lock`, `Package.resolved`, CycloneDX or SPDX JSON) and Vigil checks every package version against [OSV.dev](https://osv.dev). You see which packages are vulnerable, the fixed version to upgrade to, and whether the bug is in CISA KEV or has a high EPSS score. New advisories for your packages trigger a notification.
+- **Dependency inventory** — import a lockfile or SBOM (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `go.mod`, `Gemfile.lock`, `Cargo.lock`, `composer.lock`, `Package.resolved`, Maven `pom.xml`, CycloneDX or SPDX JSON) — from the Files app or with *Open in Vigil* from the share sheet — and Vigil checks every package version against [OSV.dev](https://osv.dev). You see which packages are vulnerable, the fixed version to upgrade to, and whether the bug is in CISA KEV or has a high EPSS score. New advisories for your packages trigger a notification.
 - **Plain-language explanations** — on iPhones with Apple Intelligence, tap *Explain in plain language* to get a short summary of what a vulnerability lets an attacker do, who is affected and what to do, in the app's language. It runs entirely on the device with Apple's on-device model; nothing is sent to a server.
 - **GitHub sync** — add a repository (`owner/repo` or a link); Vigil finds its lockfiles, manifests and SBOMs and checks them again on every refresh. Unchanged files are not downloaded again (ETag). Public repositories need no token; for private ones, a fine-grained read-only token is stored in the device Keychain and sent only to api.github.com.
 - **Widgets** — a lock screen widget (circular, inline, rectangular) with your status shield and open count, and home screen widgets for your status and the newest actively exploited vulnerabilities with the iOS update state. Tapping opens the matching screen.
@@ -97,6 +97,7 @@ Vigil/Sources
 ├── Views.swift             # feed, detail, Apple and settings screens
 ├── Inventory.swift         # inventory model, lockfile/SBOM parsers, versions, CVSS
 ├── OSV.swift               # OSV.dev client and advisory model
+├── MoreParsers.swift       # yarn.lock, pnpm-lock.yaml and pom.xml parsers
 ├── InventoryStore.swift    # inventory persistence, scanning, finding grouping
 ├── InventoryViews.swift    # inventory screens and dashboard card
 ├── GitHub.swift            # GitHub repository sync: file discovery, conditional fetches, Keychain token
@@ -115,7 +116,8 @@ VigilTests/                 # unit tests for matching, rules, parsers, CVSS, dig
 
 - [x] Import an inventory (lockfiles, CycloneDX/SPDX SBOMs) and check it against OSV.dev
 - [x] Sync inventory files from GitHub repositories
-- [ ] More inventory formats: `pom.xml`, `yarn.lock`, `pnpm-lock.yaml`, Homebrew list; "Open in Vigil" from the share sheet
+- [x] `yarn.lock`, `pnpm-lock.yaml` and `pom.xml`; "Open in Vigil" from the share sheet
+- [ ] More inventory formats: Gradle lockfiles, `poetry.lock`, `uv.lock`, Homebrew list
 - [ ] More sources: vendor advisories
 - [x] Home Screen and Lock Screen widgets, daily digest
 - [ ] Optional self-hosted notifier (ntfy / Telegram) for near real-time alerts
