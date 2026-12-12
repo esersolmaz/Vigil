@@ -1,0 +1,57 @@
+name: Vigil
+options:
+  developmentLanguage: en
+  deploymentTarget:
+    iOS: "26.0"
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+targets:
+  Vigil:
+    type: application
+    platform: iOS
+    sources: [Vigil/Sources, Vigil/Assets.xcassets, Vigil/Localizable.xcstrings]
+    info:
+      path: Vigil/Info.plist
+      properties:
+        CFBundleDisplayName: Vigil
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, tr]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).refresh]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  VigilTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [VigilTests]
+    dependencies:
+      - target: Vigil
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+schemes:
+  Vigil:
+    build:
+      targets:
+        Vigil: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [VigilTests]

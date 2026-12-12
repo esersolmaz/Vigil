@@ -1,0 +1,107 @@
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="Vigil icon">
+</p>
+
+<h1 align="center">Vigil</h1>
+
+<p align="center">
+  <b>A private, on-device vulnerability radar for iPhone.</b><br>
+  Know when something you actually use is being exploited — without accounts, servers or tracking.
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <img alt="iOS 26+" src="https://img.shields.io/badge/iOS-26%2B-black">
+  <img alt="Swift" src="https://img.shields.io/badge/Swift-SwiftUI-orange">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20TR-green">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-light.png" width="250" alt="Security dashboard">
+  <img src="docs/screenshots/feed-light.png" width="250" alt="Vulnerability feed">
+  <img src="docs/screenshots/trends-dark.png" width="250" alt="Daily CVE trend and products, dark mode">
+</p>
+
+## Why
+
+Thousands of CVEs are published every week. Most of them don't matter to you; a few matter a lot.
+Vigil filters the firehose down to what is **actively exploited**, **likely to be exploited**
+or **affects the products you use** — and tells you when your iPhone needs a security update.
+
+## Features
+
+- **Security dashboard** — one-glance status, counters, a daily CVE chart by severity, your products and the riskiest new entries.
+- **CISA KEV alerts** — get notified when a vulnerability is added to the Known Exploited Vulnerabilities catalog.
+- **EPSS-aware critical alerts** — "CVSS ≥ 9 *and* EPSS ≥ 3%" instead of every critical CVE (thresholds are adjustable). On a 3-day sample of live data this cut 161 critical CVEs down to fewer than 20.
+- **Product matching** — follow vendors/products (e.g. *Apple iOS*, *Google Chrome*, *Microsoft Windows*). Matching uses the CNA-reported affected products, NVD CPE data and KEV — not fragile keyword search. Bursts for one product are grouped into a single notification.
+- **Apple security updates** — tracks Apple's security releases, shows fixed CVE counts and "may have been exploited" notes, and warns when your iOS version is behind.
+- **Private by design** — no account, no backend, no analytics, no third-party SDKs. Everything is fetched from public feeds and stored on the device.
+- **Background checks & local notifications**, light/dark mode, Liquid Glass UI, English and Turkish.
+
+## Data sources
+
+| Source | Used for |
+|---|---|
+| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Actively exploited vulnerabilities |
+| [NVD CVE API 2.0](https://nvd.nist.gov/developers/vulnerabilities) | New CVEs, CVSS, CNA affected products, CPE |
+| [FIRST EPSS](https://www.first.org/epss/) | Exploitation probability (30 days) |
+| [Apple security releases](https://support.apple.com/en-us/100100) | Apple OS security updates |
+
+*This product uses the NVD API but is not endorsed or certified by the NVD.*
+EPSS data is provided by [FIRST](https://www.first.org/epss/).
+
+## Install (build from source)
+
+Requirements: a Mac with **Xcode 26+**, an iPhone on **iOS 26+**, and a free or paid Apple ID.
+
+```bash
+brew install xcodegen
+git clone https://github.com/<you>/Vigil.git
+cd Vigil
+cp Config/Local.xcconfig.example Config/Local.xcconfig   # set your bundle ID prefix and team ID
+xcodegen generate
+open Vigil.xcodeproj
+```
+
+Select your iPhone and press **Run**. On first launch, trust your developer profile in
+*Settings › General › VPN & Device Management*.
+
+> With a free Apple ID, apps signed by Xcode expire after 7 days — just run it again from Xcode.
+
+## How alerts work
+
+- Each entry is notified **once**; only entries from the last 3 days can trigger a notification.
+- The first refresh after installing is silent, so you are not flooded with existing entries.
+- iOS decides when background refresh runs (typically a few times a day). Keep *Background App Refresh* on.
+  Alerts are therefore **not real-time**.
+
+## Project structure
+
+```
+Vigil/Sources
+├── VigilApp.swift          # app entry, background task
+├── FeedService.swift       # KEV, NVD, EPSS and Apple clients/parsers
+├── Models.swift            # data model, product matching, alert rules
+├── Store.swift             # refresh pipeline, persistence, alert de-duplication
+├── Notifier.swift          # local notifications, grouping
+├── Dashboard.swift         # dashboard screen and chart
+├── Views.swift             # feed, detail, Apple and settings screens
+└── Theme.swift             # colors, glass cards, background
+VigilTests/                 # unit tests for matching, rules and parsing
+```
+
+## Roadmap
+
+- [ ] Import an inventory (SBOM, `package.json`, `requirements.txt`, Homebrew list) and match against it
+- [ ] More sources: GitHub Security Advisories, OSV.dev, vendor advisories
+- [ ] Home Screen and Lock Screen widgets
+- [ ] Optional self-hosted notifier (ntfy / Telegram) for near real-time alerts
+- [ ] TestFlight build
+
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). For security issues, see [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)

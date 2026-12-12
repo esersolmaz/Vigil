@@ -1,0 +1,8 @@
+// Copy this file to Config/Local.xcconfig (it is git-ignored) and set your own values.
+// Team ID: Xcode > Settings > Accounts > your team. A free Personal Team works.
+
+BUNDLE_ID_PREFIX = com.yourname
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Optional: override the full bundle identifier (defaults to $(BUNDLE_ID_PREFIX).vigil).
+// APP_BUNDLE_ID = com.yourname.vigil

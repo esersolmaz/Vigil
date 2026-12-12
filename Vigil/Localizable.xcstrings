@@ -1,0 +1,1396 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ %@": {
+      "shouldTranslate": false
+    },
+    "%@ is available. Your iPhone is on iOS %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ yayımlandı. Telefonun iOS %2$@ sürümünde."
+          }
+        }
+      }
+    },
+    "%@ pending": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bekliyor"
+          }
+        }
+      }
+    },
+    "%@ returned HTTP %lld.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ HTTP %2$lld döndürdü."
+          }
+        }
+      }
+    },
+    "%@ was released on %@. Your iPhone is on iOS %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ tarihinde yayımlandı. Telefonun iOS %3$@ sürümünde."
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "shouldTranslate": false
+    },
+    "%@ · all products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · tüm ürünler"
+          }
+        }
+      }
+    },
+    "%@: %lld new CVEs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld yeni CVE"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "shouldTranslate": false
+    },
+    "%lld CVEs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld CVE"
+          }
+        }
+      }
+    },
+    "%lld CVEs fixed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld CVE düzeltildi"
+          }
+        }
+      }
+    },
+    "%lld alerts to review": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takip edilecek %lld uyarı"
+          }
+        }
+      }
+    },
+    "%lld critical": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kritik"
+          }
+        }
+      }
+    },
+    "%lld entries": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld kayıt"
+          }
+        }
+      }
+    },
+    "%lld more notifications": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld bildirim daha"
+          }
+        }
+      }
+    },
+    "%lld vulnerabilities affecting your products were added to the KEV catalog in the last 7 days.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 günde ürünlerini etkileyen %lld zafiyet KEV kataloğuna eklendi."
+          }
+        }
+      }
+    },
+    "+%lld more products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld ürün daha"
+          }
+        }
+      }
+    },
+    "Active exploitation in your products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürünlerinde aktif istismar"
+          }
+        }
+      }
+    },
+    "Actively exploited (KEV)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif istismar (KEV)"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
+          }
+        }
+      }
+    },
+    "Add a word": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelime ekle"
+          }
+        }
+      }
+    },
+    "Add manually": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle ekle"
+          }
+        }
+      }
+    },
+    "Add product": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürün ekle"
+          }
+        }
+      }
+    },
+    "Added to catalog": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kataloğa eklenme"
+          }
+        }
+      }
+    },
+    "Advanced": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelişmiş"
+          }
+        }
+      }
+    },
+    "Affected products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkilenen ürünler"
+          }
+        }
+      }
+    },
+    "Alert reason": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarı nedeni"
+          }
+        }
+      }
+    },
+    "Alerts": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarılar"
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümü"
+          }
+        }
+      }
+    },
+    "All clear": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şey yolunda"
+          }
+        }
+      }
+    },
+    "All products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm ürünler"
+          }
+        }
+      }
+    },
+    "Allowed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verildi"
+          }
+        }
+      }
+    },
+    "Apple": {
+      "shouldTranslate": false
+    },
+    "Apple security update: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple güvenlik güncellemesi: %@"
+          }
+        }
+      }
+    },
+    "Apple security updates": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple güvenlik güncellemeleri"
+          }
+        }
+      }
+    },
+    "CISA KEV – actively exploited": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CISA KEV – aktif istismar"
+          }
+        }
+      }
+    },
+    "CVE": {
+      "shouldTranslate": false
+    },
+    "CVE, product or vendor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CVE, ürün veya üretici"
+          }
+        }
+      }
+    },
+    "CVE.org record": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CVE.org kaydı"
+          }
+        }
+      }
+    },
+    "CVEs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CVE"
+          }
+        }
+      }
+    },
+    "CVSS": {
+      "shouldTranslate": false
+    },
+    "CVSS %@": {
+      "shouldTranslate": false
+    },
+    "CVSS threshold": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CVSS eşiği"
+          }
+        }
+      }
+    },
+    "Check now": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi kontrol et"
+          }
+        }
+      }
+    },
+    "Checking CISA KEV, NVD, EPSS and Apple sources.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CISA KEV, NVD, EPSS ve Apple kaynakları kontrol ediliyor."
+          }
+        }
+      }
+    },
+    "Clean": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temiz"
+          }
+        }
+      }
+    },
+    "Critical": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kritik"
+          }
+        }
+      }
+    },
+    "Critical CVSS": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kritik CVSS"
+          }
+        }
+      }
+    },
+    "Dashboard": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel"
+          }
+        }
+      }
+    },
+    "Day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün"
+          }
+        }
+      }
+    },
+    "Denied": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddedildi"
+          }
+        }
+      }
+    },
+    "Due date (US federal)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son tarih (ABD federal)"
+          }
+        }
+      }
+    },
+    "EPSS": {
+      "shouldTranslate": false
+    },
+    "EPSS (30 days)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPSS (30 gün)"
+          }
+        }
+      }
+    },
+    "EPSS is the probability that a vulnerability will be exploited in the next 30 days (FIRST). New CVEs usually get an EPSS score the next day and are notified once they pass the threshold. Only entries from the last 3 days are notified, each one only once.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPSS, bir zafiyetin önümüzdeki 30 günde istismar edilme olasılığıdır (FIRST). Yeni CVE'lerin EPSS puanı genellikle ertesi gün çıkar; eşiği geçerse o zaman bildirilir. Yalnızca son 3 gün içindeki kayıtlar bildirilir ve her kayıt bir kez bildirilir."
+          }
+        }
+      }
+    },
+    "EPSS percentile": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPSS yüzdelik"
+          }
+        }
+      }
+    },
+    "EPSS threshold": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPSS eşiği"
+          }
+        }
+      }
+    },
+    "Exploited": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstismar"
+          }
+        }
+      }
+    },
+    "Feed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akış"
+          }
+        }
+      }
+    },
+    "Filter": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtre"
+          }
+        }
+      }
+    },
+    "Filter with EPSS": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EPSS ile süz"
+          }
+        }
+      }
+    },
+    "General rules": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genel kurallar"
+          }
+        }
+      }
+    },
+    "High": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek"
+          }
+        }
+      }
+    },
+    "Highest CVSS %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yüksek CVSS %@"
+          }
+        }
+      }
+    },
+    "Highest exploitation probability": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yüksek istismar olasılığı"
+          }
+        }
+      }
+    },
+    "Keyword": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtar kelime"
+          }
+        }
+      }
+    },
+    "Known": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biliniyor"
+          }
+        }
+      }
+    },
+    "Last checked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kontrol"
+          }
+        }
+      }
+    },
+    "Last checked %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kontrol %@"
+          }
+        }
+      }
+    },
+    "Latest KEV additions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son KEV eklemeleri"
+          }
+        }
+      }
+    },
+    "Latest iOS security release: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son iOS güvenlik sürümü: %@"
+          }
+        }
+      }
+    },
+    "Links": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantılar"
+          }
+        }
+      }
+    },
+    "Loading data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veriler yükleniyor"
+          }
+        }
+      }
+    },
+    "Low": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşük"
+          }
+        }
+      }
+    },
+    "Matched against the products reported by the CVE Numbering Authority (CNA), NVD CPE data and CISA KEV. Many new CVEs for the same product are grouped into one notification.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CVE'yi yayımlayan kuruluşun (CNA) bildirdiği ürünler, NVD CPE verisi ve CISA KEV ile eşleştirilir. Aynı üründe çok sayıda yeni CVE varsa tek bildirimde toplanır."
+          }
+        }
+      }
+    },
+    "Medium": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orta"
+          }
+        }
+      }
+    },
+    "My products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürünlerim"
+          }
+        }
+      }
+    },
+    "My products · last 5 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürünlerim · son 5 gün"
+          }
+        }
+      }
+    },
+    "NVD entry": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NVD kaydı"
+          }
+        }
+      }
+    },
+    "New CISA KEV entries": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CISA KEV'e yeni eklenenler"
+          }
+        }
+      }
+    },
+    "New CVEs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni CVE"
+          }
+        }
+      }
+    },
+    "New CVEs per day": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük yeni CVE'ler"
+          }
+        }
+      }
+    },
+    "New KEV": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni KEV"
+          }
+        }
+      }
+    },
+    "No CVEs": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CVE yok"
+          }
+        }
+      }
+    },
+    "No data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veri yok"
+          }
+        }
+      }
+    },
+    "No data yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz veri yok"
+          }
+        }
+      }
+    },
+    "No entries": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt yok"
+          }
+        }
+      }
+    },
+    "No new entries match your rules. iOS %@ is up to date.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurallarına uyan yeni kayıt yok. iOS %@ güncel."
+          }
+        }
+      }
+    },
+    "None": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yok"
+          }
+        }
+      }
+    },
+    "Not asked": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorulmadı"
+          }
+        }
+      }
+    },
+    "Not available yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz yok"
+          }
+        }
+      }
+    },
+    "Not checked yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz kontrol edilmedi"
+          }
+        }
+      }
+    },
+    "Not scored yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz puanlanmadı"
+          }
+        }
+      }
+    },
+    "Notification permission": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim izni"
+          }
+        }
+      }
+    },
+    "Notify on product matches": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürün eşleşmelerini bildir"
+          }
+        }
+      }
+    },
+    "Only platforms I follow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca takip ettiğim platformlar"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar'ı aç"
+          }
+        }
+      }
+    },
+    "Opens the list": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listeyi açar"
+          }
+        }
+      }
+    },
+    "Product": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürün"
+          }
+        }
+      }
+    },
+    "Product (empty: all products)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürün (boş: tüm ürünler)"
+          }
+        }
+      }
+    },
+    "Product names match word by word: \"Windows\" covers \"Windows 11\" and \"Windows Server 2025\".": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürün adı kelime bazında eşleşir: \"Windows\", \"Windows 11\" ve \"Windows Server 2025\" kayıtlarını kapsar."
+          }
+        }
+      }
+    },
+    "Products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürünlerim"
+          }
+        }
+      }
+    },
+    "Products seen in recent data": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son verilerde görülen ürünler"
+          }
+        }
+      }
+    },
+    "Published": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlanma"
+          }
+        }
+      }
+    },
+    "Pull down to refresh.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşağı çekerek yenileyin."
+          }
+        }
+      }
+    },
+    "Ransomware": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fidye"
+          }
+        }
+      }
+    },
+    "Ransomware use": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fidye yazılımı kullanımı"
+          }
+        }
+      }
+    },
+    "Search products or vendors": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürün veya üretici ara"
+          }
+        }
+      }
+    },
+    "Searches descriptions for whole words. Produces more false matches than product matching.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıklama metninde tam kelime arar. Ürün eşleştirmeye göre daha çok yanlış eşleşme üretir."
+          }
+        }
+      }
+    },
+    "Security Dashboard": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik Paneli"
+          }
+        }
+      }
+    },
+    "Security updates": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik güncellemeleri"
+          }
+        }
+      }
+    },
+    "Send test notification": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test bildirimi gönder"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
+          }
+        }
+      }
+    },
+    "Settings › General › Software Update": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar › Genel › Yazılım Güncelleme"
+          }
+        }
+      }
+    },
+    "Severity": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önem"
+          }
+        }
+      }
+    },
+    "Some entries from the last 7 days match your rules. iOS %@ is up to date.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 günde kurallarına uyan kayıtlar var. iOS %@ güncel."
+          }
+        }
+      }
+    },
+    "Sources: CISA KEV · NVD · FIRST EPSS · Apple": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynaklar: CISA KEV · NVD · FIRST EPSS · Apple"
+          }
+        }
+      }
+    },
+    "Sources: CISA KEV, NVD CVE API, FIRST EPSS and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynaklar: CISA KEV, NVD CVE API, FIRST EPSS ve Apple güvenlik sürümleri sayfası. Arka plan kontrolünün sıklığını iOS belirler (genellikle günde birkaç kez). Arka Planda Uygulama Yenileme açık olmalı ve uygulama, uygulama değiştiriciden kapatılmamalıdır."
+          }
+        }
+      }
+    },
+    "Status": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durum"
+          }
+        }
+      }
+    },
+    "Summary": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özet"
+          }
+        }
+      }
+    },
+    "Tap a day for details.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokunarak gün ayrıntısını gör."
+          }
+        }
+      }
+    },
+    "Tap a day for details. %lld entries without a CVSS score are not shown.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokunarak gün ayrıntısını gör. Henüz puanlanmamış %lld kayıt grafikte yok."
+          }
+        }
+      }
+    },
+    "Tap the button in the top-right corner to refresh.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenilemek için sağ üstteki düğmeye dokun."
+          }
+        }
+      }
+    },
+    "Test notification: notifications are working.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test bildirimi: bildirimler çalışıyor."
+          }
+        }
+      }
+    },
+    "Text search": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin araması"
+          }
+        }
+      }
+    },
+    "There are no vulnerabilities to show for this filter.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu filtrede gösterilecek zafiyet bulunmuyor."
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
+        }
+      }
+    },
+    "Total": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam"
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilinmiyor"
+          }
+        }
+      }
+    },
+    "Up to date": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncel"
+          }
+        }
+      }
+    },
+    "Update required": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncelleme gerekli"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncelleme"
+          }
+        }
+      }
+    },
+    "Vendor (e.g. Apple)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üretici (ör. Apple)"
+          }
+        }
+      }
+    },
+    "Vulnerabilities": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zafiyetler"
+          }
+        }
+      }
+    },
+    "Your iPhone is on iOS %@. Update in Settings › General › Software Update.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonun iOS %@ sürümünde. Ayarlar › Genel › Yazılım Güncelleme'den güncelle."
+          }
+        }
+      }
+    },
+    "Your iPhone is on iOS %@. You also get an alert when a newer iOS security update is released.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonun iOS %@ sürümünde. Daha yeni bir iOS güvenlik güncellemesi yayımlanınca ayrıca uyarılırsın."
+          }
+        }
+      }
+    },
+    "by CVSS": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CVSS'e göre"
+          }
+        }
+      }
+    },
+    "iOS %@ is up to date": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@ güncel"
+          }
+        }
+      }
+    },
+    "iOS security update available": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS güvenlik güncellemesi var"
+          }
+        }
+      }
+    },
+    "iPhone · iOS %@": {
+      "shouldTranslate": false
+    },
+    "last 24 hours": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "son 24 saat"
+          }
+        }
+      }
+    },
+    "last 5 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "son 5 gün"
+          }
+        }
+      }
+    },
+    "last 7 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "son 7 gün"
+          }
+        }
+      }
+    },
+    "may have been exploited": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "istismar edilmiş olabilir"
+          }
+        }
+      }
+    },
+    "· some sources were unreachable": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· bazı kaynaklara ulaşılamadı"
+          }
+        }
+      }
+    },
+    "—": {
+      "shouldTranslate": false
+    }
+  },
+  "version": "1.0"
+}
