@@ -132,6 +132,9 @@ struct AlertSettings: Codable, Equatable {
     var notifyKeywords = false
     var keywords: [String] = []
     var notifyInventory = true
+    /// Collect non-urgent alerts into one notification a day; KEV, critical and Apple updates stay immediate.
+    var digestEnabled = false
+    var digestHour = 8
 
     init() {}
 
@@ -151,6 +154,8 @@ struct AlertSettings: Codable, Equatable {
         notifyKeywords = try c.decodeIfPresent(Bool.self, forKey: .notifyKeywords) ?? d.notifyKeywords
         keywords = try c.decodeIfPresent([String].self, forKey: .keywords) ?? d.keywords
         notifyInventory = try c.decodeIfPresent(Bool.self, forKey: .notifyInventory) ?? d.notifyInventory
+        digestEnabled = try c.decodeIfPresent(Bool.self, forKey: .digestEnabled) ?? d.digestEnabled
+        digestHour = try c.decodeIfPresent(Int.self, forKey: .digestHour) ?? d.digestHour
         // 1.0 sürümünden geçiş: ürün eşleştirme metin aramasının yerini alır (liste korunur, kural kapatılır).
         if !c.contains(.products) { notifyKeywords = false }
     }

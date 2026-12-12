@@ -9,27 +9,43 @@
 /* Begin PBXBuildFile section */
 		009A85D077D76C2CF13A9A4E /* TriageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FC31769E433CC1B671B39D /* TriageTests.swift */; };
 		015FC461CA2114BB13863291 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35B624095855ECFEBCB18AE1 /* Models.swift */; };
+		0F343DD237D923AF7D8619E6 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E84E4F1FC40410A0902B3A8 /* WidgetBridge.swift */; };
 		0FBE101C48B281CA2A8A44C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 827BB30803A8F9370287E8BA /* Assets.xcassets */; };
 		134E77CAEA9CBAAF59E3D3CE /* VigilApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0829AC5D021AEECDDC0ADD76 /* VigilApp.swift */; };
 		1480707ABAACA9E5C607CF2D /* InventoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8067DB3ACFB5AE76D6BF740 /* InventoryStore.swift */; };
+		1E342E2323EE9785513D9797 /* VigilWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6CCF0A50062350C353D4AFBB /* VigilWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2E71C5AE94C9362D65417247 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 369927BA9806699732931E98 /* Localizable.xcstrings */; };
+		36DA1B4D664EE842398C979B /* DigestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D40855707931B1A72B7EBF8 /* DigestTests.swift */; };
+		36E19A3E9765D5F96FDD2952 /* Digest.swift in Sources */ = {isa = PBXBuildFile; fileRef = C873704BAC0A19EE4F52CB2A /* Digest.swift */; };
 		3D407BAB769A90E1E88D8083 /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D218035668623275A71D69CB /* Dashboard.swift */; };
 		447CBE286D474613239A2A71 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC600F8EAEB10D26BDEEC364 /* Notifier.swift */; };
 		5D743E1E9F336457B312D6F0 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88955E3BB42208ED5A2095B /* Theme.swift */; };
 		640CAD4868363C1EB1DBAE74 /* Inventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9B4A7E84779B50B7731D785 /* Inventory.swift */; };
+		663ADC1599ECBBE3D5B6607D /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88955E3BB42208ED5A2095B /* Theme.swift */; };
 		763331CA9596B0FEB89C3AD6 /* InventoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B399A62854D8B5CD91D827 /* InventoryViews.swift */; };
 		7936DDF73B070627EB1F2204 /* MatchingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4878F0F292435A2FF98203F /* MatchingTests.swift */; };
 		832B0C3551D57AF50B6B677F /* ExplainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0834BC51A6DB68D8C211A02A /* ExplainTests.swift */; };
+		978D19B8098A2ADAC837F4C4 /* VigilWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D693D2512D6904AEFA860396 /* VigilWidget.swift */; };
 		995B98829535A788922BBE11 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 369927BA9806699732931E98 /* Localizable.xcstrings */; };
 		B09AF79A5160CADC833A6A93 /* InventoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68678E7D142B648AB17E56AE /* InventoryTests.swift */; };
 		BC6D115AA760636FC2BC377B /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC79E64E0250F6EA6379ADB /* Store.swift */; };
 		D956F18751C529B0535F1BBA /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5676719FB5E3D3C5D89FA4 /* Views.swift */; };
 		D9E0AB86FAB7C8157A8B9C50 /* Triage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF388762A2A1BCE49FD71097 /* Triage.swift */; };
+		DA2EC2A986AF4CFB5D5FC797 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73013683F39E8BD1622E0FC0 /* WidgetSnapshot.swift */; };
+		DF2B43B6DDC5C7EE01C96D53 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73013683F39E8BD1622E0FC0 /* WidgetSnapshot.swift */; };
 		EC1519A56CD9F6A554CF48D9 /* Explain.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95EE8806185CC828607D284 /* Explain.swift */; };
 		F6CA9E7A02550599C819F3AA /* OSV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AB484A1F6C542D944595DC4 /* OSV.swift */; };
 		F71CBE96D777AF899F701A28 /* FeedService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D6DF68453EFD70CA78D0EC1 /* FeedService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		373AFBE02A4D284AE477F85B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2171B6E0E71429C80C35FBE9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 084B1EE2F975891FE301EBBD;
+			remoteInfo = VigilWidget;
+		};
 		DDCC8931B5121BBC4DBFBF47 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2171B6E0E71429C80C35FBE9 /* Project object */;
@@ -39,24 +55,46 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		15B67D88178821397970DA11 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1E342E2323EE9785513D9797 /* VigilWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		0829AC5D021AEECDDC0ADD76 /* VigilApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VigilApp.swift; sourceTree = "<group>"; };
 		0834BC51A6DB68D8C211A02A /* ExplainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplainTests.swift; sourceTree = "<group>"; };
 		0D6DF68453EFD70CA78D0EC1 /* FeedService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedService.swift; sourceTree = "<group>"; };
+		0E84E4F1FC40410A0902B3A8 /* WidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridge.swift; sourceTree = "<group>"; };
+		2D40855707931B1A72B7EBF8 /* DigestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigestTests.swift; sourceTree = "<group>"; };
 		2F5676719FB5E3D3C5D89FA4 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
 		35B624095855ECFEBCB18AE1 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		369927BA9806699732931E98 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		3FBC8F56CD3F00C68BDD3836 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		68678E7D142B648AB17E56AE /* InventoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryTests.swift; sourceTree = "<group>"; };
+		6CCF0A50062350C353D4AFBB /* VigilWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = VigilWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		73013683F39E8BD1622E0FC0 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		7AB484A1F6C542D944595DC4 /* OSV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSV.swift; sourceTree = "<group>"; };
 		827BB30803A8F9370287E8BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A3A079141EE3396A0D619BED /* VigilTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VigilTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3DD9B26C986C403F220B489 /* VigilWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VigilWidget.entitlements; sourceTree = "<group>"; };
 		A5FC31769E433CC1B671B39D /* TriageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriageTests.swift; sourceTree = "<group>"; };
 		AF388762A2A1BCE49FD71097 /* Triage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Triage.swift; sourceTree = "<group>"; };
 		B4878F0F292435A2FF98203F /* MatchingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingTests.swift; sourceTree = "<group>"; };
 		B85D36572956AF65600CE196 /* Vigil.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Vigil.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C873704BAC0A19EE4F52CB2A /* Digest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Digest.swift; sourceTree = "<group>"; };
 		D218035668623275A71D69CB /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
+		D693D2512D6904AEFA860396 /* VigilWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VigilWidget.swift; sourceTree = "<group>"; };
 		D8067DB3ACFB5AE76D6BF740 /* InventoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryStore.swift; sourceTree = "<group>"; };
+		DE6DEE2C42C98C66BBCB86EF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E4B399A62854D8B5CD91D827 /* InventoryViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryViews.swift; sourceTree = "<group>"; };
 		E95EE8806185CC828607D284 /* Explain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Explain.swift; sourceTree = "<group>"; };
 		EEC79E64E0250F6EA6379ADB /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
@@ -66,6 +104,16 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		40052429437566C3FEA47EA1 /* VigilWidget */ = {
+			isa = PBXGroup;
+			children = (
+				DE6DEE2C42C98C66BBCB86EF /* Info.plist */,
+				A3DD9B26C986C403F220B489 /* VigilWidget.entitlements */,
+				D693D2512D6904AEFA860396 /* VigilWidget.swift */,
+			);
+			path = VigilWidget;
+			sourceTree = "<group>";
+		};
 		93EC151D54B65A87F88A1D0F /* Config */ = {
 			isa = PBXGroup;
 			children = (
@@ -74,11 +122,20 @@
 			path = Config;
 			sourceTree = "<group>";
 		};
+		94B4414DA8A45C77E1AE49DA /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				73013683F39E8BD1622E0FC0 /* WidgetSnapshot.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		992B83762E2C36747F2A9A79 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				B85D36572956AF65600CE196 /* Vigil.app */,
 				A3A079141EE3396A0D619BED /* VigilTests.xctest */,
+				6CCF0A50062350C353D4AFBB /* VigilWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -86,6 +143,7 @@
 		9A7263839FC67DB70B23A6C6 /* VigilTests */ = {
 			isa = PBXGroup;
 			children = (
+				2D40855707931B1A72B7EBF8 /* DigestTests.swift */,
 				0834BC51A6DB68D8C211A02A /* ExplainTests.swift */,
 				68678E7D142B648AB17E56AE /* InventoryTests.swift */,
 				B4878F0F292435A2FF98203F /* MatchingTests.swift */,
@@ -98,9 +156,11 @@
 			isa = PBXGroup;
 			children = (
 				93EC151D54B65A87F88A1D0F /* Config */,
+				94B4414DA8A45C77E1AE49DA /* Shared */,
 				CD21C291B6B947F6BDB11741 /* Sources */,
 				D558645DED43326B339E8444 /* Vigil */,
 				9A7263839FC67DB70B23A6C6 /* VigilTests */,
+				40052429437566C3FEA47EA1 /* VigilWidget */,
 				992B83762E2C36747F2A9A79 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -109,6 +169,7 @@
 			isa = PBXGroup;
 			children = (
 				D218035668623275A71D69CB /* Dashboard.swift */,
+				C873704BAC0A19EE4F52CB2A /* Digest.swift */,
 				E95EE8806185CC828607D284 /* Explain.swift */,
 				0D6DF68453EFD70CA78D0EC1 /* FeedService.swift */,
 				F9B4A7E84779B50B7731D785 /* Inventory.swift */,
@@ -122,6 +183,7 @@
 				AF388762A2A1BCE49FD71097 /* Triage.swift */,
 				2F5676719FB5E3D3C5D89FA4 /* Views.swift */,
 				0829AC5D021AEECDDC0ADD76 /* VigilApp.swift */,
+				0E84E4F1FC40410A0902B3A8 /* WidgetBridge.swift */,
 			);
 			name = Sources;
 			path = Vigil/Sources;
@@ -139,6 +201,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		084B1EE2F975891FE301EBBD /* VigilWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 61974DC1E1F7FC5DADB8F9D1 /* Build configuration list for PBXNativeTarget "VigilWidget" */;
+			buildPhases = (
+				FB230C3A6F21F88AAC1066F4 /* Sources */,
+				32205163FEC69CD048B027A9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VigilWidget;
+			packageProductDependencies = (
+			);
+			productName = VigilWidget;
+			productReference = 6CCF0A50062350C353D4AFBB /* VigilWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		53D580ABFFAC14CA00CBE7F5 /* VigilTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C04685F46C7642D3F64A63DD /* Build configuration list for PBXNativeTarget "VigilTests" */;
@@ -163,10 +243,12 @@
 			buildPhases = (
 				1828E97C407825E91C7AC2AC /* Sources */,
 				5FFC7C189A36EBACC0770596 /* Resources */,
+				15B67D88178821397970DA11 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E3030F691A43E8329B539402 /* PBXTargetDependency */,
 			);
 			name = Vigil;
 			packageProductDependencies = (
@@ -184,6 +266,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					084B1EE2F975891FE301EBBD = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					53D580ABFFAC14CA00CBE7F5 = {
 						DevelopmentTeam = "";
 					};
@@ -208,12 +294,21 @@
 			projectRoot = "";
 			targets = (
 				6161E4DB5FF004CE4CB88A49 /* Vigil */,
+				084B1EE2F975891FE301EBBD /* VigilWidget */,
 				53D580ABFFAC14CA00CBE7F5 /* VigilTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		32205163FEC69CD048B027A9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E71C5AE94C9362D65417247 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		5FFC7C189A36EBACC0770596 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -231,6 +326,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3D407BAB769A90E1E88D8083 /* Dashboard.swift in Sources */,
+				36E19A3E9765D5F96FDD2952 /* Digest.swift in Sources */,
 				EC1519A56CD9F6A554CF48D9 /* Explain.swift in Sources */,
 				F71CBE96D777AF899F701A28 /* FeedService.swift in Sources */,
 				640CAD4868363C1EB1DBAE74 /* Inventory.swift in Sources */,
@@ -244,6 +340,8 @@
 				D9E0AB86FAB7C8157A8B9C50 /* Triage.swift in Sources */,
 				D956F18751C529B0535F1BBA /* Views.swift in Sources */,
 				134E77CAEA9CBAAF59E3D3CE /* VigilApp.swift in Sources */,
+				0F343DD237D923AF7D8619E6 /* WidgetBridge.swift in Sources */,
+				DF2B43B6DDC5C7EE01C96D53 /* WidgetSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,10 +349,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				36DA1B4D664EE842398C979B /* DigestTests.swift in Sources */,
 				832B0C3551D57AF50B6B677F /* ExplainTests.swift in Sources */,
 				B09AF79A5160CADC833A6A93 /* InventoryTests.swift in Sources */,
 				7936DDF73B070627EB1F2204 /* MatchingTests.swift in Sources */,
 				009A85D077D76C2CF13A9A4E /* TriageTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FB230C3A6F21F88AAC1066F4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				663ADC1599ECBBE3D5B6607D /* Theme.swift in Sources */,
+				978D19B8098A2ADAC837F4C4 /* VigilWidget.swift in Sources */,
+				DA2EC2A986AF4CFB5D5FC797 /* WidgetSnapshot.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -266,9 +375,50 @@
 			target = 6161E4DB5FF004CE4CB88A49 /* Vigil */;
 			targetProxy = DDCC8931B5121BBC4DBFBF47 /* PBXContainerItemProxy */;
 		};
+		E3030F691A43E8329B539402 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 084B1EE2F975891FE301EBBD /* VigilWidget */;
+			targetProxy = 373AFBE02A4D284AE477F85B /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		189D3A5C6BBF5AE3604CEDFB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VigilWidget/VigilWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = VigilWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widget";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		1B2B2EA631D42A12EA16C32E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VigilWidget/VigilWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = VigilWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widget";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 		27DCBA49F20453C32C5C74AE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -358,6 +508,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Vigil/Vigil.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				INFOPLIST_FILE = Vigil/Info.plist;
@@ -375,6 +526,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Vigil/Vigil.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				INFOPLIST_FILE = Vigil/Info.plist;
@@ -469,6 +621,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		61974DC1E1F7FC5DADB8F9D1 /* Build configuration list for PBXNativeTarget "VigilWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1B2B2EA631D42A12EA16C32E /* Debug */,
+				189D3A5C6BBF5AE3604CEDFB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		BDE66036CD536BF92D34583E /* Build configuration list for PBXProject "Vigil" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

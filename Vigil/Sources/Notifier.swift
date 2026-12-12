@@ -14,6 +14,13 @@ enum Notifier {
     /// KEV ve kritik kayıtlar tek tek, ürün eşleşmeleri ürün başına gruplanarak bildirilir.
     /// En fazla 6 bildirim; kalanlar tek bir özette toplanır.
     static func post(_ alerts: [PendingAlert], apple: [AppleUpdate], installedIOS: String, settings: AlertSettings) async {
+        var alerts = alerts
+        if settings.digestEnabled {
+            let later = alerts.filter { !isUrgent($0) }
+            alerts = alerts.filter(isUrgent)
+            await Digest.enqueue(later.map { .init(id: $0.vuln.id, title: $0.vuln.title, kind: .vuln, score: $0.vuln.score, added: Date()) },
+                                 hour: settings.digestHour)
+        }
         let center = UNUserNotificationCenter.current()
         var outgoing: [UNMutableNotificationContent] = []
 
@@ -110,7 +117,21 @@ enum Notifier {
     }
 
     /// New advisories for imported packages: up to three individually, otherwise one summary.
-    static func postInventory(_ findings: [InventoryStore.Finding]) async {
+    /// KEV and critical entries are never held back for the digest.
+    static func isUrgent(_ a: PendingAlert) -> Bool { a.reasons.contains(.kev) || a.reasons.contains(.critical) }
+
+    static func isUrgent(_ f: InventoryStore.Finding) -> Bool { f.advisory.inKEV || (f.advisory.effectiveScore ?? 0) >= 9 }
+
+    static func postInventory(_ findings: [InventoryStore.Finding], settings: AlertSettings) async {
+        var findings = findings
+        if settings.digestEnabled {
+            let later = findings.filter { !isUrgent($0) }
+            findings = findings.filter(isUrgent)
+            await Digest.enqueue(later.map { .init(id: $0.advisory.displayID, title: $0.advisory.title, kind: .advisory,
+                                                    score: $0.advisory.effectiveScore, added: Date()) },
+                                 hour: settings.digestHour)
+            if findings.isEmpty { return }
+        }
         let center = UNUserNotificationCenter.current()
         let stamp = Date().timeIntervalSince1970
         if findings.count <= 3 {
@@ -176,6 +197,11 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
             }
         } else if info["tab"] as? String == "inventory" {
             await MainActor.run { VulnStore.shared.selectedTab = .inventory }
+        } else if info["tab"] as? String == "feed" {
+            await MainActor.run {
+                VulnStore.shared.feedFilter = .alerts
+                VulnStore.shared.selectedTab = .feed
+            }
         }
     }
 }

@@ -150,6 +150,8 @@ final class VulnStore: ObservableObject {
 
         let alerts = await processAlerts()
         await InventoryStore.shared.scan(force: trigger == .manual, notify: true)
+        WidgetBridge.update()
+        await Digest.sync(enabled: settings.digestEnabled, hour: settings.digestHour)
         return alerts
     }
 

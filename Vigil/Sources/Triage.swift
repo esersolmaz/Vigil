@@ -140,6 +140,7 @@ final class TriageStore: ObservableObject {
 
     private func save() {
         if let data = try? JSONEncoder().encode(book) { UserDefaults.standard.set(data, forKey: Self.storageKey) }
+        WidgetBridge.update()
     }
 }
 

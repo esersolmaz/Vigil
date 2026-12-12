@@ -17,7 +17,13 @@ targets:
   Vigil:
     type: application
     platform: iOS
-    sources: [Vigil/Sources, Vigil/Assets.xcassets, Vigil/Localizable.xcstrings]
+    sources: [Vigil/Sources, Shared, Vigil/Assets.xcassets, Vigil/Localizable.xcstrings]
+    dependencies:
+      - target: VigilWidget
+    entitlements:
+      path: Vigil/Vigil.entitlements
+      properties:
+        com.apple.security.application-groups: [$(APP_GROUP_ID)]
     info:
       path: Vigil/Info.plist
       properties:
@@ -29,12 +35,39 @@ targets:
         UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).refresh]
         ITSAppUsesNonExemptEncryption: false
+        VigilAppGroup: $(APP_GROUP_ID)
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [vigil]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  VigilWidget:
+    type: app-extension
+    platform: iOS
+    sources: [VigilWidget, Shared, Vigil/Sources/Theme.swift, Vigil/Localizable.xcstrings]
+    entitlements:
+      path: VigilWidget/VigilWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [$(APP_GROUP_ID)]
+    info:
+      path: VigilWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Vigil
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, tr]
+        VigilAppGroup: $(APP_GROUP_ID)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).widget
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
   VigilTests:
     type: bundle.unit-test
     platform: iOS

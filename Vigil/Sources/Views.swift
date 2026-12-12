@@ -14,6 +14,7 @@ struct RootView: View {
             Tab("Settings", systemImage: "slider.horizontal.3", value: AppTab.settings) { SettingsView() }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        .onOpenURL(perform: open)
         .tint(Theme.accent)
         .fontDesign(.rounded)
         .sheet(item: Binding(
@@ -27,6 +28,27 @@ struct RootView: View {
             set: { if $0 == nil { inventory.openAdvisory = nil } }
         )) { f in
             NavigationStack { FindingDetailView(finding: f) }
+        }
+    }
+}
+
+extension RootView {
+    /// Links from the widgets: vigil://dashboard, vigil://feed, vigil://inventory, vigil://apple, vigil://cve/<id>
+    func open(_ url: URL) {
+        guard url.scheme == "vigil" else { return }
+        switch url.host() {
+        case "feed":
+            store.feedFilter = .alerts
+            store.selectedTab = .feed
+        case "kev":
+            store.feedFilter = .kev
+            store.selectedTab = .feed
+        case "inventory": store.selectedTab = .inventory
+        case "apple": store.selectedTab = .apple
+        case "cve":
+            store.selectedTab = .feed
+            store.openCVE = url.pathComponents.dropFirst().first
+        default: store.selectedTab = .dashboard
         }
     }
 }
@@ -369,6 +391,11 @@ struct AppleUpdateRow: View {
 struct SettingsView: View {
     @EnvironmentObject var store: VulnStore
     @State private var newKeyword = ""
+
+    private func syncDigest() {
+        let s = store.settings
+        Task { await Digest.sync(enabled: s.digestEnabled, hour: s.digestHour) }
+    }
     @State private var authStatus: UNAuthorizationStatus = .notDetermined
 
     var body: some View {
@@ -401,6 +428,22 @@ struct SettingsView: View {
                 } header: { Text("General rules") } footer: {
                     Text("EPSS is the probability that a vulnerability will be exploited in the next 30 days (FIRST). New CVEs usually get an EPSS score the next day and are notified once they pass the threshold. Only entries from the last 3 days are notified, each one only once.")
                 }
+
+                Section {
+                    Toggle("Daily digest", isOn: $store.settings.digestEnabled)
+                    if store.settings.digestEnabled {
+                        Picker("Time", selection: $store.settings.digestHour) {
+                            ForEach(5..<23, id: \.self) { h in
+                                Text(Calendar.current.date(bySettingHour: h, minute: 0, second: 0, of: Date())!, format: .dateTime.hour().minute())
+                                    .tag(h)
+                            }
+                        }
+                    }
+                } header: { Text("Digest") } footer: {
+                    Text("Matches for your products and keywords and non-critical inventory advisories arrive together once a day. Actively exploited (KEV) and critical entries and Apple updates are still notified right away.")
+                }
+                .onChange(of: store.settings.digestEnabled) { syncDigest() }
+                .onChange(of: store.settings.digestHour) { syncDigest() }
 
                 Section {
                     Toggle("Apple security updates", isOn: $store.settings.notifyApple)

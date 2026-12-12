@@ -115,6 +115,7 @@ final class InventoryStore: ObservableObject {
         advisories = advisories.filter { ids.contains($0.key) }
         saveCache()
         rebuildFindings()
+        WidgetBridge.update()
     }
 
     // MARK: Scanning
@@ -184,13 +185,14 @@ final class InventoryStore: ObservableObject {
         lastError = errors.isEmpty ? nil : errors.joined(separator: "\n")
         saveCache()
         rebuildFindings()
+        WidgetBridge.update()
 
         let fresh = findings.filter { f in !f.allIDs.contains { seen.contains($0) } }
         fresh.forEach { seen.formUnion($0.allIDs) }
         if seen.count > 20_000 { seen.formIntersection(Set(findings.flatMap(\.allIDs))) }
         defaults.set(Array(seen), forKey: Self.seenKey)
         if notify && VulnStore.shared.settings.notifyInventory && !fresh.isEmpty {
-            await Notifier.postInventory(fresh)
+            await Notifier.postInventory(fresh, settings: VulnStore.shared.settings)
         }
     }
 

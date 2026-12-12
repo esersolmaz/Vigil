@@ -4,6 +4,16 @@
     "%@ %@": {
       "shouldTranslate": false
     },
+    "%@ is available · you have iOS %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ çıktı · sende iOS %2$@ var"
+          }
+        }
+      }
+    },
     "%@ is available. Your iPhone is on iOS %@.": {
       "localizations": {
         "tr": {
@@ -130,6 +140,16 @@
         }
       }
     },
+    "%lld alerts · %lld new KEV": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld uyarı · %2$lld yeni KEV"
+          }
+        }
+      }
+    },
     "%lld closed": {
       "localizations": {
         "tr": {
@@ -170,6 +190,26 @@
         }
       }
     },
+    "%lld in your inventory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tanesi envanterinde"
+          }
+        }
+      }
+    },
+    "%lld matching your rules": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tanesi kurallarına uyuyor"
+          }
+        }
+      }
+    },
     "%lld more notifications": {
       "localizations": {
         "tr": {
@@ -186,6 +226,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envanterinde %lld yeni güvenlik duyurusu"
+          }
+        }
+      }
+    },
+    "%lld open": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld açık"
           }
         }
       }
@@ -249,6 +299,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ürünlerinde aktif istismar"
+          }
+        }
+      }
+    },
+    "Actively exploited": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif olarak istismar edilenler"
           }
         }
       }
@@ -615,6 +675,26 @@
         }
       }
     },
+    "Daily digest": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük özet"
+          }
+        }
+      }
+    },
+    "Daily digest: %lld new entries": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük özet: %lld yeni kayıt"
+          }
+        }
+      }
+    },
     "Dashboard": {
       "localizations": {
         "tr": {
@@ -641,6 +721,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reddedildi"
+          }
+        }
+      }
+    },
+    "Digest": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özet"
           }
         }
       }
@@ -988,6 +1078,16 @@
         }
       }
     },
+    "Inventory: %lld open": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envanter: %lld açık"
+          }
+        }
+      }
+    },
     "Keyword": {
       "localizations": {
         "tr": {
@@ -1098,6 +1198,16 @@
         }
       }
     },
+    "Matches for your products and keywords and non-critical inventory advisories arrive together once a day. Actively exploited (KEV) and critical entries and Apple updates are still notified right away.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürün ve anahtar kelime eşleşmeleri ile kritik olmayan envanter duyuruları günde bir kez birlikte gelir. Aktif olarak istismar edilen (KEV) ve kritik kayıtlar ile Apple güncellemeleri yine anında bildirilir."
+          }
+        }
+      }
+    },
     "Medium": {
       "localizations": {
         "tr": {
@@ -1204,6 +1314,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "CVSS puanı yok"
+          }
+        }
+      }
+    },
+    "No KEV entries yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz KEV kaydı yok."
           }
         }
       }
@@ -1414,6 +1534,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ayarlar'ı aç"
+          }
+        }
+      }
+    },
+    "Open Vigil once to load data.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verileri yüklemek için Vigil’i bir kez aç."
           }
         }
       }
@@ -1698,6 +1828,16 @@
         }
       }
     },
+    "Security status": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik durumu"
+          }
+        }
+      }
+    },
     "Security updates": {
       "localizations": {
         "tr": {
@@ -1938,6 +2078,16 @@
         }
       }
     },
+    "The newest entries in the CISA KEV catalog and whether your iPhone needs an update.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CISA KEV kataloğundaki en yeni kayıtlar ve iPhone’unun güncelleme gerektirip gerektirmediği."
+          }
+        }
+      }
+    },
     "The on-device model could not explain this entry. Make sure Apple Intelligence is on and its model has finished downloading, then try again.": {
       "localizations": {
         "tr": {
@@ -1974,6 +2124,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu dosya türü desteklenmiyor. Bir kilit dosyası, requirements.txt, go.mod veya CycloneDX/SPDX JSON SBOM kullan."
+          }
+        }
+      }
+    },
+    "Time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat"
           }
         }
       }
@@ -2078,6 +2238,9 @@
         }
       }
     },
+    "Vigil": {
+      "shouldTranslate": false
+    },
     "Vulnerabilities": {
       "localizations": {
         "tr": {
@@ -2174,6 +2337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Telefonun iOS %@ sürümünde. Daha yeni bir iOS güvenlik güncellemesi yayımlanınca ayrıca uyarılırsın."
+          }
+        }
+      }
+    },
+    "Your status, open alerts and inventory findings at a glance.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durumun, açık uyarıların ve envanter bulguların bir bakışta."
           }
         }
       }
