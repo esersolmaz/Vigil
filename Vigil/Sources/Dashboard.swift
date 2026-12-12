@@ -48,7 +48,8 @@ struct DashboardStats {
         newCVE24h = recent.filter { $0.published! >= d1 }.count
         let kevRecent = items.filter { ($0.kevDateAdded ?? .distantPast) >= d7 }
         kev7d = kevRecent.count
-        alerts3d = items.filter { $0.activityDate >= d7 && !s.reasons(for: $0).isEmpty }.count
+        let triage = TriageStore.shared
+        alerts3d = items.filter { $0.activityDate >= d7 && !s.reasons(for: $0).isEmpty && !triage.isClosed($0) }.count
 
         // Günlük önem dağılımı (son 5 takvim günü, bugün dahil)
         // Yalnızca verisi tam olan günler: indirilen en eski kaydın günü yarımsa o gün atlanır.
@@ -80,7 +81,10 @@ struct DashboardStats {
             .sorted { ($0.epss ?? 0) > ($1.epss ?? 0) }.prefix(3).map { $0 }
         recentKEV = kevRecent.sorted { ($0.kevDateAdded ?? .distantPast) > ($1.kevDateAdded ?? .distantPast) }.prefix(3).map { $0 }
 
-        let myKEV = kevRecent.filter { !s.matchedProducts(for: $0).isEmpty }
+        let myKEV = kevRecent.filter { !s.matchedProducts(for: $0).isEmpty && !triage.isClosed($0) }
+        let invFindings = triage.open(InventoryStore.shared.findings)
+        let invKEV = Set(invFindings.filter(\.advisory.inKEV).flatMap { $0.packages.map(\.package.id) }).count
+        let invCritical = invFindings.filter { ($0.advisory.effectiveScore ?? 0) >= 9 }.count
         if items.isEmpty {
             level = .loading
             headline = store.isLoading ? String(localized: "Loading data") : String(localized: "No data yet")
@@ -93,10 +97,18 @@ struct DashboardStats {
             level = .action
             headline = String(localized: "Active exploitation in your products")
             detail = String(localized: "\(myKEV.count) vulnerabilities affecting your products were added to the KEV catalog in the last 7 days.")
+        } else if invKEV > 0 {
+            level = .action
+            headline = String(localized: "Exploited vulnerability in your inventory")
+            detail = String(localized: "\(invKEV) packages you use have vulnerabilities in the CISA KEV catalog. Update them.")
         } else if alerts3d > 0 {
             level = .attention
             headline = String(localized: "\(alerts3d) alerts to review")
             detail = String(localized: "Some entries from the last 7 days match your rules. iOS \(store.installedIOS) is up to date.")
+        } else if invCritical > 0 {
+            level = .attention
+            headline = String(localized: "\(invCritical) critical advisories in your inventory")
+            detail = String(localized: "Update the affected packages. iOS \(store.installedIOS) is up to date.")
         } else {
             level = .calm
             headline = String(localized: "All clear")
@@ -107,6 +119,8 @@ struct DashboardStats {
 
 struct DashboardView: View {
     @EnvironmentObject var store: VulnStore
+    @EnvironmentObject var inventory: InventoryStore
+    @EnvironmentObject var triage: TriageStore
     @State private var selectedDay: Date?
 
     var body: some View {
@@ -118,6 +132,7 @@ struct DashboardView: View {
                     StatGrid(stats: stats)
                     TrendCard(stats: stats, selectedDay: $selectedDay)
                     if !stats.products.isEmpty { ProductStrip(products: stats.products) }
+                    InventoryCard()
                     if !stats.recentKEV.isEmpty {
                         VulnListCard(title: "Latest KEV additions", systemImage: "flame.fill", items: stats.recentKEV)
                     }
@@ -125,7 +140,7 @@ struct DashboardView: View {
                         VulnListCard(title: "Highest exploitation probability", systemImage: "chart.line.uptrend.xyaxis", items: stats.topEPSS)
                     }
                     AppleCard()
-                    Text("Sources: CISA KEV · NVD · FIRST EPSS · Apple")
+                    Text("Sources: CISA KEV · NVD · FIRST EPSS · OSV.dev · Apple")
                         .font(.caption2).foregroundStyle(.secondary).padding(.bottom, 8)
                 }
                 .padding(.horizontal)
@@ -474,6 +489,8 @@ struct AppleCard: View {
 /// CVSS puanını halka şeklinde gösterir.
 struct ScoreRing: View {
     let score: Double?
+    /// Used when there is no CVSS score but a severity label (e.g. from GitHub): the ring shows the label, not a number.
+    var fallback: (score: Double, label: String)? = nil
 
     var body: some View {
         ZStack {
@@ -484,11 +501,18 @@ struct ScoreRing: View {
                     .stroke(Theme.scoreColor(score), style: StrokeStyle(lineWidth: 4, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                 Text(String(format: "%.1f", score)).font(.system(size: 11, weight: .bold, design: .rounded))
+            } else if let fallback {
+                Circle()
+                    .trim(from: 0, to: fallback.score / 10)
+                    .stroke(Theme.scoreColor(fallback.score), style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Text(fallback.label).font(.system(size: 8, weight: .bold, design: .rounded))
+                    .minimumScaleFactor(0.6).lineLimit(1).padding(.horizontal, 5)
             } else {
                 Text("—").font(.caption2).foregroundStyle(.secondary)
             }
         }
         .frame(width: 40, height: 40)
-        .accessibilityLabel(score.map { String(format: "CVSS %.1f", $0) } ?? "CVSS yok")
+        .accessibilityLabel(score.map { String(format: "CVSS %.1f", $0) } ?? fallback?.label ?? String(localized: "No CVSS score"))
     }
 }

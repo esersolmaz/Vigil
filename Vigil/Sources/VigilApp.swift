@@ -5,6 +5,8 @@ import UserNotifications
 struct VigilApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var store = VulnStore.shared
+    @StateObject private var inventory = InventoryStore.shared
+    @StateObject private var triage = TriageStore.shared
 
     init() {
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
@@ -14,6 +16,8 @@ struct VigilApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(store)
+                .environmentObject(inventory)
+                .environmentObject(triage)
                 .task {
                     _ = await Notifier.requestAuthorization()
                     BackgroundRefresh.schedule()

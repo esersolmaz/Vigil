@@ -148,7 +148,9 @@ final class VulnStore: ObservableObject {
         defaults.set(now, forKey: Keys.lastRefresh)
         Self.store(items, file: "vulns.json")
 
-        return await processAlerts()
+        let alerts = await processAlerts()
+        await InventoryStore.shared.scan(force: trigger == .manual, notify: true)
+        return alerts
     }
 
     /// Kritik kural adayları ve son KEV kayıtları için EPSS'i günde bir kez günceller.

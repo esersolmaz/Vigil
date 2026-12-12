@@ -3,11 +3,13 @@ import UserNotifications
 
 struct RootView: View {
     @EnvironmentObject var store: VulnStore
+    @EnvironmentObject var inventory: InventoryStore
 
     var body: some View {
         TabView(selection: $store.selectedTab) {
             Tab("Dashboard", systemImage: "gauge.with.dots.needle.67percent", value: AppTab.dashboard) { DashboardView() }
             Tab("Feed", systemImage: "list.bullet.rectangle.portrait", value: AppTab.feed) { FeedView() }
+            Tab("Inventory", systemImage: "shippingbox", value: AppTab.inventory) { InventoryView() }
             Tab("Apple", systemImage: "apple.logo", value: AppTab.apple) { AppleUpdatesView() }
             Tab("Settings", systemImage: "slider.horizontal.3", value: AppTab.settings) { SettingsView() }
         }
@@ -19,6 +21,12 @@ struct RootView: View {
             set: { if $0 == nil { store.openCVE = nil } }
         )) { v in
             NavigationStack { VulnDetailView(vuln: v) }
+        }
+        .sheet(item: Binding(
+            get: { inventory.openAdvisory.flatMap { inventory.finding(for: $0) } },
+            set: { if $0 == nil { inventory.openAdvisory = nil } }
+        )) { f in
+            NavigationStack { FindingDetailView(finding: f) }
         }
     }
 }
@@ -41,7 +49,9 @@ enum FeedFilter: String, CaseIterable, Identifiable {
 
 struct FeedView: View {
     @EnvironmentObject var store: VulnStore
+    @EnvironmentObject var triage: TriageStore
     @State private var query = ""
+    @AppStorage("feed.showClosed") private var showClosed = false
 
     private var filtered: [Vuln] {
         let monthAgo = Date().addingTimeInterval(-30 * 86_400)
@@ -66,7 +76,8 @@ struct FeedView: View {
 
     var body: some View {
         NavigationStack {
-            let list = filtered
+            let all = filtered
+            let list = showClosed ? all : all.filter { !triage.isClosed($0) }
             List {
                 if let u = store.pendingIOSUpdate {
                     IOSUpdateBanner(update: u, installed: store.installedIOS)
@@ -79,7 +90,7 @@ struct FeedView: View {
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
                 } footer: {
-                    StatusFooter(count: list.count)
+                    StatusFooter(count: list.count, hidden: all.count - list.count)
                 }
                 if let err = store.lastError {
                     Label(err, systemImage: "exclamationmark.triangle")
@@ -87,6 +98,7 @@ struct FeedView: View {
                 }
                 ForEach(list) { v in
                     NavigationLink(value: v) { VulnRow(vuln: v) }
+                        .triageActions(key: TriageBook.key(v), reminder: .vuln(v))
                 }
             }
             .overlay {
@@ -103,6 +115,14 @@ struct FeedView: View {
             .refreshable { await store.refresh(trigger: .manual) }
             .toolbar {
                 if store.isLoading { ToolbarItem { ProgressView() } }
+                ToolbarItem {
+                    Menu {
+                        Toggle("Show closed", isOn: $showClosed)
+                    } label: {
+                        Image(systemName: "line.3.horizontal.decrease")
+                    }
+                    .accessibilityLabel("List options")
+                }
             }
         }
     }
@@ -127,9 +147,11 @@ struct IOSUpdateBanner: View {
 struct StatusFooter: View {
     @EnvironmentObject var store: VulnStore
     let count: Int
+    var hidden = 0
     var body: some View {
         HStack {
             Text("\(count) entries")
+            if hidden > 0 { Text("· \(hidden) closed hidden") }
             Spacer()
             if let d = store.lastRefresh {
                 Text("Last checked \(d.formatted(.relative(presentation: .named)))")
@@ -152,6 +174,7 @@ struct VulnRow: View {
                     Text(vuln.id).font(.subheadline.monospaced().weight(.semibold))
                     if vuln.inKEV { Badge(text: "KEV", color: Theme.critical) }
                     if vuln.ransomware { Badge(text: String(localized: "Ransomware"), color: .purple) }
+                    TriageBadge(key: TriageBook.key(vuln))
                     Spacer(minLength: 0)
                     if let e = vuln.epss { EPSSBadge(epss: e) }
                 }
@@ -180,6 +203,8 @@ struct Badge: View {
             .padding(.horizontal, 7).padding(.vertical, 3)
             .background(color.opacity(0.15), in: Capsule())
             .foregroundStyle(color)
+            .lineLimit(1)
+            .fixedSize()
     }
 }
 
@@ -233,6 +258,7 @@ struct VulnDetailView: View {
                     LabeledContent("Alert reason", value: reasons.map(\.title).joined(separator: ", "))
                 }
             }
+            TriageSection(key: TriageBook.key(vuln), reminder: .vuln(vuln))
             let products = vuln.allProducts
             if !products.isEmpty {
                 Section("Affected products") {
@@ -370,6 +396,7 @@ struct SettingsView: View {
                             }
                         }
                     }
+                    Toggle("New advisories for my inventory", isOn: $store.settings.notifyInventory)
                 } header: { Text("General rules") } footer: {
                     Text("EPSS is the probability that a vulnerability will be exploited in the next 30 days (FIRST). New CVEs usually get an EPSS score the next day and are notified once they pass the threshold. Only entries from the last 3 days are notified, each one only once.")
                 }
@@ -426,7 +453,7 @@ struct SettingsView: View {
                     }
                     .disabled(store.isLoading)
                 } header: { Text("Updates") } footer: {
-                    Text("Sources: CISA KEV, NVD CVE API, FIRST EPSS and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.")
+                    Text("Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.")
                 }
             }
             .scrollContentBackground(.hidden)

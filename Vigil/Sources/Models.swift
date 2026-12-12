@@ -131,6 +131,7 @@ struct AlertSettings: Codable, Equatable {
     var applePlatforms: [String] = ["iOS"]
     var notifyKeywords = false
     var keywords: [String] = []
+    var notifyInventory = true
 
     init() {}
 
@@ -149,6 +150,7 @@ struct AlertSettings: Codable, Equatable {
         applePlatforms = try c.decodeIfPresent([String].self, forKey: .applePlatforms) ?? d.applePlatforms
         notifyKeywords = try c.decodeIfPresent(Bool.self, forKey: .notifyKeywords) ?? d.notifyKeywords
         keywords = try c.decodeIfPresent([String].self, forKey: .keywords) ?? d.keywords
+        notifyInventory = try c.decodeIfPresent(Bool.self, forKey: .notifyInventory) ?? d.notifyInventory
         // 1.0 sürümünden geçiş: ürün eşleştirme metin aramasının yerini alır (liste korunur, kural kapatılır).
         if !c.contains(.products) { notifyKeywords = false }
     }

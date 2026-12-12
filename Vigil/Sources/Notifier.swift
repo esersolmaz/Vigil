@@ -109,6 +109,44 @@ enum Notifier {
         (v.inKEV ? 100 : 0) + (v.score ?? 0) + (v.epss ?? 0) * 10
     }
 
+    /// New advisories for imported packages: up to three individually, otherwise one summary.
+    static func postInventory(_ findings: [InventoryStore.Finding]) async {
+        let center = UNUserNotificationCenter.current()
+        let stamp = Date().timeIntervalSince1970
+        if findings.count <= 3 {
+            for (i, f) in findings.enumerated() {
+                let content = UNMutableNotificationContent()
+                let a = f.advisory
+                let pkg = f.packages.first.map { "\($0.package.name) \($0.package.version)" } ?? ""
+                content.title = String(localized: "Inventory: \(pkg)")
+                var parts = [a.displayID]
+                if a.inKEV { parts.append(String(localized: "Actively exploited (KEV)")) }
+                if let s = a.score { parts.append(String(format: "CVSS %.1f", s)) } else if let t = a.severityText { parts.append(t) }
+                if let fix = f.packages.first?.fixed { parts.append(String(localized: "fixed in \(fix)")) }
+                content.subtitle = parts.joined(separator: " · ")
+                content.body = a.title
+                content.sound = .default
+                content.threadIdentifier = "inventory"
+                content.userInfo = ["advisory": a.id]
+                try? await center.add(UNNotificationRequest(identifier: "inv-\(stamp)-\(i)", content: content, trigger: nil))
+            }
+        } else {
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "\(findings.count) new advisories in your inventory")
+            let kev = findings.filter(\.advisory.inKEV).count
+            let critical = findings.filter { ($0.advisory.effectiveScore ?? 0) >= 9 }.count
+            var parts: [String] = []
+            if kev > 0 { parts.append(String(localized: "\(kev) actively exploited")) }
+            if critical > 0 { parts.append(String(localized: "\(critical) critical")) }
+            content.subtitle = parts.joined(separator: " · ")
+            content.body = Array(Set(findings.flatMap { $0.packages.map(\.package.name) })).sorted().prefix(5).joined(separator: ", ")
+            content.sound = .default
+            content.threadIdentifier = "inventory"
+            content.userInfo = ["tab": "inventory"]
+            try? await center.add(UNNotificationRequest(identifier: "inv-summary-\(stamp)", content: content, trigger: nil))
+        }
+    }
+
     static func sendTest() async {
         let content = UNMutableNotificationContent()
         content.title = "Vigil"
@@ -128,8 +166,16 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        if let cve = response.notification.request.content.userInfo["cve"] as? String {
+        let info = response.notification.request.content.userInfo
+        if let cve = info["cve"] as? String {
             await MainActor.run { VulnStore.shared.openCVE = cve }
+        } else if let id = info["advisory"] as? String {
+            await MainActor.run {
+                VulnStore.shared.selectedTab = .inventory
+                InventoryStore.shared.openAdvisory = id
+            }
+        } else if info["tab"] as? String == "inventory" {
+            await MainActor.run { VulnStore.shared.selectedTab = .inventory }
         }
     }
 }

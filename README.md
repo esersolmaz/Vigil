@@ -35,8 +35,10 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 - **CISA KEV alerts** — get notified when a vulnerability is added to the Known Exploited Vulnerabilities catalog.
 - **EPSS-aware critical alerts** — "CVSS ≥ 9 *and* EPSS ≥ 3%" instead of every critical CVE (thresholds are adjustable). On a 3-day sample of live data this cut 161 critical CVEs down to fewer than 20.
 - **Product matching** — follow vendors/products (e.g. *Apple iOS*, *Google Chrome*, *Microsoft Windows*). Matching uses the CNA-reported affected products, NVD CPE data and KEV — not fragile keyword search. Bursts for one product are grouped into a single notification.
+- **Dependency inventory** — import a lockfile or SBOM (`package-lock.json`, `requirements.txt`, `go.mod`, `Gemfile.lock`, `Cargo.lock`, `composer.lock`, `Package.resolved`, CycloneDX or SPDX JSON) and Vigil checks every package version against [OSV.dev](https://osv.dev). You see which packages are vulnerable, the fixed version to upgrade to, and whether the bug is in CISA KEV or has a high EPSS score. New advisories for your packages trigger a notification.
+- **Triage** — mark a vulnerability as *fixed* or *not affecting you*, or snooze it for 7 or 30 days with a reminder. Closed items drop out of the lists and dashboard counts; swipe a row or use the status section on the detail screen.
 - **Apple security updates** — tracks Apple's security releases, shows fixed CVE counts and "may have been exploited" notes, and warns when your iOS version is behind.
-- **Private by design** — no account, no backend, no analytics, no third-party SDKs. Everything is fetched from public feeds and stored on the device.
+- **Private by design** — no account, no backend, no analytics, no third-party SDKs. Everything is fetched from public feeds and stored on the device. The only data that leaves the phone is the package names and versions of an imported inventory, sent to OSV.dev to look up advisories; the files themselves are never uploaded.
 - **Background checks & local notifications**, light/dark mode, Liquid Glass UI, English and Turkish.
 
 ## Data sources
@@ -46,6 +48,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Actively exploited vulnerabilities |
 | [NVD CVE API 2.0](https://nvd.nist.gov/developers/vulnerabilities) | New CVEs, CVSS, CNA affected products, CPE |
 | [FIRST EPSS](https://www.first.org/epss/) | Exploitation probability (30 days) |
+| [OSV.dev](https://osv.dev) | Advisories for imported packages (GitHub, PyPI, Go, RustSec and more) |
 | [Apple security releases](https://support.apple.com/en-us/100100) | Apple OS security updates |
 
 *This product uses the NVD API but is not endorsed or certified by the NVD.*
@@ -87,14 +90,20 @@ Vigil/Sources
 ├── Notifier.swift          # local notifications, grouping
 ├── Dashboard.swift         # dashboard screen and chart
 ├── Views.swift             # feed, detail, Apple and settings screens
+├── Inventory.swift         # inventory model, lockfile/SBOM parsers, versions, CVSS
+├── OSV.swift               # OSV.dev client and advisory model
+├── InventoryStore.swift    # inventory persistence, scanning, finding grouping
+├── InventoryViews.swift    # inventory screens and dashboard card
+├── Triage.swift            # fixed / not affected / snooze state, reminders, row actions
 └── Theme.swift             # colors, glass cards, background
-VigilTests/                 # unit tests for matching, rules and parsing
+VigilTests/                 # unit tests for matching, rules, parsers and CVSS
 ```
 
 ## Roadmap
 
-- [ ] Import an inventory (SBOM, `package.json`, `requirements.txt`, Homebrew list) and match against it
-- [ ] More sources: GitHub Security Advisories, OSV.dev, vendor advisories
+- [x] Import an inventory (lockfiles, CycloneDX/SPDX SBOMs) and check it against OSV.dev
+- [ ] More inventory formats: `pom.xml`, `yarn.lock`, `pnpm-lock.yaml`, Homebrew list; "Open in Vigil" from the share sheet
+- [ ] More sources: vendor advisories
 - [ ] Home Screen and Lock Screen widgets
 - [ ] Optional self-hosted notifier (ntfy / Telegram) for near real-time alerts
 - [ ] TestFlight build

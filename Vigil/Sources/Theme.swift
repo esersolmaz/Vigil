@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-enum AppTab: Hashable { case dashboard, feed, apple, settings }
+enum AppTab: Hashable { case dashboard, feed, inventory, apple, settings }
 
 /// Uygulama genelindeki renkler ve kart stili.
 enum Theme {
