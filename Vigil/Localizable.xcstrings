@@ -708,6 +708,16 @@
         }
       }
     },
+    "Explain in plain language": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sade dille açıkla"
+          }
+        }
+      }
+    },
     "Exploited": {
       "localizations": {
         "tr": {
@@ -794,6 +804,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Genel kurallar"
+          }
+        }
+      }
+    },
+    "Generated on your device by Apple Intelligence; nothing is sent to a server. It can contain mistakes, so check the source before acting.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence tarafından cihazında üretildi; hiçbir sunucuya veri gönderilmez. Hata içerebilir, bir şey yapmadan önce kaynağı kontrol et."
           }
         }
       }
@@ -1428,6 +1448,16 @@
         }
       }
     },
+    "Preparing an explanation on your iPhone…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıklama iPhone’unda hazırlanıyor…"
+          }
+        }
+      }
+    },
     "Product": {
       "localizations": {
         "tr": {
@@ -1908,6 +1938,26 @@
         }
       }
     },
+    "The on-device model could not explain this entry. Make sure Apple Intelligence is on and its model has finished downloading, then try again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazdaki model bu kaydı açıklayamadı. Apple Intelligence’ın açık olduğundan ve modelinin indirilmesinin bittiğinden emin olup tekrar dene."
+          }
+        }
+      }
+    },
+    "The on-device model is still downloading. Try again later.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazdaki model hâlâ indiriliyor. Daha sonra tekrar dene."
+          }
+        }
+      }
+    },
     "There are no vulnerabilities to show for this filter.": {
       "localizations": {
         "tr": {
@@ -1954,6 +2004,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Örnekle dene"
+          }
+        }
+      }
+    },
+    "Turn on Apple Intelligence in Settings to get plain-language explanations.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sade dille açıklamalar için Ayarlar’dan Apple Intelligence’ı aç."
           }
         }
       }
@@ -2044,6 +2104,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zafiyetli paketler"
+          }
+        }
+      }
+    },
+    "What does this mean?": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ne demek?"
+          }
+        }
+      }
+    },
+    "What it means": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne anlama geliyor"
+          }
+        }
+      }
+    },
+    "What to do": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne yapmalısın"
+          }
+        }
+      }
+    },
+    "Who is affected": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimler etkileniyor"
           }
         }
       }

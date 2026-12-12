@@ -236,6 +236,7 @@ struct VulnDetailView: View {
                 Text(vuln.title).font(.headline)
                 if !vuln.summary.isEmpty { Text(vuln.summary).font(.callout) }
             }
+            ExplainSection(input: ExplanationInput(vuln: vuln))
             Section("Summary") {
                 if let s = vuln.score {
                     LabeledContent("CVSS \(vuln.cvssVersion ?? "")") {

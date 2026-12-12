@@ -7,6 +7,7 @@ struct VigilApp: App {
     @StateObject private var store = VulnStore.shared
     @StateObject private var inventory = InventoryStore.shared
     @StateObject private var triage = TriageStore.shared
+    @StateObject private var explainer = ExplanationStore.shared
 
     init() {
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
@@ -18,6 +19,7 @@ struct VigilApp: App {
                 .environmentObject(store)
                 .environmentObject(inventory)
                 .environmentObject(triage)
+                .environmentObject(explainer)
                 .task {
                     _ = await Notifier.requestAuthorization()
                     BackgroundRefresh.schedule()

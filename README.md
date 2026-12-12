@@ -36,6 +36,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 - **EPSS-aware critical alerts** — "CVSS ≥ 9 *and* EPSS ≥ 3%" instead of every critical CVE (thresholds are adjustable). On a 3-day sample of live data this cut 161 critical CVEs down to fewer than 20.
 - **Product matching** — follow vendors/products (e.g. *Apple iOS*, *Google Chrome*, *Microsoft Windows*). Matching uses the CNA-reported affected products, NVD CPE data and KEV — not fragile keyword search. Bursts for one product are grouped into a single notification.
 - **Dependency inventory** — import a lockfile or SBOM (`package-lock.json`, `requirements.txt`, `go.mod`, `Gemfile.lock`, `Cargo.lock`, `composer.lock`, `Package.resolved`, CycloneDX or SPDX JSON) and Vigil checks every package version against [OSV.dev](https://osv.dev). You see which packages are vulnerable, the fixed version to upgrade to, and whether the bug is in CISA KEV or has a high EPSS score. New advisories for your packages trigger a notification.
+- **Plain-language explanations** — on iPhones with Apple Intelligence, tap *Explain in plain language* to get a short summary of what a vulnerability lets an attacker do, who is affected and what to do, in the app's language. It runs entirely on the device with Apple's on-device model; nothing is sent to a server.
 - **Triage** — mark a vulnerability as *fixed* or *not affecting you*, or snooze it for 7 or 30 days with a reminder. Closed items drop out of the lists and dashboard counts; swipe a row or use the status section on the detail screen.
 - **Apple security updates** — tracks Apple's security releases, shows fixed CVE counts and "may have been exploited" notes, and warns when your iOS version is behind.
 - **Private by design** — no account, no backend, no analytics, no third-party SDKs. Everything is fetched from public feeds and stored on the device. The only data that leaves the phone is the package names and versions of an imported inventory, sent to OSV.dev to look up advisories; the files themselves are never uploaded.
@@ -94,6 +95,7 @@ Vigil/Sources
 ├── OSV.swift               # OSV.dev client and advisory model
 ├── InventoryStore.swift    # inventory persistence, scanning, finding grouping
 ├── InventoryViews.swift    # inventory screens and dashboard card
+├── Explain.swift           # on-device plain-language explanations (Foundation Models)
 ├── Triage.swift            # fixed / not affected / snooze state, reminders, row actions
 └── Theme.swift             # colors, glass cards, background
 VigilTests/                 # unit tests for matching, rules, parsers and CVSS

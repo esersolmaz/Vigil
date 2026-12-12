@@ -237,6 +237,7 @@ struct FindingDetailView: View {
                     }
                 }
             }
+            ExplainSection(input: ExplanationInput(finding: finding))
             Section("Summary") {
                 if let s = a.score {
                     LabeledContent("CVSS \(a.cvssVector.flatMap(Self.cvssVersion) ?? "")") {
