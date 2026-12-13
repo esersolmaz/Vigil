@@ -28,6 +28,7 @@
 		3FA629F427234E4302272329 /* Report.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F510FC2D6835B08FD71218 /* Report.swift */; };
 		4479F9F7CEC6383B4811BCDE /* IntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6037126C9C054136AB25DB5 /* IntentTests.swift */; };
 		447CBE286D474613239A2A71 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC600F8EAEB10D26BDEEC364 /* Notifier.swift */; };
+		5A30411C704716E3CEE60B6A /* InventoryLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D6B148378306A11CA9DAD48 /* InventoryLinks.swift */; };
 		5D743E1E9F336457B312D6F0 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88955E3BB42208ED5A2095B /* Theme.swift */; };
 		640CAD4868363C1EB1DBAE74 /* Inventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9B4A7E84779B50B7731D785 /* Inventory.swift */; };
 		663ADC1599ECBBE3D5B6607D /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88955E3BB42208ED5A2095B /* Theme.swift */; };
@@ -37,6 +38,7 @@
 		763331CA9596B0FEB89C3AD6 /* InventoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B399A62854D8B5CD91D827 /* InventoryViews.swift */; };
 		77BF5FD9CAA24FFAA451789C /* CPESearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D42739EA366F0ABA8A9F9E /* CPESearch.swift */; };
 		7936DDF73B070627EB1F2204 /* MatchingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4878F0F292435A2FF98203F /* MatchingTests.swift */; };
+		7EEA0B494899F071558504C6 /* InventoryLinksTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86CA08FF67382CCD6E3240E8 /* InventoryLinksTests.swift */; };
 		832B0C3551D57AF50B6B677F /* ExplainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0834BC51A6DB68D8C211A02A /* ExplainTests.swift */; };
 		8338F1F61B71BB2828691525 /* ReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D03A56C23A0274E449C3EDFB /* ReportTests.swift */; };
 		8E79968C957B905272E0BCE3 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 559536703CFD2802B7F5CB7E /* AppShortcuts.xcstrings */; };
@@ -116,9 +118,11 @@
 		60E2BE2C8E787CDFCF90D0B6 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		68678E7D142B648AB17E56AE /* InventoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryTests.swift; sourceTree = "<group>"; };
 		6CCF0A50062350C353D4AFBB /* VigilWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = VigilWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		6D6B148378306A11CA9DAD48 /* InventoryLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryLinks.swift; sourceTree = "<group>"; };
 		73013683F39E8BD1622E0FC0 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		7AB484A1F6C542D944595DC4 /* OSV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSV.swift; sourceTree = "<group>"; };
 		827BB30803A8F9370287E8BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		86CA08FF67382CCD6E3240E8 /* InventoryLinksTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryLinksTests.swift; sourceTree = "<group>"; };
 		88AC7528D12D4CE62ECB66EE /* NuGetParsersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuGetParsersTests.swift; sourceTree = "<group>"; };
 		960E192B83735D58ECB169F1 /* GitHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHub.swift; sourceTree = "<group>"; };
 		A27D9FA6AD2C467FB55DD41A /* ProductVersions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductVersions.swift; sourceTree = "<group>"; };
@@ -199,6 +203,7 @@
 				BFC52C7B0A38A9A9CAAA3405 /* ExploitTests.swift */,
 				3536C2EF9AF8288ECB32C444 /* GitHubTests.swift */,
 				D6037126C9C054136AB25DB5 /* IntentTests.swift */,
+				86CA08FF67382CCD6E3240E8 /* InventoryLinksTests.swift */,
 				68678E7D142B648AB17E56AE /* InventoryTests.swift */,
 				B4878F0F292435A2FF98203F /* MatchingTests.swift */,
 				5B517D0737AF58F543236E2C /* MoreParsersTests.swift */,
@@ -239,6 +244,7 @@
 				EB4EAB0C77519C6E9A5B7CDC /* GitHubViews.swift */,
 				60E2BE2C8E787CDFCF90D0B6 /* Intents.swift */,
 				F9B4A7E84779B50B7731D785 /* Inventory.swift */,
+				6D6B148378306A11CA9DAD48 /* InventoryLinks.swift */,
 				D8067DB3ACFB5AE76D6BF740 /* InventoryStore.swift */,
 				E4B399A62854D8B5CD91D827 /* InventoryViews.swift */,
 				35B624095855ECFEBCB18AE1 /* Models.swift */,
@@ -412,6 +418,7 @@
 				0AFB4A08D52CC4F9E8EF6B86 /* GitHubViews.swift in Sources */,
 				CE24D538E0F909012C5344EE /* Intents.swift in Sources */,
 				640CAD4868363C1EB1DBAE74 /* Inventory.swift in Sources */,
+				5A30411C704716E3CEE60B6A /* InventoryLinks.swift in Sources */,
 				1480707ABAACA9E5C607CF2D /* InventoryStore.swift in Sources */,
 				763331CA9596B0FEB89C3AD6 /* InventoryViews.swift in Sources */,
 				015FC461CA2114BB13863291 /* Models.swift in Sources */,
@@ -445,6 +452,7 @@
 				018F2AB0989FD4C741D91015 /* ExploitTests.swift in Sources */,
 				3339C65D27102D0AE1BA901F /* GitHubTests.swift in Sources */,
 				4479F9F7CEC6383B4811BCDE /* IntentTests.swift in Sources */,
+				7EEA0B494899F071558504C6 /* InventoryLinksTests.swift in Sources */,
 				B09AF79A5160CADC833A6A93 /* InventoryTests.swift in Sources */,
 				7936DDF73B070627EB1F2204 /* MatchingTests.swift in Sources */,
 				B7CF7411560BA905A5530EBE /* MoreParsersTests.swift in Sources */,

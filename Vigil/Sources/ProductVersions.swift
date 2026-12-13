@@ -146,9 +146,26 @@ extension ProductRef {
 }
 
 extension ProductWatch {
+    /// The entered versions, as written: "3.0.13" or several, "3.0.13, 1.1.1w". nil for none or an all-products watch.
     var trimmedVersion: String? {
-        guard let v = version?.trimmingCharacters(in: .whitespaces), !v.isEmpty, product != nil else { return nil }
-        return v
+        let list = versionList
+        return list.isEmpty ? nil : list.joined(separator: ", ")
+    }
+
+    /// Versions split on commas and semicolons; empty for an all-products watch.
+    var versionList: [String] {
+        guard product != nil, let version else { return [] }
+        var seen = Set<String>()
+        return version.split(whereSeparator: { $0 == "," || $0 == ";" })
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty && seen.insert($0).inserted }
+    }
+
+    /// One entry's verdict over all entered versions: affected if any is, not affected if all are not.
+    func verdict(for ref: ProductRef) -> VersionVerdict {
+        let list = versionList
+        guard !list.isEmpty else { return .unknown }
+        return Self.combine(list.map { ref.verdict(for: $0) })
     }
 
     /// nil when the CVE does not name this product. Over several matching entries (CNA, NVD CPE, KEV)
@@ -156,10 +173,13 @@ extension ProductWatch {
     func verdict(for v: Vuln) -> VersionVerdict? {
         let refs = v.allProducts.filter(matches)
         guard !refs.isEmpty else { return nil }
-        guard let version = trimmedVersion else { return .unknown }
-        let verdicts = refs.map { $0.verdict(for: version) }
+        guard !versionList.isEmpty else { return .unknown }
+        return Self.combine(refs.map { verdict(for: $0) })
+    }
+
+    static func combine(_ verdicts: [VersionVerdict]) -> VersionVerdict {
         if verdicts.contains(.affected) { return .affected }
-        if verdicts.contains(.unknown) { return .unknown }
+        if verdicts.contains(.unknown) || verdicts.isEmpty { return .unknown }
         return .notAffected
     }
 }

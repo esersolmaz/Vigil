@@ -25,6 +25,7 @@ struct VigilApp: App {
                 .environmentObject(exploits)
                 .environmentObject(vendors)
                 .task {
+                    InventoryStore.followInventory(inventory.sources)
                     _ = await Notifier.requestAuthorization()
                     BackgroundRefresh.schedule()
                     await store.refresh(trigger: .launch)

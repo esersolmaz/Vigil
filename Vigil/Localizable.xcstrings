@@ -842,12 +842,12 @@
         }
       }
     },
-    "CVEs whose listed versions do not include yours are no longer alerts. When a record gives no comparable versions the CVE stays an alert. Use the vendor's numbering, e.g. 7.2.5 rather than 7.2 patch 5.": {
+    "CVEs whose listed versions do not include yours are no longer alerts. When a record gives no comparable versions the CVE stays an alert. Use the vendor's numbering, e.g. 7.2.5 rather than 7.2 patch 5; separate several versions with commas.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Listelenen sürümleri seninkini kapsamayan CVE'ler artık uyarı olmaz. Kayıtta karşılaştırılabilir sürüm yoksa CVE uyarı olarak kalır. Üreticinin numaralandırmasını kullan: \"7.2 yama 5\" yerine 7.2.5 gibi."
+            "value": "Listelenen sürümleri seninkini kapsamayan CVE'ler artık uyarı olmaz. Kayıtta karşılaştırılabilir sürüm yoksa CVE uyarı olarak kalır. Üreticinin numaralandırmasını kullan: \"7.2 yama 5\" yerine 7.2.5 gibi; birden çok sürümü virgülle ayır."
           }
         }
       }
@@ -1241,6 +1241,16 @@
         }
       }
     },
+    "Ecosystem": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekosistem"
+          }
+        }
+      }
+    },
     "Explain in plain language": {
       "localizations": {
         "tr": {
@@ -1357,6 +1367,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ sürümünde düzeltildi"
+          }
+        }
+      }
+    },
+    "Followed as": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takip adı"
+          }
+        }
+      }
+    },
+    "Followed as %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ olarak takipte"
+          }
+        }
+      }
+    },
+    "Follows package": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlı paket"
           }
         }
       }
@@ -2554,6 +2594,16 @@
         }
       }
     },
+    "Package": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paket"
+          }
+        }
+      }
+    },
     "Package names and versions are sent to OSV.dev (run by Google) to look up advisories. The files themselves never leave your iPhone.": {
       "localizations": {
         "tr": {
@@ -2610,6 +2660,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sürüm girmek için tek bir ürün seç."
+          }
+        }
+      }
+    },
+    "Pick the product CVE records use for this package. Its version then follows your inventory, so CVEs for other versions stop alerting. Inventory packages are already checked against OSV.dev; this adds NVD, CNA and KEV matching.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu paket için CVE kayıtlarında kullanılan ürünü seç. Sürümü envanterini izler; böylece başka sürümlerin CVE'leri uyarı üretmez. Envanter paketleri zaten OSV.dev ile taranıyor; bu, NVD, CNA ve KEV eşleştirmesini ekler."
           }
         }
       }
@@ -3104,6 +3164,16 @@
         }
       }
     },
+    "Search the NVD CPE dictionary": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NVD CPE sözlüğünde ara"
+          }
+        }
+      }
+    },
     "Searches descriptions for whole words. Produces more false matches than product matching.": {
       "localizations": {
         "tr": {
@@ -3364,6 +3434,26 @@
         }
       }
     },
+    "Stop following": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı kaldır"
+          }
+        }
+      }
+    },
+    "Stop following the inventory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envanter bağlantısını kaldır"
+          }
+        }
+      }
+    },
     "Summary": {
       "localizations": {
         "tr": {
@@ -3420,6 +3510,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dokunarak gün ayrıntısını gör. Henüz puanlanmamış %lld kayıt grafikte yok."
+          }
+        }
+      }
+    },
+    "Tap a package to follow it as a product: its CVEs are then matched with the version from your inventory.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir paketi ürün olarak takip etmek için dokun: CVE'leri envanterindeki sürümle eşleştirilir."
           }
         }
       }
@@ -3514,6 +3614,16 @@
         }
       }
     },
+    "The version is taken from your inventory and updated whenever a file is imported or synced. Several versions in the inventory are all checked.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm envanterinden alınır ve her dosya içe aktarıldığında ya da eşitlendiğinde güncellenir. Envanterde birden çok sürüm varsa hepsi kontrol edilir."
+          }
+        }
+      }
+    },
     "There are no vulnerabilities to show for this filter.": {
       "localizations": {
         "tr": {
@@ -3580,6 +3690,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplam"
+          }
+        }
+      }
+    },
+    "Track as product": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürün olarak takip et"
           }
         }
       }
@@ -3714,6 +3834,16 @@
         }
       }
     },
+    "Version in use": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılan sürüm"
+          }
+        }
+      }
+    },
     "Version in use (e.g. 7.2.5)": {
       "localizations": {
         "tr": {
@@ -3730,6 +3860,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanılan sürüm (isteğe bağlı, ör. 7.2.5)"
+          }
+        }
+      }
+    },
+    "Versions in inventory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envanterdeki sürümler"
           }
         }
       }

@@ -373,7 +373,7 @@ struct VulnDetailView: View {
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                                 if let watch, let version = watch.trimmedVersion {
-                                    VersionVerdictLabel(verdict: p.verdict(for: version), version: version)
+                                    VersionVerdictLabel(verdict: watch.verdict(for: p), version: version)
                                 }
                             }
                         } icon: {
@@ -671,14 +671,20 @@ struct ProductWatchEditor: View {
                 Section {
                     LabeledContent("Vendor", value: w.vendor)
                     LabeledContent("Product", value: w.product ?? String(localized: "All products"))
-                    if w.product != nil {
+                    if let link = w.link {
+                        LabeledContent("Version in use", value: w.trimmedVersion ?? "–")
+                        LabeledContent("Follows package", value: "\(link.name) (\(link.ecosystemName))")
+                        Button("Stop following the inventory") { store.settings.products[i].link = nil }
+                    } else if w.product != nil {
                         TextField("Version in use (e.g. 7.2.5)", text: $version)
                             .autocorrectionDisabled().textInputAutocapitalization(.never).keyboardType(.numbersAndPunctuation)
                             .onSubmit(save)
                     }
                 } footer: {
-                    if w.product != nil {
-                        Text("CVEs whose listed versions do not include yours are no longer alerts. When a record gives no comparable versions the CVE stays an alert. Use the vendor's numbering, e.g. 7.2.5 rather than 7.2 patch 5.")
+                    if w.link != nil {
+                        Text("The version is taken from your inventory and updated whenever a file is imported or synced. Several versions in the inventory are all checked.")
+                    } else if w.product != nil {
+                        Text("CVEs whose listed versions do not include yours are no longer alerts. When a record gives no comparable versions the CVE stays an alert. Use the vendor's numbering, e.g. 7.2.5 rather than 7.2 patch 5; separate several versions with commas.")
                     } else {
                         Text("Pick a single product to enter a version.")
                     }
@@ -713,7 +719,7 @@ struct ProductWatchEditor: View {
     }
 
     private func save() {
-        guard let i = index else { return }
+        guard let i = index, store.settings.products[i].link == nil else { return }
         let v = version.trimmingCharacters(in: .whitespaces)
         let new = v.isEmpty ? nil : v
         if store.settings.products[i].version != new { store.settings.products[i].version = new }

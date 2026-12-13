@@ -345,6 +345,7 @@ struct SourceDetailView: View {
     @State private var query = ""
     @State private var confirmRemove = false
     @State private var syncing = false
+    @State private var tracking: InventoryPackage?
 
     init(source: InventorySource) { initial = source }
 
@@ -417,8 +418,15 @@ struct SourceDetailView: View {
                     }
                 }
             }
-            Section("All packages") {
-                ForEach(packages) { PackageLine(package: $0, vulnerable: vulnerableIDs.contains($0.id)) }
+            Section {
+                ForEach(packages) { pkg in
+                    Button { tracking = pkg } label: {
+                        PackageLine(package: pkg, vulnerable: vulnerableIDs.contains(pkg.id))
+                    }
+                    .tint(.primary)
+                }
+            } header: { Text("All packages") } footer: {
+                Text("Tap a package to follow it as a product: its CVEs are then matched with the version from your inventory.")
             }
             Section {
                 Button("Remove from inventory", role: .destructive) { confirmRemove = true }
@@ -427,6 +435,7 @@ struct SourceDetailView: View {
         .searchable(text: $query, prompt: "Search packages")
         .navigationTitle(source.name)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $tracking) { TrackPackageSheet(package: $0) }
         .confirmationDialog("Remove \(source.name)?", isPresented: $confirmRemove, titleVisibility: .visible) {
             Button("Remove", role: .destructive) {
                 inventory.remove(source)
@@ -437,11 +446,16 @@ struct SourceDetailView: View {
 }
 
 struct PackageLine: View {
+    @EnvironmentObject var store: VulnStore
     let package: InventoryPackage
     var vulnerable = false
 
     var body: some View {
         HStack {
+            if let w = store.settings.watch(following: package) {
+                Image(systemName: "star.fill").foregroundStyle(Color.accentColor).font(.caption)
+                    .accessibilityLabel(Text("Followed as \(w.label)"))
+            }
             if vulnerable { Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Theme.warning).accessibilityLabel("Vulnerable") }
             VStack(alignment: .leading, spacing: 1) {
                 Text(package.name).font(.subheadline).lineLimit(1)

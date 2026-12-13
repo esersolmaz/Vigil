@@ -103,8 +103,10 @@ struct ProductWatch: Codable, Hashable, Identifiable {
     var vendor: String
     /// nil: üreticinin tüm ürünleri
     var product: String?
-    /// The version in use ("7.2.5"). CVEs whose listed versions all exclude it are not matched.
+    /// The version in use ("7.2.5", or several: "3.0.13, 1.1.1w"). CVEs whose listed versions exclude all of them are not matched.
     var version: String? = nil
+    /// Set when the version follows an inventory package; refreshed whenever the inventory changes.
+    var link: InventoryLink? = nil
 
     var id: String { "\(Norm.key(vendor))/\(product.map(Norm.key) ?? "*")" }
     var label: String {

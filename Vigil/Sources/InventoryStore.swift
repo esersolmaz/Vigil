@@ -21,7 +21,14 @@ final class InventoryStore: ObservableObject {
         var allIDs: [String] { [advisory.id] + otherIDs }
     }
 
-    @Published private(set) var sources: [InventorySource] = []
+    @Published private(set) var sources: [InventorySource] = [] {
+        didSet { if sources != oldValue { Self.followInventory(sources) } }
+    }
+
+    /// Keeps the versions of products linked to inventory packages current.
+    static func followInventory(_ sources: [InventorySource]) {
+        VulnStore.shared.settings.applyInventory(sources.flatMap(\.packages))
+    }
     @Published private(set) var advisories: [String: OSVAdvisory] = [:]
     /// Package id → advisory ids from the last scan.
     @Published private(set) var hits: [String: [String]] = [:]
