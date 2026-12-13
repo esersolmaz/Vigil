@@ -80,6 +80,23 @@ enum FeedFilter: String, CaseIterable, Identifiable {
     }
 }
 
+extension FeedFilter {
+    /// The entries this filter shows; shared by the feed and the Shortcuts actions.
+    @MainActor
+    func select(_ items: [Vuln], settings s: AlertSettings, exploits: ExploitIndex, now: Date = Date()) -> [Vuln] {
+        let monthAgo = now.addingTimeInterval(-30 * 86_400)
+        let weekAgo = now.addingTimeInterval(-7 * 86_400)
+        switch self {
+        case .alerts: return items.filter { !s.reasons(for: $0, exploit: exploits.info($0.id)).isEmpty && $0.activityDate >= weekAgo }
+        case .products: return items.filter { !s.matchedProducts(for: $0).isEmpty }
+        case .kev: return items.filter(\.inKEV)
+        case .exploit: return items.filter { exploits.info($0.id)?.hasAttackCode == true }
+        case .critical: return items.filter { ($0.score ?? 0) >= s.criticalThreshold }
+        case .all: return items.filter { $0.activityDate >= monthAgo }
+        }
+    }
+}
+
 struct FeedView: View {
     @EnvironmentObject var store: VulnStore
     @EnvironmentObject var exploits: ExploitIndex
@@ -88,18 +105,7 @@ struct FeedView: View {
     @AppStorage("feed.showClosed") private var showClosed = false
 
     private var filtered: [Vuln] {
-        let monthAgo = Date().addingTimeInterval(-30 * 86_400)
-        let weekAgo = Date().addingTimeInterval(-7 * 86_400)
-        let s = store.settings
-        let base: [Vuln]
-        switch store.feedFilter {
-        case .alerts: base = store.items.filter { !s.reasons(for: $0, exploit: exploits.info($0.id)).isEmpty && $0.activityDate >= weekAgo }
-        case .products: base = store.items.filter { !s.matchedProducts(for: $0).isEmpty }
-        case .kev: base = store.items.filter(\.inKEV)
-        case .exploit: base = store.items.filter { exploits.info($0.id)?.hasAttackCode == true }
-        case .critical: base = store.items.filter { ($0.score ?? 0) >= s.criticalThreshold }
-        case .all: base = store.items.filter { $0.activityDate >= monthAgo }
-        }
+        let base = store.feedFilter.select(store.items, settings: store.settings, exploits: exploits)
         let q = query.trimmingCharacters(in: .whitespaces)
         guard !q.isEmpty else { return base }
         return base.filter { v in

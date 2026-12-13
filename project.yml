@@ -17,7 +17,7 @@ targets:
   Vigil:
     type: application
     platform: iOS
-    sources: [Vigil/Sources, Shared, Vigil/Assets.xcassets, Vigil/Localizable.xcstrings]
+    sources: [Vigil/Sources, Shared, Vigil/Assets.xcassets, Vigil/Localizable.xcstrings, Vigil/AppShortcuts.xcstrings]
     dependencies:
       - target: VigilWidget
     entitlements:

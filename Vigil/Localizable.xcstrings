@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        }
+      }
+    },
     "%@ %@": {
       "shouldTranslate": false
     },
@@ -223,6 +233,16 @@
         }
       }
     },
+    "%lld entries in %@ for the last %lld days.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son %3$lld günde %2$@ listesinde %1$lld kayıt var."
+          }
+        }
+      }
+    },
     "%lld files · %lld packages · %lld vulnerable": {
       "localizations": {
         "tr": {
@@ -293,12 +313,32 @@
         }
       }
     },
+    "%lld open advisories for your %lld packages, %lld in KEV.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld paketin için %1$lld açık bulgu var, %3$lld tanesi KEV'de."
+          }
+        }
+      }
+    },
     "%lld packages you use have vulnerabilities in the CISA KEV catalog. Update them.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kullandığın %lld paketin CISA KEV kataloğunda yer alan zafiyeti var. Bu paketleri güncelle."
+          }
+        }
+      }
+    },
+    "%lld vulnerabilities": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld zafiyet"
           }
         }
       }
@@ -669,6 +709,16 @@
         }
       }
     },
+    "Apple updates": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple güncellemeleri"
+          }
+        }
+      }
+    },
     "Attack code is public, so attempts are more likely. Patch first. Use these links only on systems you are allowed to test.": {
       "localizations": {
         "tr": {
@@ -758,6 +808,16 @@
     "CVSS %@": {
       "shouldTranslate": false
     },
+    "CVSS score": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CVSS puanı"
+          }
+        }
+      }
+    },
     "CVSS threshold": {
       "localizations": {
         "tr": {
@@ -824,6 +884,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "CISA KEV, NVD, EPSS ve Apple kaynakları kontrol ediliyor."
+          }
+        }
+      }
+    },
+    "Checks your imported packages against OSV.dev now and returns the number of open advisories.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklediğin paketleri şimdi OSV.dev'de denetler ve açık bulgu sayısını döndürür."
           }
         }
       }
@@ -908,12 +978,32 @@
         }
       }
     },
+    "Create Security Report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik Raporu Oluştur"
+          }
+        }
+      }
+    },
     "Create a fine-grained token on GitHub with read-only access to Contents for the repositories you want. It is stored only in this iPhone's Keychain and sent only to api.github.com.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "GitHub’da, istediğin depolar için Contents iznine yalnızca okuma erişimi olan ince ayarlı (fine-grained) bir token oluştur. Token yalnızca bu iPhone’un Anahtar Zinciri’nde saklanır ve yalnızca api.github.com’a gönderilir."
+          }
+        }
+      }
+    },
+    "Creates the PDF report with the status, open alerts, inventory findings, vendor advisories and triage summary.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durum, açık uyarılar, envanter bulguları, satıcı duyuruları ve değerlendirme özetiyle PDF raporu oluşturur."
           }
         }
       }
@@ -978,6 +1068,16 @@
         }
       }
     },
+    "Days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün"
+          }
+        }
+      }
+    },
     "Denied": {
       "localizations": {
         "tr": {
@@ -1014,6 +1114,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beni etkilemiyor"
+          }
+        }
+      }
+    },
+    "Downloads CISA KEV, NVD, EPSS, exploit and vendor feeds now, rescans your inventory and sends the usual notifications. Returns the number of new alerts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CISA KEV, NVD, EPSS, istismar ve satıcı akışlarını şimdi indirir, envanteri yeniden tarar ve her zamanki bildirimleri gönderir. Yeni uyarı sayısını döndürür."
           }
         }
       }
@@ -1081,6 +1191,16 @@
         }
       }
     },
+    "Exploitation probability (EPSS)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstismar olasılığı (EPSS)"
+          }
+        }
+      }
+    },
     "Exploited": {
       "localizations": {
         "tr": {
@@ -1127,6 +1247,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "EPSS ile süz"
+          }
+        }
+      }
+    },
+    "Find ${kind} from the last ${days} days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son ${days} günün ${kind} kayıtlarını bul"
+          }
+        }
+      }
+    },
+    "Find Vulnerabilities": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zafiyetleri Bul"
           }
         }
       }
@@ -1187,6 +1327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple Intelligence tarafından cihazında üretildi; hiçbir sunucuya veri gönderilmez. Hata içerebilir, bir şey yapmadan önce kaynağı kontrol et."
+          }
+        }
+      }
+    },
+    "Get Security Status": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik Durumunu Al"
           }
         }
       }
@@ -1374,6 +1524,16 @@
         }
       }
     },
+    "In CISA KEV": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CISA KEV'de"
+          }
+        }
+      }
+    },
     "Include closed entries": {
       "localizations": {
         "tr": {
@@ -1430,6 +1590,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envanter: %lld açık"
+          }
+        }
+      }
+    },
+    "KEV Additions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KEV Eklemeleri"
+          }
+        }
+      }
+    },
+    "KEV additions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KEV eklemeleri"
           }
         }
       }
@@ -1514,12 +1694,42 @@
         }
       }
     },
+    "Limit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla"
+          }
+        }
+      }
+    },
+    "Link": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı"
+          }
+        }
+      }
+    },
     "Links": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Bağlantılar"
+          }
+        }
+      }
+    },
+    "List": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste"
           }
         }
       }
@@ -1590,6 +1800,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Metasploit, Exploit-DB ve Nuclei günde iki kez denetlenir; değişmeyen listeler yeniden indirilmez. Exploit-DB (yaklaşık 10 MB) yalnızca Wi-Fi'da indirilir. Henüz KEV'de olmayan, CVSS 7+ olan veya ürünlerinle eşleşen bir CVE için ve envanterindeki kayıtlar için saldırı kodu yayımlandığında bildirim alırsın."
+          }
+        }
+      }
+    },
+    "Most urgent: %@, %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En acili: %1$@, %2$@."
+          }
+        }
+      }
+    },
+    "My Products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürünlerim"
           }
         }
       }
@@ -1854,6 +2084,16 @@
         }
       }
     },
+    "No open advisories for your %lld packages.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld paketin için açık bulgu yok."
+          }
+        }
+      }
+    },
     "No open advisories for your packages.": {
       "localizations": {
         "tr": {
@@ -1974,6 +2214,16 @@
         }
       }
     },
+    "Nothing in %@ for the last %lld days.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son %2$lld günde %1$@ listesinde kayıt yok."
+          }
+        }
+      }
+    },
     "Notification permission": {
       "localizations": {
         "tr": {
@@ -2054,12 +2304,32 @@
         }
       }
     },
+    "Open Vigil Section": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil Bölümünü Aç"
+          }
+        }
+      }
+    },
     "Open Vigil once to load data.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Verileri yüklemek için Vigil’i bir kez aç."
+          }
+        }
+      }
+    },
+    "Open Vulnerability": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zafiyeti Aç"
           }
         }
       }
@@ -2100,6 +2370,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Satıcının duyurusunu aç"
+          }
+        }
+      }
+    },
+    "Opens a CVE in Vigil.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir CVE kaydını Vigil'de açar."
+          }
+        }
+      }
+    },
+    "Opens a screen of Vigil.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil'in bir ekranını açar."
           }
         }
       }
@@ -2234,6 +2524,16 @@
         }
       }
     },
+    "Public Exploits": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık İstismarlar"
+          }
+        }
+      }
+    },
     "Public exploit": {
       "localizations": {
         "tr": {
@@ -2354,6 +2654,46 @@
         }
       }
     },
+    "Refresh": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenile"
+          }
+        }
+      }
+    },
+    "Refresh Vulnerabilities": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zafiyetleri Yenile"
+          }
+        }
+      }
+    },
+    "Refreshed. %lld new alerts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenilendi. %lld yeni uyarı var."
+          }
+        }
+      }
+    },
+    "Refreshed. No new alerts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenilendi. Yeni uyarı yok."
+          }
+        }
+      }
+    },
     "Remind me in 30 days": {
       "localizations": {
         "tr": {
@@ -2464,6 +2804,16 @@
         }
       }
     },
+    "Report created: %lld pages. Add a Share or Save File action after this one to send it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapor oluşturuldu: %lld sayfa. Göndermek için bu eylemden sonra Paylaş veya Dosyayı Kaydet eylemini ekle."
+          }
+        }
+      }
+    },
     "Repository": {
       "localizations": {
         "tr": {
@@ -2490,6 +2840,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Depo kökü"
+          }
+        }
+      }
+    },
+    "Returns alerts, new KEV entries, entries for your products, entries with public exploit code or critical ones, most urgent first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarıları, yeni KEV kayıtlarını, ürünlerinle ilgili kayıtları, açık istismar kodu olanları veya kritik olanları en acilden başlayarak döndürür."
           }
         }
       }
@@ -2530,6 +2890,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtlı"
+          }
+        }
+      }
+    },
+    "Scan Inventory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envanteri Tara"
           }
         }
       }
@@ -2584,12 +2954,42 @@
         }
       }
     },
+    "Section": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bölüm"
+          }
+        }
+      }
+    },
     "Security Dashboard": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Güvenlik Paneli"
+          }
+        }
+      }
+    },
+    "Security Report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik Raporu"
+          }
+        }
+      }
+    },
+    "Security Status": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik Durumu"
           }
         }
       }
@@ -2864,6 +3264,16 @@
         }
       }
     },
+    "Tells whether anything needs your attention: iOS updates, exploited vulnerabilities in your products or inventory, and open alerts.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlgilenmen gereken bir şey olup olmadığını söyler: iOS güncellemeleri, ürünlerinde veya envanterinde istismar edilen zafiyetler ve açık uyarılar."
+          }
+        }
+      }
+    },
     "Test notification: notifications are working.": {
       "localizations": {
         "tr": {
@@ -2960,6 +3370,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saat"
+          }
+        }
+      }
+    },
+    "Title": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlık"
           }
         }
       }
@@ -3167,6 +3587,16 @@
         }
       }
     },
+    "Vulnerability": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zafiyet"
+          }
+        }
+      }
+    },
     "Vulnerable": {
       "localizations": {
         "tr": {
@@ -3267,12 +3697,32 @@
         }
       }
     },
+    "alerts": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uyarılar"
+          }
+        }
+      }
+    },
     "by CVSS": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "CVSS'e göre"
+          }
+        }
+      }
+    },
+    "critical": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kritik"
           }
         }
       }
@@ -3370,6 +3820,16 @@
         }
       }
     },
+    "my products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ürünlerim"
+          }
+        }
+      }
+    },
     "owner/repository or GitHub link": {
       "localizations": {
         "tr": {
@@ -3396,6 +3856,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "pom.xml yalnızca sürümü yazılı doğrudan bağımlılıkları listeler. Tüm bağımlılık ağacı için bir CycloneDX SBOM içe aktar (örneğin CycloneDX Maven eklentisiyle)."
+          }
+        }
+      }
+    },
+    "public exploits": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "açık istismarlar"
           }
         }
       }

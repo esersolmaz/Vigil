@@ -1,0 +1,116 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "${applicationName} ${kind}": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ${kind}"
+          }
+        }
+      }
+    },
+    "${applicationName} security report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} güvenlik raporu"
+          }
+        }
+      }
+    },
+    "${applicationName} status": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} durumu"
+          }
+        }
+      }
+    },
+    "Check for new vulnerabilities in ${applicationName}": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ile yeni zafiyetleri kontrol et"
+          }
+        }
+      }
+    },
+    "Check security with ${applicationName}": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ile güvenliği kontrol et"
+          }
+        }
+      }
+    },
+    "Create a ${applicationName} report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} raporu oluştur"
+          }
+        }
+      }
+    },
+    "Refresh ${applicationName}": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} yenile"
+          }
+        }
+      }
+    },
+    "Scan inventory with ${applicationName}": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ile envanteri tara"
+          }
+        }
+      }
+    },
+    "Scan my packages in ${applicationName}": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} paketlerimi tara"
+          }
+        }
+      }
+    },
+    "Show ${kind} in ${applicationName}": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ile ${kind} göster"
+          }
+        }
+      }
+    },
+    "What's my ${applicationName} status": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} durumum ne"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
