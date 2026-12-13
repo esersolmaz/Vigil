@@ -293,6 +293,16 @@
         }
       }
     },
+    "%lld of %lld do not affect your version.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld / %2$lld kayıt senin sürümünü etkilemiyor."
+          }
+        }
+      }
+    },
     "%lld of %lld shown, most urgent first": {
       "localizations": {
         "tr": {
@@ -828,6 +838,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "CVE"
+          }
+        }
+      }
+    },
+    "CVEs whose listed versions do not include yours are no longer alerts. When a record gives no comparable versions the CVE stays an alert. Use the vendor's numbering, e.g. 7.2.5 rather than 7.2 patch 5.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listelenen sürümleri seninkini kapsamayan CVE'ler artık uyarı olmaz. Kayıtta karşılaştırılabilir sürüm yoksa CVE uyarı olarak kalır. Üreticinin numaralandırmasını kullan: \"7.2 yama 5\" yerine 7.2.5 gibi."
           }
         }
       }
@@ -1814,12 +1834,12 @@
         }
       }
     },
-    "Matched against the products reported by the CVE Numbering Authority (CNA), NVD CPE data and CISA KEV. Many new CVEs for the same product are grouped into one notification.": {
+    "Matched against the products reported by the CVE Numbering Authority (CNA), NVD CPE data and CISA KEV. Many new CVEs for the same product are grouped into one notification. Tap a product to enter the version you use.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "CVE'yi yayımlayan kuruluşun (CNA) bildirdiği ürünler, NVD CPE verisi ve CISA KEV ile eşleştirilir. Aynı üründe çok sayıda yeni CVE varsa tek bildirimde toplanır."
+            "value": "CVE'yi yayımlayan kuruluşun (CNA) bildirdiği ürünler, NVD CPE verisi ve CISA KEV ile eşleştirilir. Aynı üründe çok sayıda yeni CVE varsa tek bildirimde toplanır. Kullandığın sürümü girmek için ürüne dokun."
           }
         }
       }
@@ -2274,6 +2294,16 @@
         }
       }
     },
+    "Not determined for version %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sürümü için belirlenemedi"
+          }
+        }
+      }
+    },
     "Not scored yet": {
       "localizations": {
         "tr": {
@@ -2574,6 +2604,16 @@
         }
       }
     },
+    "Pick a single product to enter a version.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm girmek için tek bir ürün seç."
+          }
+        }
+      }
+    },
     "Preparing an explanation on your iPhone…": {
       "localizations": {
         "tr": {
@@ -2760,6 +2800,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanıma hazır saldırı modülü"
+          }
+        }
+      }
+    },
+    "Recent CVEs for this product": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ürünün son CVE'leri"
           }
         }
       }
@@ -3484,6 +3534,16 @@
         }
       }
     },
+    "This product is no longer watched.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ürün artık takip edilmiyor."
+          }
+        }
+      }
+    },
     "Time": {
       "localizations": {
         "tr": {
@@ -3654,6 +3714,26 @@
         }
       }
     },
+    "Version in use (e.g. 7.2.5)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılan sürüm (ör. 7.2.5)"
+          }
+        }
+      }
+    },
+    "Version in use (optional, e.g. 7.2.5)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılan sürüm (isteğe bağlı, ör. 7.2.5)"
+          }
+        }
+      }
+    },
     "Vigil": {
       "shouldTranslate": false
     },
@@ -3817,12 +3897,42 @@
         }
       }
     },
+    "Your version %@ is affected": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sürümün etkileniyor"
+          }
+        }
+      }
+    },
+    "Your version %@ is not affected": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sürümün etkilenmiyor"
+          }
+        }
+      }
+    },
     "alerts": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "uyarılar"
+          }
+        }
+      }
+    },
+    "all versions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tüm sürümler"
           }
         }
       }
@@ -3946,6 +4056,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ürünlerim"
+          }
+        }
+      }
+    },
+    "not %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hariç"
           }
         }
       }

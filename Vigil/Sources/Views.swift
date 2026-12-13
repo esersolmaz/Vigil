@@ -353,13 +353,29 @@ struct VulnDetailView: View {
             }
             ExploitSection(ids: [vuln.id])
             TriageSection(key: TriageBook.key(vuln), reminder: .vuln(vuln))
-            let products = vuln.allProducts
+            // Watched products first, so the 12 shown include them.
+            let watchedFirst = vuln.allProducts.enumerated().sorted { a, b in
+                let wa = store.settings.products.contains { $0.matches(a.element) }
+                let wb = store.settings.products.contains { $0.matches(b.element) }
+                return wa != wb ? wa : a.offset < b.offset
+            }
+            let products = watchedFirst.map(\.element)
             if !products.isEmpty {
                 Section("Affected products") {
                     ForEach(Array(products.prefix(12).enumerated()), id: \.offset) { _, p in
-                        let watched = store.settings.products.contains { $0.matches(p) }
+                        let watch = store.settings.products.first { $0.matches(p) }
+                        let watched = watch != nil
                         Label {
-                            Text("\(p.vendor) · \(p.product)")
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("\(p.vendor) · \(p.product)")
+                                if let ranges = p.ranges, !ranges.isEmpty {
+                                    Text(ranges.prefix(4).map(\.text).joined(separator: ", ") + (ranges.count > 4 ? " …" : ""))
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
+                                if let watch, let version = watch.trimmedVersion {
+                                    VersionVerdictLabel(verdict: p.verdict(for: version), version: version)
+                                }
+                            }
                         } icon: {
                             Image(systemName: watched ? "star.fill" : "shippingbox").foregroundStyle(watched ? Color.accentColor : .secondary)
                         }
@@ -494,12 +510,14 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    ForEach(store.settings.products) { Text($0.label) }
-                        .onDelete { store.settings.products.remove(atOffsets: $0) }
+                    ForEach(store.settings.products) { w in
+                        NavigationLink { ProductWatchEditor(watchID: w.id) } label: { Text(w.label) }
+                    }
+                    .onDelete { store.settings.products.remove(atOffsets: $0) }
                     NavigationLink("Add product") { ProductPickerView() }
                     Toggle("Notify on product matches", isOn: $store.settings.notifyProducts)
                 } header: { Text("My products") } footer: {
-                    Text("Matched against the products reported by the CVE Numbering Authority (CNA), NVD CPE data and CISA KEV. Many new CVEs for the same product are grouped into one notification.")
+                    Text("Matched against the products reported by the CVE Numbering Authority (CNA), NVD CPE data and CISA KEV. Many new CVEs for the same product are grouped into one notification. Tap a product to enter the version you use.")
                 }
 
                 Section {
@@ -619,6 +637,98 @@ struct SettingsView: View {
     }
 }
 
+struct VersionVerdictLabel: View {
+    let verdict: VersionVerdict
+    let version: String
+
+    var body: some View {
+        switch verdict {
+        case .affected:
+            Label("Your version \(version) is affected", systemImage: "exclamationmark.triangle.fill")
+                .font(.caption.weight(.semibold)).foregroundStyle(Theme.critical)
+        case .notAffected:
+            Label("Your version \(version) is not affected", systemImage: "checkmark.shield.fill")
+                .font(.caption.weight(.semibold)).foregroundStyle(Theme.good)
+        case .unknown:
+            Label("Not determined for version \(version)", systemImage: "questionmark.circle")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// Version entry for a watched product, with how recent CVEs for it relate to that version.
+struct ProductWatchEditor: View {
+    @EnvironmentObject var store: VulnStore
+    let watchID: String
+    @State private var version = ""
+
+    private var index: Int? { store.settings.products.firstIndex { $0.id == watchID } }
+
+    var body: some View {
+        Form {
+            if let i = index {
+                let w = store.settings.products[i]
+                Section {
+                    LabeledContent("Vendor", value: w.vendor)
+                    LabeledContent("Product", value: w.product ?? String(localized: "All products"))
+                    if w.product != nil {
+                        TextField("Version in use (e.g. 7.2.5)", text: $version)
+                            .autocorrectionDisabled().textInputAutocapitalization(.never).keyboardType(.numbersAndPunctuation)
+                            .onSubmit(save)
+                    }
+                } footer: {
+                    if w.product != nil {
+                        Text("CVEs whose listed versions do not include yours are no longer alerts. When a record gives no comparable versions the CVE stays an alert. Use the vendor's numbering, e.g. 7.2.5 rather than 7.2 patch 5.")
+                    } else {
+                        Text("Pick a single product to enter a version.")
+                    }
+                }
+                let recent = recentMatches(w)
+                if !recent.isEmpty {
+                    Section {
+                        ForEach(recent, id: \.vuln.id) { row in
+                            NavigationLink { VulnDetailView(vuln: row.vuln) } label: {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(row.vuln.id).font(.callout.monospaced())
+                                    Text(row.vuln.title).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                    if let v = w.trimmedVersion { VersionVerdictLabel(verdict: row.verdict, version: v) }
+                                }
+                            }
+                        }
+                    } header: { Text("Recent CVEs for this product") } footer: {
+                        if w.trimmedVersion != nil {
+                            let hidden = recent.filter { $0.verdict == .notAffected }.count
+                            Text("\(hidden) of \(recent.count) do not affect your version.")
+                        }
+                    }
+                }
+            } else {
+                Text("This product is no longer watched.").foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle(index.map { store.settings.products[$0].product ?? store.settings.products[$0].vendor } ?? "")
+        .onAppear { version = index.flatMap { store.settings.products[$0].version } ?? "" }
+        .onDisappear(perform: save)
+        .onChange(of: version) { save() }
+    }
+
+    private func save() {
+        guard let i = index else { return }
+        let v = version.trimmingCharacters(in: .whitespaces)
+        let new = v.isEmpty ? nil : v
+        if store.settings.products[i].version != new { store.settings.products[i].version = new }
+    }
+
+    private func recentMatches(_ w: ProductWatch) -> [(vuln: Vuln, verdict: VersionVerdict)] {
+        let since = Date().addingTimeInterval(-30 * 86_400)
+        return store.items
+            .filter { $0.activityDate >= since }
+            .compactMap { v in w.verdict(for: v).map { (vuln: v, verdict: $0) } }
+            .sorted { $0.vuln.activityDate > $1.vuln.activityDate }
+            .prefix(30).map { $0 }
+    }
+}
+
 struct CPEProductRow: View {
     let item: CPEProduct
     let watched: Bool
@@ -649,6 +759,7 @@ struct ProductPickerView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var vendor = ""
     @State private var product = ""
+    @State private var version = ""
     @State private var query = ""
     @State private var known: [(ref: ProductRef, count: Int)] = []
     @State private var cpe: [CPEProduct] = []
@@ -674,8 +785,15 @@ struct ProductPickerView: View {
             Section {
                 TextField("Vendor (e.g. Apple)", text: $vendor).autocorrectionDisabled()
                 TextField("Product (empty: all products)", text: $product).autocorrectionDisabled()
-                Button("Add") { add(ProductWatch(vendor: vendor.trimmingCharacters(in: .whitespaces),
-                                                  product: product.trimmingCharacters(in: .whitespaces).isEmpty ? nil : product.trimmingCharacters(in: .whitespaces))) }
+                if !product.trimmingCharacters(in: .whitespaces).isEmpty {
+                    TextField("Version in use (optional, e.g. 7.2.5)", text: $version)
+                        .autocorrectionDisabled().textInputAutocapitalization(.never).keyboardType(.numbersAndPunctuation)
+                }
+                Button("Add") {
+                    let p = product.trimmingCharacters(in: .whitespaces), v = version.trimmingCharacters(in: .whitespaces)
+                    add(ProductWatch(vendor: vendor.trimmingCharacters(in: .whitespaces),
+                                     product: p.isEmpty ? nil : p, version: p.isEmpty || v.isEmpty ? nil : v))
+                }
                     .disabled(vendor.trimmingCharacters(in: .whitespaces).isEmpty)
             } header: { Text("Add manually") } footer: {
                 Text("Product names match word by word: \"Windows\" covers \"Windows 11\" and \"Windows Server 2025\".")

@@ -4,6 +4,8 @@ import Foundation
 struct ProductRef: Codable, Hashable {
     var vendor: String
     var product: String
+    /// Versions the record lists for this product; nil when it lists none (KEV, many CNA entries).
+    var ranges: [VersionRange]? = nil
 }
 
 /// Tek bir CVE kaydı. KEV ve NVD verileri aynı CVE kimliği altında birleştirilir.
@@ -101,9 +103,14 @@ struct ProductWatch: Codable, Hashable, Identifiable {
     var vendor: String
     /// nil: üreticinin tüm ürünleri
     var product: String?
+    /// The version in use ("7.2.5"). CVEs whose listed versions all exclude it are not matched.
+    var version: String? = nil
 
     var id: String { "\(Norm.key(vendor))/\(product.map(Norm.key) ?? "*")" }
-    var label: String { product.map { "\(vendor) · \($0)" } ?? String(localized: "\(vendor) · all products") }
+    var label: String {
+        guard let product else { return String(localized: "\(vendor) · all products") }
+        return trimmedVersion.map { "\(vendor) · \(product) \($0)" } ?? "\(vendor) · \(product)"
+    }
 
     func matches(_ ref: ProductRef) -> Bool {
         let wv = Norm.tokens(vendor), rv = Norm.tokens(ref.vendor)
@@ -196,9 +203,12 @@ struct AlertSettings: Codable, Equatable {
         return (v.score ?? 0) >= 7 || !matchedProducts(for: v).isEmpty
     }
 
+    /// Watches the CVE names, minus those whose entered version it lists as not affected.
     func matchedProducts(for v: Vuln) -> [ProductWatch] {
-        let refs = v.allProducts
-        return products.filter { w in refs.contains { w.matches($0) } }
+        products.filter { w in
+            guard let verdict = w.verdict(for: v) else { return false }
+            return verdict != .notAffected
+        }
     }
 
     func matchedKeywords(for v: Vuln) -> [String] {

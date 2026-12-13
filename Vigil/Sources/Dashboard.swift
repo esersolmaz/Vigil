@@ -72,7 +72,7 @@ struct DashboardStats {
 
         var matchedProduct = 0
         products = s.products.map { w in
-            let hits = items.filter { v in v.activityDate >= d5 && v.allProducts.contains { w.matches($0) } }
+            let hits = items.filter { v in v.activityDate >= d5 && (w.verdict(for: v).map { $0 != .notAffected } ?? false) }
             matchedProduct += hits.count
             return ProductSummary(watch: w, count: hits.count, maxScore: hits.compactMap(\.score).max(), kev: hits.filter(\.inKEV).count)
         }

@@ -69,7 +69,7 @@ struct FeedService {
 
     // MARK: NVD
 
-    private struct NVDResponse: Decodable {
+    struct NVDResponse: Decodable {
         let resultsPerPage: Int
         let startIndex: Int
         let totalResults: Int
@@ -87,10 +87,29 @@ struct FeedService {
         struct Affected: Decodable {
             let affectedData: [AffectedData]?
         }
-        struct AffectedData: Decodable { let vendor: String?; let product: String? }
+        struct AffectedData: Decodable {
+            let vendor: String?
+            let product: String?
+            let defaultStatus: String?
+            let versions: [CNAVersion]?
+        }
+        struct CNAVersion: Decodable {
+            let version: String?
+            let lessThan: String?
+            let lessThanOrEqual: String?
+            let status: String?
+            let versionType: String?
+        }
         struct Config: Decodable { let nodes: [Node]? }
         struct Node: Decodable { let cpeMatch: [CPEMatch]? }
-        struct CPEMatch: Decodable { let criteria: String; let vulnerable: Bool? }
+        struct CPEMatch: Decodable {
+            let criteria: String
+            let vulnerable: Bool?
+            let versionStartIncluding: String?
+            let versionStartExcluding: String?
+            let versionEndIncluding: String?
+            let versionEndExcluding: String?
+        }
         struct Desc: Decodable { let lang: String; let value: String }
         struct Metrics: Decodable {
             let cvssMetricV40: [Metric]?
@@ -134,7 +153,7 @@ struct FeedService {
         return result
     }
 
-    private static func map(_ item: NVDResponse.Item) -> Vuln? {
+    static func map(_ item: NVDResponse.Item) -> Vuln? {
         let c = item.cve
         if c.vulnStatus == "Rejected" { return nil }
         let desc = c.descriptions.first { $0.lang == "en" }?.value ?? c.descriptions.first?.value ?? ""
@@ -155,27 +174,50 @@ struct FeedService {
     }
 
     /// CNA'nın bildirdiği ürünler + NVD CPE'leri (cpe:2.3:a:vendor:product:...). Tekilleştirilir, en fazla 30.
-    private static func products(_ c: NVDResponse.CVE) -> [ProductRef]? {
-        var seen = Set<String>()
+    /// The versions both list for the same product are merged, at most `maxRanges` per product.
+    static func products(_ c: NVDResponse.CVE) -> [ProductRef]? {
+        var index: [String: Int] = [:]
         var list: [ProductRef] = []
-        func add(_ vendor: String?, _ product: String?) {
+        func add(_ vendor: String?, _ product: String?, _ ranges: [VersionRange]) {
             guard let vendor, let product, !vendor.isEmpty, !product.isEmpty, vendor != "n/a", product != "n/a" else { return }
             let key = Norm.key(vendor) + "/" + Norm.key(product)
-            if list.count < 30, seen.insert(key).inserted { list.append(ProductRef(vendor: vendor, product: product)) }
+            if let i = index[key] {
+                for r in ranges where !(list[i].ranges ?? []).contains(r) && (list[i].ranges?.count ?? 0) < maxRanges {
+                    list[i].ranges = (list[i].ranges ?? []) + [r]
+                }
+            } else if list.count < 30 {
+                index[key] = list.count
+                list.append(ProductRef(vendor: vendor, product: product, ranges: ranges.isEmpty ? nil : Array(ranges.prefix(maxRanges))))
+            }
         }
-        for a in c.affected ?? [] { for d in a.affectedData ?? [] { add(d.vendor, d.product) } }
+        for a in c.affected ?? [] {
+            for d in a.affectedData ?? [] {
+                var ranges = (d.versions ?? []).compactMap {
+                    VersionRange.cna(version: $0.version, lessThan: $0.lessThan, lessThanOrEqual: $0.lessThanOrEqual,
+                                     status: $0.status, versionType: $0.versionType)
+                }
+                // "affected" by default: every version not listed as unaffected.
+                if d.defaultStatus?.lowercased() == "affected" { ranges.append(.all) }
+                add(d.vendor, d.product, ranges)
+            }
+        }
         for cfg in c.configurations ?? [] {
             for node in cfg.nodes ?? [] {
                 for m in node.cpeMatch ?? [] where m.vulnerable ?? true {
                     let parts = m.criteria.split(separator: ":", omittingEmptySubsequences: false)
                     if parts.count > 4 {
-                        add(parts[3].replacingOccurrences(of: "_", with: " "), parts[4].replacingOccurrences(of: "_", with: " "))
+                        let range = VersionRange.cpe(criteria: m.criteria, startIncluding: m.versionStartIncluding,
+                                                     startExcluding: m.versionStartExcluding,
+                                                     endIncluding: m.versionEndIncluding, endExcluding: m.versionEndExcluding)
+                        add(parts[3].replacingOccurrences(of: "_", with: " "), parts[4].replacingOccurrences(of: "_", with: " "), [range])
                     }
                 }
             }
         }
         return list.isEmpty ? nil : list
     }
+
+    static let maxRanges = 16
 
     // MARK: EPSS (FIRST)
 
