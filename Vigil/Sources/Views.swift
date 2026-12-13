@@ -4,6 +4,7 @@ import UserNotifications
 struct RootView: View {
     @EnvironmentObject var store: VulnStore
     @EnvironmentObject var inventory: InventoryStore
+    @ObservedObject private var backups = BackupCenter.shared
 
     var body: some View {
         TabView(selection: $store.selectedTab) {
@@ -28,6 +29,9 @@ struct RootView: View {
             set: { if $0 == nil { inventory.openAdvisory = nil } }
         )) { f in
             NavigationStack { FindingDetailView(finding: f) }
+        }
+        .sheet(item: Binding(get: { backups.pending.map(IdentifiedBackup.init) }, set: { if $0 == nil { backups.pending = nil } })) {
+            RestoreSheet(backup: $0.backup)
         }
     }
 }
@@ -280,6 +284,7 @@ struct VulnRow: View {
         }
         ExploitBadge(ids: [vuln.id], compact: compact)
         TriageBadge(key: TriageBook.key(vuln))
+        NoteBadge(key: TriageBook.key(vuln))
     }
 }
 
@@ -353,6 +358,7 @@ struct VulnDetailView: View {
             }
             ExploitSection(ids: [vuln.id])
             TriageSection(key: TriageBook.key(vuln), reminder: .vuln(vuln))
+            NoteSection(key: TriageBook.key(vuln))
             // Watched products first, so the 12 shown include them.
             let watchedFirst = vuln.allProducts.enumerated().sorted { a, b in
                 let wa = store.settings.products.contains { $0.matches(a.element) }
@@ -613,6 +619,8 @@ struct SettingsView: View {
                 } header: { Text("Updates") } footer: {
                     Text("Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei, vendor advisory feeds and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.")
                 }
+
+                BackupSection()
             }
             .scrollContentBackground(.hidden)
             .background { AuroraBackground() }

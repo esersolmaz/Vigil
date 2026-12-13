@@ -7,6 +7,7 @@ struct VigilApp: App {
     @StateObject private var store = VulnStore.shared
     @StateObject private var inventory = InventoryStore.shared
     @StateObject private var triage = TriageStore.shared
+    @StateObject private var notes = NoteStore.shared
     @StateObject private var explainer = ExplanationStore.shared
     @StateObject private var exploits = ExploitIndex.shared
     @StateObject private var vendors = VendorStore.shared
@@ -21,6 +22,7 @@ struct VigilApp: App {
                 .environmentObject(store)
                 .environmentObject(inventory)
                 .environmentObject(triage)
+                .environmentObject(notes)
                 .environmentObject(explainer)
                 .environmentObject(exploits)
                 .environmentObject(vendors)

@@ -102,6 +102,16 @@ final class InventoryStore: ObservableObject {
             let inbox = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Inbox")
             if url.standardizedFileURL.path.hasPrefix(inbox.standardizedFileURL.path) { try? FileManager.default.removeItem(at: url) }
         }
+        // A backup shared to Vigil is offered for restoring instead of being read as an inventory file.
+        if let data = try? Data(contentsOf: url), data.count < 50_000_000, VigilBackup.isBackup(data) {
+            do {
+                BackupCenter.shared.pending = try VigilBackup.read(data)
+                VulnStore.shared.selectedTab = .settings
+            } catch {
+                openNotice = "\(url.lastPathComponent): \(error.localizedDescription)"
+            }
+            return
+        }
         do {
             let source = try await importFile(url)
             openNotice = String(localized: "Added \(source.name): \(source.packages.count) packages. Checking for vulnerabilities…")
@@ -208,6 +218,20 @@ final class InventoryStore: ObservableObject {
         if changed {
             saveSources()
             rebuildFindings()
+        }
+    }
+
+    /// Files from a backup: each replaces a file with the same id, or the same name and format.
+    func restore(_ restored: [InventorySource]) {
+        for s in restored {
+            sources.removeAll { $0.id == s.id || ($0.name == s.name && $0.format == s.format) }
+            sources.append(s)
+        }
+        saveSources()
+        rebuildFindings()
+        Task {
+            while isScanning { try? await Task.sleep(for: .milliseconds(300)) }
+            await scan(force: true, notify: false)
         }
     }
 

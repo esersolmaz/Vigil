@@ -68,6 +68,8 @@ struct TriageBook: Codable, Equatable {
 
     mutating func reopen(_ key: String) { entries[key] = nil }
 
+    mutating func setEntry(_ key: String, _ entry: TriageEntry) { entries[key] = entry }
+
     /// Drops expired snoozes and decisions older than a year.
     mutating func prune(now: Date = Date()) {
         let yearAgo = now.addingTimeInterval(-365 * 86_400)
@@ -119,6 +121,13 @@ final class TriageStore: ObservableObject {
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(60, until.timeIntervalSinceNow), repeats: false)
             UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: Self.reminderID(key), content: content, trigger: trigger))
         }
+    }
+
+    /// Restored decisions; reminders for snoozes are not scheduled again.
+    func merge(_ other: TriageBook) {
+        book.merge(other)
+        book.prune()
+        save()
     }
 
     func reopen(_ key: String) {

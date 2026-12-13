@@ -211,18 +211,21 @@ struct FindingRow: View {
                         if a.inKEV { Badge(text: "KEV", color: Theme.critical) }
                         ExploitBadge(ids: finding.allIDs + a.aliases)
                         TriageBadge(key: TriageBook.key(finding))
+                        NoteBadge(key: TriageBook.key(finding))
                         Spacer(minLength: 0)
                         if let e = a.epss { EPSSBadge(epss: e) }
                     } compact: {
                         if a.inKEV { Badge(text: "KEV", color: Theme.critical) }
                         ExploitBadge(ids: finding.allIDs + a.aliases, compact: true)
                         TriageBadge(key: TriageBook.key(finding))
+                        NoteBadge(key: TriageBook.key(finding))
                         Spacer(minLength: 0)
                         if let e = a.epss { EPSSBadge(epss: e) }
                     } minimal: {
                         if a.inKEV { Badge(text: "KEV", color: Theme.critical) }
                         ExploitBadge(ids: finding.allIDs + a.aliases, compact: true)
                         TriageBadge(key: TriageBook.key(finding))
+                        NoteBadge(key: TriageBook.key(finding))
                         Spacer(minLength: 0)
                         if let e = a.epss { EPSSBadge(epss: e, short: true) }
                     }
@@ -283,6 +286,7 @@ struct FindingDetailView: View {
             }
             ExploitSection(ids: finding.allIDs + a.aliases)
             TriageSection(key: TriageBook.key(finding), reminder: .finding(finding))
+            NoteSection(key: TriageBook.key(finding))
             Section("Affected packages") {
                 ForEach(finding.packages) { p in
                     VStack(alignment: .leading, spacing: 4) {

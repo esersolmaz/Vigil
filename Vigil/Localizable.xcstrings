@@ -253,6 +253,16 @@
         }
       }
     },
+    "%lld files, %lld packages": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld dosya, %2$lld paket"
+          }
+        }
+      }
+    },
     "%lld in your inventory": {
       "localizations": {
         "tr": {
@@ -339,6 +349,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullandığın %lld paketin CISA KEV kataloğunda yer alan zafiyeti var. Bu paketleri güncelle."
+          }
+        }
+      }
+    },
+    "%lld products, %lld keywords": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld ürün, %2$lld anahtar kelime"
+          }
+        }
+      }
+    },
+    "%lld statuses, %lld notes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld durum, %2$lld not"
           }
         }
       }
@@ -436,6 +466,16 @@
         }
       }
     },
+    ", and your inventory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " (envanter dahil)"
+          }
+        }
+      }
+    },
     ".NET project file": {
       "localizations": {
         "tr": {
@@ -502,6 +542,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld ekle"
+          }
+        }
+      }
+    },
+    "Add a note, e.g. patch planned for Friday": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not ekle, ör. yama cuma günü planlandı"
           }
         }
       }
@@ -726,6 +776,16 @@
         }
       }
     },
+    "App version": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama sürümü"
+          }
+        }
+      }
+    },
     "Apple": {
       "shouldTranslate": false
     },
@@ -775,6 +835,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saldırı kodu herkese açık, bu yüzden saldırı girişimi olasılığı daha yüksek. Önce yamayı uygula. Bu bağlantıları yalnızca test etme yetkin olan sistemlerde kullan."
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek"
+          }
+        }
+      }
+    },
+    "Backup restored": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek geri yüklendi"
           }
         }
       }
@@ -1058,6 +1138,16 @@
         }
       }
     },
+    "Created": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oluşturulma"
+          }
+        }
+      }
+    },
     "Creates the PDF report with the status, open alerts, inventory findings, vendor advisories and triage summary.": {
       "localizations": {
         "tr": {
@@ -1178,6 +1268,16 @@
         }
       }
     },
+    "Done": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
+        }
+      }
+    },
     "Downloads CISA KEV, NVD, EPSS, exploit and vendor feeds now, rescans your inventory and sends the usual notifications. Returns the number of new alerts.": {
       "localizations": {
         "tr": {
@@ -1251,6 +1351,16 @@
         }
       }
     },
+    "Edited %@. Notes stay on this iPhone and are included in backups.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tarihinde düzenlendi. Notlar bu iPhone'da kalır ve yedeklere eklenir."
+          }
+        }
+      }
+    },
     "Explain in plain language": {
       "localizations": {
         "tr": {
@@ -1297,6 +1407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "İstismar kodu"
+          }
+        }
+      }
+    },
+    "Export backup": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedeği dışa aktar"
           }
         }
       }
@@ -1514,6 +1634,16 @@
         }
       }
     },
+    "Has a note": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notu var"
+          }
+        }
+      }
+    },
     "High": {
       "localizations": {
         "tr": {
@@ -1650,6 +1780,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapatılan kayıtları da ekle"
+          }
+        }
+      }
+    },
+    "Include inventory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envanteri dahil et"
           }
         }
       }
@@ -2364,6 +2504,26 @@
         }
       }
     },
+    "Note": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not"
+          }
+        }
+      }
+    },
+    "Notes stay on this iPhone and are included in backups.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlar bu iPhone'da kalır ve yedeklere eklenir."
+          }
+        }
+      }
+    },
     "Nothing has been marked yet.": {
       "localizations": {
         "tr": {
@@ -2450,6 +2610,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "CVE kayıtlarında kullanılan resmi ürün adları. Her sürüm ayrı bir kayıttır; ilk 1.000 eşleşme ürüne göre gruplanır."
+          }
+        }
+      }
+    },
+    "One JSON file with your settings, watched products, keywords, statuses and notes%@. The GitHub token is never included. Save it to Files or iCloud Drive; opening it with Vigil restores it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar, takip ettiğin ürünler, anahtar kelimeler, durumlar ve notlar%@ tek bir JSON dosyasına yazılır. GitHub anahtarı asla eklenmez. Dosyalar'a veya iCloud Drive'a kaydet; dosyayı Vigil ile açınca geri yüklenir."
           }
         }
       }
@@ -3064,6 +3234,36 @@
         }
       }
     },
+    "Restore": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri yükle"
+          }
+        }
+      }
+    },
+    "Restore backup": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedeği geri yükle"
+          }
+        }
+      }
+    },
+    "Restore from backup": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedekten geri yükle"
+          }
+        }
+      }
+    },
     "Returns alerts, new KEV entries, entries for your products, entries with public exploit code or critical ones, most urgent first.": {
       "localizations": {
         "tr": {
@@ -3274,6 +3474,26 @@
         }
       }
     },
+    "Settings and watched products": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar ve takip edilen ürünler"
+          }
+        }
+      }
+    },
+    "Settings are replaced. Statuses and notes are merged with the ones on this iPhone; where both have one, the newer wins. Inventory files replace files of the same name. Private GitHub repositories need the token added again.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu iPhone'daki ayarların yerini yedektekiler alır. Durumlar ve notlar bu iPhone'dakilerle birleştirilir; ikisinde de varsa yenisi geçerli olur. Envanter dosyaları aynı adlı dosyaların yerine geçer. Özel GitHub depoları için anahtarı yeniden eklemen gerekir."
+          }
+        }
+      }
+    },
     "Settings › General › Software Update": {
       "localizations": {
         "tr": {
@@ -3430,6 +3650,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durum"
+          }
+        }
+      }
+    },
+    "Statuses and notes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durumlar ve notlar"
           }
         }
       }
@@ -3630,6 +3860,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu filtrede gösterilecek zafiyet bulunmuyor."
+          }
+        }
+      }
+    },
+    "This backup was made by a newer version of Vigil (format %lld). Update the app first.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yedek Vigil'in daha yeni bir sürümüyle oluşturulmuş (biçim %lld). Önce uygulamayı güncelle."
+          }
+        }
+      }
+    },
+    "This file is not a Vigil backup.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya bir Vigil yedeği değil."
           }
         }
       }
