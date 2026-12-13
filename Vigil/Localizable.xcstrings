@@ -97,6 +97,16 @@
         }
       }
     },
+    "%@+": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@+"
+          }
+        }
+      }
+    },
     "%@/%@ · %@": {
       "shouldTranslate": false
     },
@@ -116,6 +126,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@: %2$lld yeni duyuru"
+          }
+        }
+      }
+    },
+    "%@: %lld new matches": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld yeni eşleşme"
           }
         }
       }
@@ -243,6 +263,16 @@
         }
       }
     },
+    "%lld entries match now. All words of the search text must appear in the CVE id, title, description, vendor or product.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda %lld kayıt eşleşiyor. Arama metnindeki tüm kelimeler CVE numarasında, başlıkta, açıklamada, üretici veya ürün adında geçmelidir."
+          }
+        }
+      }
+    },
     "%lld files · %lld packages · %lld vulnerable": {
       "localizations": {
         "tr": {
@@ -353,12 +383,12 @@
         }
       }
     },
-    "%lld products, %lld keywords": {
+    "%lld products, %lld keywords, %lld saved searches": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld ürün, %2$lld anahtar kelime"
+            "value": "%1$lld ürün, %2$lld anahtar kelime, %3$lld kayıtlı arama"
           }
         }
       }
@@ -606,6 +636,16 @@
         }
       }
     },
+    "Add saved search": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı arama ekle"
+          }
+        }
+      }
+    },
     "Added %@: %lld packages. Checking for vulnerabilities…": {
       "localizations": {
         "tr": {
@@ -772,6 +812,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zaten takipte"
+          }
+        }
+      }
+    },
+    "Any": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hepsi"
+          }
+        }
+      }
+    },
+    "Any time": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm zamanlar"
           }
         }
       }
@@ -1068,6 +1128,16 @@
         }
       }
     },
+    "Close saved search": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı aramayı kapat"
+          }
+        }
+      }
+    },
     "Closed %@": {
       "localizations": {
         "tr": {
@@ -1154,6 +1224,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durum, açık uyarılar, envanter bulguları, satıcı duyuruları ve değerlendirme özetiyle PDF raporu oluşturur."
+          }
+        }
+      }
+    },
+    "Criteria": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçütler"
           }
         }
       }
@@ -1347,6 +1427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekosistem"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
           }
         }
       }
@@ -1884,12 +1974,42 @@
         }
       }
     },
+    "Last 24 hours": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 24 saat"
+          }
+        }
+      }
+    },
+    "Last 30 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 30 gün"
+          }
+        }
+      }
+    },
     "Last 30 days from the vendors' own security feeds.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Satıcıların kendi güvenlik akışlarından son 30 gün."
+          }
+        }
+      }
+    },
+    "Last 7 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 gün"
           }
         }
       }
@@ -2054,6 +2174,16 @@
         }
       }
     },
+    "Minimum CVSS": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En düşük CVSS"
+          }
+        }
+      }
+    },
     "Most urgent: %@, %@.": {
       "localizations": {
         "tr": {
@@ -2144,6 +2274,16 @@
         }
       }
     },
+    "Name": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
+          }
+        }
+      }
+    },
     "New CISA KEV entries": {
       "localizations": {
         "tr": {
@@ -2210,6 +2350,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envanterim için yeni güvenlik duyuruları"
+          }
+        }
+      }
+    },
+    "New entries from the last 3 days that match are notified once, unless another rule already notified them. With the daily digest on they wait for the digest.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 3 güne ait eşleşen yeni kayıtlar bir kez bildirilir; başka bir kural zaten bildirdiyse tekrar bildirilmez. Günlük özet açıksa özetle birlikte gelir."
           }
         }
       }
@@ -2554,12 +2704,32 @@
         }
       }
     },
+    "Notifies": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim açık"
+          }
+        }
+      }
+    },
     "Notify on new advisories": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Yeni duyuruları bildir"
+          }
+        }
+      }
+    },
+    "Notify on new matches": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni eşleşmeleri bildir"
           }
         }
       }
@@ -2614,12 +2784,12 @@
         }
       }
     },
-    "One JSON file with your settings, watched products, keywords, statuses and notes%@. The GitHub token is never included. Save it to Files or iCloud Drive; opening it with Vigil restores it.": {
+    "One JSON file with your settings, watched products, keywords, saved searches, statuses and notes%@. The GitHub token is never included. Save it to Files or iCloud Drive; opening it with Vigil restores it.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ayarlar, takip ettiğin ürünler, anahtar kelimeler, durumlar ve notlar%@ tek bir JSON dosyasına yazılır. GitHub anahtarı asla eklenmez. Dosyalar'a veya iCloud Drive'a kaydet; dosyayı Vigil ile açınca geri yüklenir."
+            "value": "Ayarlar, takip ettiğin ürünler, anahtar kelimeler, kayıtlı aramalar, durumlar ve notlar%@ tek bir JSON dosyasına yazılır. GitHub anahtarı asla eklenmez. Dosyalar'a veya iCloud Drive'a kaydet; dosyayı Vigil ile açınca geri yüklenir."
           }
         }
       }
@@ -2710,6 +2880,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Satıcının duyurusunu aç"
+          }
+        }
+      }
+    },
+    "Open them from the Feed's list menu. A saved search can notify you when a new entry matches it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akış ekranındaki liste menüsünden açılır. Kayıtlı bir arama, yeni bir kayıt eşleştiğinde bildirim gönderebilir."
           }
         }
       }
@@ -2820,6 +3000,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yol"
+          }
+        }
+      }
+    },
+    "Period": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dönem"
           }
         }
       }
@@ -3304,12 +3494,52 @@
         }
       }
     },
+    "Save current search": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu aramayı kaydet"
+          }
+        }
+      }
+    },
+    "Save search": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aramayı kaydet"
+          }
+        }
+      }
+    },
     "Saved": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtlı"
+          }
+        }
+      }
+    },
+    "Saved search: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı arama: %@"
+          }
+        }
+      }
+    },
+    "Saved searches": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı aramalar"
           }
         }
       }
@@ -3360,6 +3590,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ürün veya üretici ara"
+          }
+        }
+      }
+    },
+    "Search text, e.g. fortinet vpn": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama metni, ör. fortinet vpn"
           }
         }
       }
@@ -3520,6 +3760,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paylaş"
+          }
+        }
+      }
+    },
+    "Show": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göster"
           }
         }
       }

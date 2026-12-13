@@ -235,6 +235,19 @@ final class VulnStore: ObservableObject {
             }
         }
 
+        // Saved searches: new matches not already notified by a rule above.
+        let alerted = Set(fresh.map(\.vuln.id))
+        let notifiedBefore = { (id: String) in AlertReason.allCases.contains { self.seenAlerts.contains(Self.key(id, $0.rawValue)) } }
+        var searchHits: [(SavedSearch, [Vuln])] = []
+        for s in SavedSearchStore.shared.searches where s.notify {
+            let hits = s.select(items, settings: settings, exploits: exploits).filter { v in
+                v.activityDate >= windowStart && !seenAlerts.contains(Self.searchKey(v.id, s.id))
+            }
+            hits.forEach { seenAlerts.insert(Self.searchKey($0.id, s.id)) }
+            let new = hits.filter { !alerted.contains($0.id) && !notifiedBefore($0.id) }
+            if !new.isEmpty { searchHits.append((s, new)) }
+        }
+
         let firstRun = !defaults.bool(forKey: Keys.baseline)
         for a in fresh { a.reasons.forEach { seenAlerts.insert(Self.key(a.vuln.id, $0.rawValue)) } }
         for u in freshApple { seenAlerts.insert(Self.key(u.id, "apple")) }
@@ -250,7 +263,8 @@ final class VulnStore: ObservableObject {
         for i in freshApple.indices { await loadBulletin(freshApple[i].id) }
         let enrichedApple = freshApple.compactMap { u in appleUpdates.first { $0.id == u.id } }
         await Notifier.post(fresh, apple: enrichedApple, installedIOS: installedIOS, settings: settings)
-        return fresh.count + freshApple.count
+        await Notifier.postSearches(searchHits, settings: settings)
+        return fresh.count + freshApple.count + searchHits.reduce(0) { $0 + $1.1.count }
     }
 
     /// Bülten sayfasından CVE sayısını ve istismar bilgisini bir kez çeker.
@@ -265,11 +279,20 @@ final class VulnStore: ObservableObject {
     }
 
     private static func key(_ id: String, _ reason: String) -> String { "\(id)|\(reason)" }
+    private static func searchKey(_ id: String, _ search: SavedSearch.ID) -> String { "\(id)|search-\(search.uuidString)" }
+
+    /// What a saved search matches now counts as seen, so turning on its notifications only alerts for new entries.
+    func markSeen(search s: SavedSearch) {
+        for v in s.select(items, settings: settings, exploits: ExploitIndex.shared) { seenAlerts.insert(Self.searchKey(v.id, s.id)) }
+        defaults.set(Array(seenAlerts), forKey: Keys.seen)
+    }
 
     private func pruneSeen() {
         guard seenAlerts.count > 20_000 else { return }
         var live = Set(items.flatMap { v in AlertReason.allCases.map { Self.key(v.id, $0.rawValue) } })
         appleUpdates.forEach { live.insert(Self.key($0.id, "apple")) }
+        let searches = SavedSearchStore.shared.searches.map(\.id)
+        for v in items { searches.forEach { live.insert(Self.searchKey(v.id, $0)) } }
         seenAlerts.formIntersection(live)
     }
 

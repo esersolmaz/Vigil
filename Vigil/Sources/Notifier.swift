@@ -56,6 +56,34 @@ enum Notifier {
         }
     }
 
+    /// One notification per saved search with new matches; with the digest on they wait for it.
+    static func postSearches(_ hits: [(SavedSearch, [Vuln])], settings: AlertSettings) async {
+        guard !hits.isEmpty else { return }
+        if settings.digestEnabled {
+            let items = hits.flatMap(\.1).map { DigestQueue.Item(id: $0.id, title: $0.title, kind: .vuln, score: $0.score, added: Date()) }
+            await Digest.enqueue(items, hour: settings.digestHour)
+            return
+        }
+        let center = UNUserNotificationCenter.current()
+        for (i, (s, list)) in hits.prefix(4).enumerated() {
+            let sorted = list.sorted { priority($0) > priority($1) }
+            let content = UNMutableNotificationContent()
+            if sorted.count == 1, let v = sorted.first {
+                content.title = [v.id, v.score.map { String(format: "CVSS %.1f", $0) }].compactMap { $0 }.joined(separator: " · ")
+                content.subtitle = String(localized: "Saved search: \(s.name)")
+                content.body = v.title
+                content.userInfo = ["cve": v.id]
+            } else {
+                content.title = String(localized: "\(s.name): \(sorted.count) new matches")
+                content.body = sorted.prefix(4).map(\.id).joined(separator: ", ")
+                content.userInfo = ["search": s.id.uuidString]
+            }
+            content.sound = .default
+            content.threadIdentifier = "searches"
+            try? await center.add(UNNotificationRequest(identifier: "search-\(Date().timeIntervalSince1970)-\(i)", content: content, trigger: nil))
+        }
+    }
+
     private static func vulnContent(_ a: PendingAlert, settings: AlertSettings) -> UNMutableNotificationContent {
         let v = a.vuln
         let content = UNMutableNotificationContent()
@@ -264,6 +292,11 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
         let info = response.notification.request.content.userInfo
         if let cve = info["cve"] as? String {
             await MainActor.run { VulnStore.shared.openCVE = cve }
+        } else if let id = (info["search"] as? String).flatMap(UUID.init) {
+            await MainActor.run {
+                SavedSearchStore.shared.active = id
+                VulnStore.shared.selectedTab = .feed
+            }
         } else if let id = info["advisory"] as? String {
             await MainActor.run {
                 VulnStore.shared.selectedTab = .inventory

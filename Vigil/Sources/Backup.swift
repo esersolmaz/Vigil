@@ -17,6 +17,7 @@ struct VigilBackup: Codable, Equatable {
     var triage: TriageBook
     var notes: NoteBook
     var inventory: [InventorySource]?
+    var savedSearches: [SavedSearch]?
 
     private struct Header: Decodable { let format: String?; let version: Int? }
 
@@ -82,7 +83,8 @@ enum BackupManager {
                     settings: VulnStore.shared.settings,
                     triage: TriageStore.shared.book,
                     notes: NoteStore.shared.book,
-                    inventory: includeInventory ? InventoryStore.shared.sources : nil)
+                    inventory: includeInventory ? InventoryStore.shared.sources : nil,
+                    savedSearches: SavedSearchStore.shared.searches)
     }
 
     struct RestoreOptions {
@@ -96,6 +98,7 @@ enum BackupManager {
     static func restore(_ b: VigilBackup, options: RestoreOptions) {
         if options.settings {
             VulnStore.shared.settings = b.settings
+            SavedSearchStore.shared.restore(b.savedSearches ?? [])
         }
         if options.decisions {
             TriageStore.shared.merge(b.triage)
@@ -152,7 +155,7 @@ struct BackupSection: View {
             }
             Button("Restore from backup", systemImage: "square.and.arrow.down") { importing = true }
         } header: { Text("Backup") } footer: {
-            Text("One JSON file with your settings, watched products, keywords, statuses and notes\(includeInventory ? String(localized: ", and your inventory") : ""). The GitHub token is never included. Save it to Files or iCloud Drive; opening it with Vigil restores it.")
+            Text("One JSON file with your settings, watched products, keywords, saved searches, statuses and notes\(includeInventory ? String(localized: ", and your inventory") : ""). The GitHub token is never included. Save it to Files or iCloud Drive; opening it with Vigil restores it.")
         }
         .fileExporter(isPresented: Binding(get: { exporting != nil }, set: { if !$0 { exporting = nil } }),
                       document: exporting, contentType: .json, defaultFilename: exportName) { result in
@@ -200,7 +203,7 @@ struct RestoreSheet: View {
                     Toggle(isOn: $options.settings) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Settings and watched products")
-                            Text("\(backup.settings.products.count) products, \(backup.settings.keywords.count) keywords")
+                            Text("\(backup.settings.products.count) products, \(backup.settings.keywords.count) keywords, \(backup.savedSearches?.count ?? 0) saved searches")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }

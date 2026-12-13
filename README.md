@@ -44,6 +44,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 - **Triage** — mark a vulnerability as *fixed* or *not affecting you*, or snooze it for 7 or 30 days with a reminder. Closed items drop out of the lists and dashboard counts; swipe a row or use the status section on the detail screen.
 - **Vendor advisories** — follow the security feeds of Microsoft, Cisco, Fortinet, Palo Alto Networks, Google Chrome, Ivanti and Ubuntu. The *Bulletins* tab lists the last 30 days with severity, CVEs and whether any of them are actively exploited or have public exploit code; new advisories are notified per vendor. Feeds are read every two hours with conditional requests; the 3 MB Microsoft feed only on Wi-Fi.
 - **PDF report** — one tap on the dashboard builds an A4 report of the current status, open alerts, inventory findings with fixed versions, high-severity vendor advisories and triage counts, most urgent first. It is created on the device and shared only when you choose to.
+- **Saved searches** — save a feed filter with search text, a minimum CVSS score and a period (e.g. *KEV · “fortinet” · last 7 days*) and open it from the Feed's list menu. A saved search can notify you when a new entry matches it; entries another rule already notified are not repeated. Saved searches are included in backups.
 - **Notes and backup** — add your own note to any CVE or inventory finding. Export one JSON backup of settings, watched products, statuses, notes and (optionally) the inventory to Files or iCloud Drive, and restore it on a new phone or after reinstalling by opening it with Vigil. The GitHub token is never included.
 - **Shortcuts and Siri** — ask *"What's my Vigil status"*, or use the actions in Shortcuts: Get Security Status, Find Vulnerabilities (alerts, KEV, my products, public exploits, critical), Refresh, Scan Inventory, Create Security Report (returns the PDF), Open Vulnerability and Open Vigil Section. Results are CVE entities with score, KEV and exploit fields, so they can feed automations.
 - **Apple security updates** — tracks Apple's security releases, shows fixed CVE counts and "may have been exploited" notes, and warns when your iOS version is behind.
@@ -117,6 +118,7 @@ Vigil/Sources
 ├── ProductVersions.swift   # CNA/CPE version ranges and the affected check for a watched version
 ├── InventoryLinks.swift    # products that follow an inventory package's version, track sheet
 ├── Notes.swift             # notes on CVEs and findings: model, store, note section
+├── SavedSearches.swift     # saved feed searches: model, store, editor, notifications
 ├── Backup.swift            # JSON backup: export, restore with merge, open-in restore sheet
 ├── InventoryStore.swift    # inventory persistence, scanning, finding grouping
 ├── InventoryViews.swift    # inventory screens and dashboard card

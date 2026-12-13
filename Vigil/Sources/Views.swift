@@ -105,18 +105,32 @@ struct FeedView: View {
     @EnvironmentObject var store: VulnStore
     @EnvironmentObject var exploits: ExploitIndex
     @EnvironmentObject var triage: TriageStore
+    @ObservedObject private var saved = SavedSearchStore.shared
     @State private var query = ""
+    @State private var editing: EditingSearch?
     @AppStorage("feed.showClosed") private var showClosed = false
 
+    private struct EditingSearch: Identifiable {
+        var search: SavedSearch
+        var isNew: Bool
+        var id: UUID { search.id }
+    }
+
+    private var activeSearch: SavedSearch? { saved.search(saved.active) }
+
     private var filtered: [Vuln] {
-        let base = store.feedFilter.select(store.items, settings: store.settings, exploits: exploits)
+        let base = activeSearch?.select(store.items, settings: store.settings, exploits: exploits)
+            ?? store.feedFilter.select(store.items, settings: store.settings, exploits: exploits)
         let q = query.trimmingCharacters(in: .whitespaces)
         guard !q.isEmpty else { return base }
-        return base.filter { v in
-            v.id.localizedCaseInsensitiveContains(q) || v.title.localizedCaseInsensitiveContains(q)
-            || v.summary.localizedCaseInsensitiveContains(q)
-            || v.allProducts.contains { $0.vendor.localizedCaseInsensitiveContains(q) || $0.product.localizedCaseInsensitiveContains(q) }
-        }
+        return base.filter { $0.matches(query: q) }
+    }
+
+    /// The current filter and search text, ready to name and save.
+    private func saveCurrent() {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        editing = EditingSearch(search: SavedSearch(name: q.isEmpty ? store.feedFilter.title : q.capitalized,
+                                                    filter: store.feedFilter, query: q), isNew: true)
     }
 
     var body: some View {
@@ -128,11 +142,27 @@ struct FeedView: View {
                     IOSUpdateBanner(update: u, installed: store.installedIOS)
                 }
                 Section {
-                    FilterChips(selection: $store.feedFilter)
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets())
+                    if let s = activeSearch {
+                        ActiveSearchBar(search: s,
+                                        edit: { editing = EditingSearch(search: s, isNew: false) },
+                                        close: { withAnimation(.snappy) { saved.active = nil } })
+                    } else {
+                        FilterChips(selection: $store.feedFilter)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets())
+                    }
                 } footer: {
-                    StatusFooter(count: list.count, hidden: all.count - list.count)
+                    if query.trimmingCharacters(in: .whitespaces).isEmpty || activeSearch != nil {
+                        StatusFooter(count: list.count, hidden: all.count - list.count)
+                    }
+                }
+                // The toolbar menu is hidden while the search field is active.
+                if activeSearch == nil && !query.trimmingCharacters(in: .whitespaces).isEmpty {
+                    Section {
+                        Button("Save current search", systemImage: "bookmark.badge.plus", action: saveCurrent)
+                    } footer: {
+                        StatusFooter(count: list.count, hidden: all.count - list.count)
+                    }
                 }
                 if let err = store.lastError {
                     Label(err, systemImage: "exclamationmark.triangle")
@@ -154,11 +184,33 @@ struct FeedView: View {
             .navigationTitle("Vulnerabilities")
             .navigationDestination(for: Vuln.self) { VulnDetailView(vuln: $0) }
             .searchable(text: $query, prompt: "CVE, product or vendor")
+            .sheet(item: $editing) { e in
+                NavigationStack {
+                    SavedSearchEditor(search: e.search, isNew: e.isNew) { s in
+                        if e.isNew { query = "" }
+                        saved.active = s.id
+                    }
+                }
+            }
             .refreshable { await store.refresh(trigger: .manual) }
             .toolbar {
                 if store.isLoading { ToolbarItem { ProgressView() } }
                 ToolbarItem {
                     Menu {
+                        if !saved.searches.isEmpty {
+                            Section("Saved searches") {
+                                ForEach(saved.searches) { s in
+                                    Button {
+                                        withAnimation(.snappy) { saved.active = s.id; query = "" }
+                                    } label: {
+                                        Label(s.name, systemImage: s.id == saved.active ? "checkmark" : (s.notify ? "bell" : "bookmark"))
+                                    }
+                                }
+                            }
+                        }
+                        Button("Save current search", systemImage: "bookmark.badge.plus", action: saveCurrent)
+                            .disabled(activeSearch != nil)
+                        Divider()
                         Toggle("Show closed", isOn: $showClosed)
                     } label: {
                         Image(systemName: "line.3.horizontal.decrease")
@@ -544,6 +596,8 @@ struct SettingsView: View {
                 } header: { Text("General rules") } footer: {
                     Text("EPSS is the probability that a vulnerability will be exploited in the next 30 days (FIRST). New CVEs usually get an EPSS score the next day and are notified once they pass the threshold. Only entries from the last 3 days are notified, each one only once.")
                 }
+
+                SavedSearchesSection()
 
                 ExploitIndexSection()
 
