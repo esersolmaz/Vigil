@@ -223,6 +223,16 @@
         }
       }
     },
+    "%lld files · %lld packages · %lld vulnerable": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld dosya · %2$lld paket · %3$lld zafiyetli"
+          }
+        }
+      }
+    },
     "%lld in your inventory": {
       "localizations": {
         "tr": {
@@ -259,6 +269,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envanterinde %lld yeni güvenlik duyurusu"
+          }
+        }
+      }
+    },
+    "%lld of %lld shown, most urgent first": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld kayıttan en acil %1$lld tanesi"
           }
         }
       }
@@ -546,6 +566,16 @@
         }
       }
     },
+    "Alerts (7 days)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarılar (7 gün)"
+          }
+        }
+      }
+    },
     "All": {
       "localizations": {
         "tr": {
@@ -818,6 +848,16 @@
         }
       }
     },
+    "Close": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
     "Closed %@": {
       "localizations": {
         "tr": {
@@ -844,6 +884,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kapatılan kayıtlar listelerde gizlenir ve paneldeki sayılara dahil edilmez."
+          }
+        }
+      }
+    },
+    "Contents": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İçerik"
+          }
+        }
+      }
+    },
+    "Create PDF": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF oluştur"
           }
         }
       }
@@ -1314,6 +1374,16 @@
         }
       }
     },
+    "Include closed entries": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapatılan kayıtları da ekle"
+          }
+        }
+      }
+    },
     "Installed %@": {
       "localizations": {
         "tr": {
@@ -1534,6 +1604,16 @@
         }
       }
     },
+    "My products (5 days)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürünlerim (5 gün)"
+          }
+        }
+      }
+    },
     "My products · last 5 days": {
       "localizations": {
         "tr": {
@@ -1574,6 +1654,16 @@
         }
       }
     },
+    "New CVEs (24 hours)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni CVE (24 saat)"
+          }
+        }
+      }
+    },
     "New CVEs per day": {
       "localizations": {
         "tr": {
@@ -1590,6 +1680,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni KEV"
+          }
+        }
+      }
+    },
+    "New KEV (7 days)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni KEV (7 gün)"
           }
         }
       }
@@ -1644,6 +1744,16 @@
         }
       }
     },
+    "No alerts in the last 7 days.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 7 günde uyarı yok."
+          }
+        }
+      }
+    },
     "No attack code is listed, but scanners can already find this flaw remotely.": {
       "localizations": {
         "tr": {
@@ -1694,6 +1804,26 @@
         }
       }
     },
+    "No high or critical vendor advisories.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek veya kritik satıcı duyurusu yok."
+          }
+        }
+      }
+    },
+    "No inventory imported.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envanter eklenmemiş."
+          }
+        }
+      }
+    },
     "No inventory yet": {
       "localizations": {
         "tr": {
@@ -1720,6 +1850,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kurallarına uyan yeni kayıt yok. iOS %@ güncel."
+          }
+        }
+      }
+    },
+    "No open advisories for your packages.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paketlerin için açık bulgu yok."
           }
         }
       }
@@ -1824,6 +1964,16 @@
         }
       }
     },
+    "Nothing has been marked yet.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz işaretlenen kayıt yok."
+          }
+        }
+      }
+    },
     "Notification permission": {
       "localizations": {
         "tr": {
@@ -1914,6 +2064,16 @@
         }
       }
     },
+    "Open alerts": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık uyarılar"
+          }
+        }
+      }
+    },
     "Open in Vigil": {
       "localizations": {
         "tr": {
@@ -1954,6 +2114,16 @@
         }
       }
     },
+    "Options": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçenekler"
+          }
+        }
+      }
+    },
     "Package names and versions are sent to OSV.dev (run by Google) to look up advisories. The files themselves never leave your iPhone.": {
       "localizations": {
         "tr": {
@@ -1970,6 +2140,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paket"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfa %1$lld / %2$lld"
           }
         }
       }
@@ -2274,6 +2454,16 @@
         }
       }
     },
+    "Report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapor"
+          }
+        }
+      }
+    },
     "Repository": {
       "localizations": {
         "tr": {
@@ -2464,6 +2654,16 @@
         }
       }
     },
+    "Share": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaş"
+          }
+        }
+      }
+    },
     "Show closed": {
       "localizations": {
         "tr": {
@@ -2570,6 +2770,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaynaklar: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei, satıcı duyuru akışları ve Apple güvenlik sürümleri sayfası. Arka plan kontrollerinin ne sıklıkla çalışacağına iOS karar verir (genellikle günde birkaç kez). Arka Planda Uygulama Yenileme’yi açık tut ve uygulamayı uygulama değiştiriciden kaydırarak kapatma."
+          }
+        }
+      }
+    },
+    "Sources: CISA KEV, NVD, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei, vendor feeds and Apple. Generated on the device by Vigil; scores and matches are automatic and may be incomplete.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynaklar: CISA KEV, NVD, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei, satıcı akışları ve Apple. Vigil tarafından cihazda oluşturuldu; puanlar ve eşleşmeler otomatiktir ve eksik olabilir."
           }
         }
       }
@@ -2714,6 +2924,16 @@
         }
       }
     },
+    "The report is created on this device and is only shared when you choose to. It lists package names and versions from your inventory.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapor bu cihazda oluşturulur ve yalnızca sen paylaşırsan gönderilir. Envanterindeki paket adlarını ve sürümlerini içerir."
+          }
+        }
+      }
+    },
     "There are no vulnerabilities to show for this filter.": {
       "localizations": {
         "tr": {
@@ -2760,6 +2980,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toplam"
+          }
+        }
+      }
+    },
+    "Triage": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değerlendirme"
+          }
+        }
+      }
+    },
+    "Triage summary": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değerlendirme özeti"
           }
         }
       }
@@ -2897,6 +3137,26 @@
         }
       }
     },
+    "Vigil security report": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil güvenlik raporu"
+          }
+        }
+      }
+    },
+    "Vigil · %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil · %@"
+          }
+        }
+      }
+    },
     "Vulnerabilities": {
       "localizations": {
         "tr": {
@@ -3027,6 +3287,26 @@
         }
       }
     },
+    "high or critical, last 7 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yüksek veya kritik, son 7 gün"
+          }
+        }
+      }
+    },
+    "iOS %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %@"
+          }
+        }
+      }
+    },
     "iOS %@ is up to date": {
       "localizations": {
         "tr": {
@@ -3142,6 +3422,16 @@
     },
     "—": {
       "shouldTranslate": false
+    },
+    "→ %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "→ %@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

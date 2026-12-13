@@ -123,6 +123,7 @@ struct DashboardView: View {
     @EnvironmentObject var inventory: InventoryStore
     @EnvironmentObject var triage: TriageStore
     @State private var selectedDay: Date?
+    @State private var showReport = false
 
     var body: some View {
         let stats = DashboardStats(store: store)
@@ -153,6 +154,13 @@ struct DashboardView: View {
             .navigationTitle("Security Dashboard")
             .navigationDestination(for: Vuln.self) { VulnDetailView(vuln: $0) }
             .refreshable { await store.refresh(trigger: .manual) }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showReport = true } label: { Label("Report", systemImage: "doc.text") }
+                        .disabled(store.items.isEmpty)
+                }
+            }
+            .sheet(isPresented: $showReport) { ReportSheet() }
         }
     }
 }
