@@ -201,6 +201,47 @@ enum Notifier {
         try? await center.add(UNNotificationRequest(identifier: "inv-exploit-\(stamp)", content: content, trigger: nil))
     }
 
+    /// New vendor advisories: one notification per vendor (single advisory in full, otherwise a count).
+    /// Critical, actively exploited or exploit-code advisories are sent right away; others may wait for the digest.
+    static func postVendors(_ list: [VendorAdvisory], insights: [String: VendorInsight], settings: AlertSettings) async {
+        var list = list
+        if settings.digestEnabled {
+            let later = list.filter { insights[$0.id]?.isUrgent != true }
+            list = list.filter { insights[$0.id]?.isUrgent == true }
+            await Digest.enqueue(later.map { .init(id: $0.cves.first ?? $0.vendor.title, title: "\($0.vendor.title): \($0.title)",
+                                                    kind: .advisory, score: $0.score, added: Date()) },
+                                 hour: settings.digestHour)
+        }
+        let center = UNUserNotificationCenter.current()
+        let stamp = Date().timeIntervalSince1970
+        let groups = Dictionary(grouping: list, by: \.vendor)
+        for (i, vendor) in groups.keys.sorted(by: { $0.rawValue < $1.rawValue }).prefix(4).enumerated() {
+            let items = groups[vendor]!
+            let content = UNMutableNotificationContent()
+            let kev = items.reduce(0) { $0 + (insights[$1.id]?.kevCount ?? 0) }
+            let code = items.reduce(0) { $0 + (insights[$1.id]?.exploitCount ?? 0) }
+            var parts: [String] = []
+            if items.count == 1, let a = items.first {
+                content.title = "\(vendor.title): \(a.title)"
+                if let s = insights[a.id]?.severity { parts.append(s.title) }
+                if !a.cves.isEmpty { parts.append(a.cves.count == 1 ? a.cves[0] : String(localized: "\(a.cves.count) CVEs")) }
+                content.body = a.summary.isEmpty ? a.title : String(a.summary.prefix(180))
+            } else {
+                content.title = String(localized: "\(vendor.title): \(items.count) new advisories")
+                let critical = items.filter { insights[$0.id]?.severity == .critical }.count
+                if critical > 0 { parts.append(String(localized: "\(critical) critical")) }
+                content.body = items.prefix(3).map(\.title).joined(separator: " · ")
+            }
+            if kev > 0 { parts.append(String(localized: "\(kev) actively exploited")) }
+            if code > 0 { parts.append(String(localized: "\(code) with public exploit")) }
+            content.subtitle = parts.joined(separator: " · ")
+            content.sound = .default
+            content.threadIdentifier = "vendors"
+            content.userInfo = ["tab": "vendors"]
+            try? await center.add(UNNotificationRequest(identifier: "vendor-\(stamp)-\(i)", content: content, trigger: nil))
+        }
+    }
+
     static func sendTest() async {
         let content = UNMutableNotificationContent()
         content.title = "Vigil"
@@ -230,6 +271,11 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
             }
         } else if info["tab"] as? String == "inventory" {
             await MainActor.run { VulnStore.shared.selectedTab = .inventory }
+        } else if info["tab"] as? String == "vendors" {
+            await MainActor.run {
+                UserDefaults.standard.set(AdvisoryScope.vendors.rawValue, forKey: AdvisoryScope.key)
+                VulnStore.shared.selectedTab = .apple
+            }
         } else if info["tab"] as? String == "feed" {
             await MainActor.run {
                 VulnStore.shared.feedFilter = .alerts

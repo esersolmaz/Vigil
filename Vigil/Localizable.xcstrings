@@ -100,6 +100,16 @@
         }
       }
     },
+    "%@: %lld new advisories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld yeni duyuru"
+          }
+        }
+      }
+    },
     "%lld": {
       "shouldTranslate": false
     },
@@ -129,6 +139,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld aktif istismar"
+          }
+        }
+      }
+    },
+    "%lld actively exploited (CISA KEV)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tanesi aktif istismar ediliyor (CISA KEV)"
           }
         }
       }
@@ -303,8 +323,28 @@
         }
       }
     },
+    "%lld with public exploit code": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tanesinin istismar kodu açık"
+          }
+        }
+      }
+    },
     "+%lld": {
       "shouldTranslate": false
+    },
+    "+%lld more": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld tane daha"
+          }
+        }
+      }
     },
     "+%lld more products": {
       "localizations": {
@@ -556,6 +596,16 @@
         }
       }
     },
+    "All vendors": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm satıcılar"
+          }
+        }
+      }
+    },
     "Allowed": {
       "localizations": {
         "tr": {
@@ -605,6 +655,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dal"
+          }
+        }
+      }
+    },
+    "Bulletins": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyurular"
           }
         }
       }
@@ -734,6 +794,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "CISA KEV, NVD, EPSS ve Apple kaynakları kontrol ediliyor."
+          }
+        }
+      }
+    },
+    "Choose vendors in Settings › Vendor advisories.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satıcıları Ayarlar › Satıcı duyuruları bölümünden seç."
           }
         }
       }
@@ -1314,6 +1384,16 @@
         }
       }
     },
+    "Last 30 days from the vendors' own security feeds.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satıcıların kendi güvenlik akışlarından son 30 gün."
+          }
+        }
+      }
+    },
     "Last changed": {
       "localizations": {
         "tr": {
@@ -1554,6 +1634,16 @@
         }
       }
     },
+    "No advisories yet. Pull down to refresh.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz duyuru yok. Yenilemek için aşağı çek."
+          }
+        }
+      }
+    },
     "No attack code is listed, but scanners can already find this flaw remotely.": {
       "localizations": {
         "tr": {
@@ -1654,6 +1744,16 @@
         }
       }
     },
+    "No vendors selected": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satıcı seçilmedi"
+          }
+        }
+      }
+    },
     "None": {
       "localizations": {
         "tr": {
@@ -1730,6 +1830,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bildirim izni"
+          }
+        }
+      }
+    },
+    "Notify on new advisories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni duyuruları bildir"
           }
         }
       }
@@ -1820,6 +1930,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub’da aç"
+          }
+        }
+      }
+    },
+    "Open the vendor advisory": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satıcının duyurusunu aç"
           }
         }
       }
@@ -2030,6 +2150,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fidye yazılımı kullanımı"
+          }
+        }
+      }
+    },
+    "Read from each vendor's public security feed every two hours; unchanged feeds are not downloaded again. The Microsoft feed (about 3 MB) is only downloaded on Wi-Fi. A vendor's first download does not notify. Critical, actively exploited and exploit-code advisories are notified right away.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her satıcının herkese açık güvenlik akışı iki saatte bir okunur; değişmeyen akışlar yeniden indirilmez. Microsoft akışı (yaklaşık 3 MB) yalnızca Wi-Fi'da indirilir. Bir satıcının ilk indirmesi bildirim üretmez. Kritik, aktif istismar edilen ve istismar kodu olan duyurular hemen bildirilir."
           }
         }
       }
@@ -2404,6 +2534,16 @@
         }
       }
     },
+    "Source": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak"
+          }
+        }
+      }
+    },
     "Sources": {
       "localizations": {
         "tr": {
@@ -2424,12 +2564,12 @@
         }
       }
     },
-    "Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.": {
+    "Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei, vendor advisory feeds and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaynaklar: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei ve Apple güvenlik sürümleri sayfası. Arka plan kontrollerinin ne sıklıkla çalışacağına iOS karar verir (genellikle günde birkaç kez). Arka Planda Uygulama Yenileme’yi açık tut ve uygulamayı uygulama değiştiriciden kaydırarak kapatma."
+            "value": "Kaynaklar: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei, satıcı duyuru akışları ve Apple güvenlik sürümleri sayfası. Arka plan kontrollerinin ne sıklıkla çalışacağına iOS karar verir (genellikle günde birkaç kez). Arka Planda Uygulama Yenileme’yi açık tut ve uygulamayı uygulama değiştiriciden kaydırarak kapatma."
           }
         }
       }
@@ -2454,12 +2594,12 @@
         }
       }
     },
-    "Supported: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, CycloneDX and SPDX JSON.": {
+    "Supported: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, poetry.lock, uv.lock, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, gradle.lockfile, CycloneDX and SPDX JSON.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desteklenenler: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, CycloneDX ve SPDX JSON."
+            "value": "Desteklenenler: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, poetry.lock, uv.lock, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, gradle.lockfile, CycloneDX ve SPDX JSON."
           }
         }
       }
@@ -2584,12 +2724,12 @@
         }
       }
     },
-    "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml or a CycloneDX/SPDX JSON SBOM.": {
+    "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml, poetry.lock, uv.lock, gradle.lockfile or a CycloneDX/SPDX JSON SBOM.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu dosya türü desteklenmiyor. Bir lockfile, requirements.txt, go.mod, pom.xml ya da CycloneDX/SPDX JSON SBOM kullan."
+            "value": "Bu dosya türü desteklenmiyor. Bir lockfile, requirements.txt, go.mod, pom.xml, poetry.lock, uv.lock, gradle.lockfile ya da CycloneDX/SPDX JSON SBOM kullan."
           }
         }
       }
@@ -2694,12 +2834,42 @@
         }
       }
     },
+    "Vendor": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satıcı"
+          }
+        }
+      }
+    },
     "Vendor (e.g. Apple)": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Üretici (ör. Apple)"
+          }
+        }
+      }
+    },
+    "Vendor advisories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satıcı duyuruları"
+          }
+        }
+      }
+    },
+    "Vendors": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satıcılar"
           }
         }
       }

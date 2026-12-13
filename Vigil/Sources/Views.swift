@@ -10,7 +10,7 @@ struct RootView: View {
             Tab("Dashboard", systemImage: "gauge.with.dots.needle.67percent", value: AppTab.dashboard) { DashboardView() }
             Tab("Feed", systemImage: "list.bullet.rectangle.portrait", value: AppTab.feed) { FeedView() }
             Tab("Inventory", systemImage: "shippingbox", value: AppTab.inventory) { InventoryView() }
-            Tab("Apple", systemImage: "apple.logo", value: AppTab.apple) { AppleUpdatesView() }
+            Tab("Bulletins", systemImage: "megaphone", value: AppTab.apple) { AppleUpdatesView() }
             Tab("Settings", systemImage: "slider.horizontal.3", value: AppTab.settings) { SettingsView() }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
@@ -49,7 +49,12 @@ extension RootView {
             store.feedFilter = .kev
             store.selectedTab = .feed
         case "inventory": store.selectedTab = .inventory
-        case "apple": store.selectedTab = .apple
+        case "apple":
+            UserDefaults.standard.set(AdvisoryScope.apple.rawValue, forKey: AdvisoryScope.key)
+            store.selectedTab = .apple
+        case "vendors":
+            UserDefaults.standard.set(AdvisoryScope.vendors.rawValue, forKey: AdvisoryScope.key)
+            store.selectedTab = .apple
         case "cve":
             store.selectedTab = .feed
             store.openCVE = url.pathComponents.dropFirst().first
@@ -382,7 +387,9 @@ struct VulnDetailView: View {
 
 struct AppleUpdatesView: View {
     @EnvironmentObject var store: VulnStore
+    @EnvironmentObject var vendors: VendorStore
     @State private var onlyWatched = true
+    @AppStorage(AdvisoryScope.key) private var scope: AdvisoryScope = .apple
 
     private var list: [AppleUpdate] {
         let all = store.appleUpdates
@@ -393,29 +400,48 @@ struct AppleUpdatesView: View {
     var body: some View {
         NavigationStack {
             List {
-                if let u = store.pendingIOSUpdate {
-                    IOSUpdateBanner(update: u, installed: store.installedIOS)
-                } else if !store.appleUpdates.isEmpty {
-                    Section {
-                        Label("iOS \(store.installedIOS) is up to date", systemImage: "checkmark.shield.fill").foregroundStyle(.green)
-                    }
-                }
                 Section {
-                    Toggle("Only platforms I follow", isOn: $onlyWatched)
+                    Picker("Source", selection: $scope) {
+                        Text("Apple").tag(AdvisoryScope.apple)
+                        Text("Vendors").tag(AdvisoryScope.vendors)
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
                 }
-                Section("Security updates") {
-                    ForEach(list) { AppleUpdateRow(update: $0) }
+                if scope == .apple {
+                    appleSections
+                } else {
+                    VendorSections()
                 }
             }
             .overlay {
-                if store.appleUpdates.isEmpty && !store.isLoading {
+                if scope == .apple && store.appleUpdates.isEmpty && !store.isLoading {
                     ContentUnavailableView("No data", systemImage: "apple.logo", description: Text("Pull down to refresh."))
                 }
             }
             .scrollContentBackground(.hidden)
             .background { AuroraBackground() }
-            .navigationTitle("Apple")
+            .navigationTitle("Bulletins")
+            .navigationDestination(for: VendorAdvisory.self) { VendorAdvisoryDetail(advisory: $0) }
+            .navigationDestination(for: Vuln.self) { VulnDetailView(vuln: $0) }
             .refreshable { await store.refresh(trigger: .manual) }
+        }
+    }
+
+    @ViewBuilder private var appleSections: some View {
+        if let u = store.pendingIOSUpdate {
+            IOSUpdateBanner(update: u, installed: store.installedIOS)
+        } else if !store.appleUpdates.isEmpty {
+            Section {
+                Label("iOS \(store.installedIOS) is up to date", systemImage: "checkmark.shield.fill").foregroundStyle(.green)
+            }
+        }
+        Section {
+            Toggle("Only platforms I follow", isOn: $onlyWatched)
+        }
+        Section("Security updates") {
+            ForEach(list) { AppleUpdateRow(update: $0) }
         }
     }
 }
@@ -491,6 +517,8 @@ struct SettingsView: View {
 
                 ExploitIndexSection()
 
+                VendorSettingsSection()
+
                 Section {
                     Toggle("Daily digest", isOn: $store.settings.digestEnabled)
                     if store.settings.digestEnabled {
@@ -559,7 +587,7 @@ struct SettingsView: View {
                     }
                     .disabled(store.isLoading)
                 } header: { Text("Updates") } footer: {
-                    Text("Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.")
+                    Text("Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei, vendor advisory feeds and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.")
                 }
             }
             .scrollContentBackground(.hidden)

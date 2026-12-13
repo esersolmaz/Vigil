@@ -91,6 +91,7 @@
 					<string>lock</string>
 					<string>mod</string>
 					<string>resolved</string>
+					<string>lockfile</string>
 				</array>
 			</dict>
 		</dict>

@@ -55,10 +55,12 @@ enum GitHubFiles {
         let parts = path.split(separator: "/").map { $0.lowercased() }
         guard let name = parts.last, !parts.dropLast().contains(where: skippedFolders.contains) else { return false }
         switch name {
-        case "package-lock.json", "package.json", "yarn.lock", "pnpm-lock.yaml", "pom.xml", "go.mod", "gemfile.lock", "cargo.lock", "composer.lock", "package.resolved", "bom.json":
+        case "package-lock.json", "package.json", "yarn.lock", "pnpm-lock.yaml", "pom.xml", "go.mod", "gemfile.lock", "cargo.lock", "composer.lock", "package.resolved", "bom.json",
+             "poetry.lock", "uv.lock", "gradle.lockfile":
             return true
         default:
             return name.hasSuffix(".cdx.json") || name.hasSuffix(".spdx.json")
+                || (name.hasSuffix(".lockfile") && parts.dropLast().last == "dependency-locks")
                 || (name.hasPrefix("requirements") && name.hasSuffix(".txt"))
         }
     }

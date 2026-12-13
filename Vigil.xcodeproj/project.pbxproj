@@ -14,8 +14,11 @@
 		0F343DD237D923AF7D8619E6 /* WidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E84E4F1FC40410A0902B3A8 /* WidgetBridge.swift */; };
 		0FBE101C48B281CA2A8A44C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 827BB30803A8F9370287E8BA /* Assets.xcassets */; };
 		134E77CAEA9CBAAF59E3D3CE /* VigilApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0829AC5D021AEECDDC0ADD76 /* VigilApp.swift */; };
+		1366DEB80C8984FC8507248E /* PythonGradleParsersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6A10245A5686D103CD631E1 /* PythonGradleParsersTests.swift */; };
 		1480707ABAACA9E5C607CF2D /* InventoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8067DB3ACFB5AE76D6BF740 /* InventoryStore.swift */; };
+		1C925544F0231CB910C39E21 /* PythonGradleParsers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5BE562FFE8B6F64DBABCA91 /* PythonGradleParsers.swift */; };
 		1E342E2323EE9785513D9797 /* VigilWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6CCF0A50062350C353D4AFBB /* VigilWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		25D9656CB49279BFF7FFD07C /* VendorViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A676B1801996C58DDEE533 /* VendorViews.swift */; };
 		2E71C5AE94C9362D65417247 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 369927BA9806699732931E98 /* Localizable.xcstrings */; };
 		3339C65D27102D0AE1BA901F /* GitHubTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3536C2EF9AF8288ECB32C444 /* GitHubTests.swift */; };
 		36DA1B4D664EE842398C979B /* DigestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D40855707931B1A72B7EBF8 /* DigestTests.swift */; };
@@ -33,10 +36,12 @@
 		978D19B8098A2ADAC837F4C4 /* VigilWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D693D2512D6904AEFA860396 /* VigilWidget.swift */; };
 		995B98829535A788922BBE11 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 369927BA9806699732931E98 /* Localizable.xcstrings */; };
 		A6820C1C69CC3F6F52F46D2D /* ExploitViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 027A43B7709A3C7A78049D5B /* ExploitViews.swift */; };
+		A8AE5BE2E88AF07B98D0EBE4 /* Vendors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AF2A6EDB16DD39D44B12E75 /* Vendors.swift */; };
 		B09AF79A5160CADC833A6A93 /* InventoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68678E7D142B648AB17E56AE /* InventoryTests.swift */; };
 		B7CF7411560BA905A5530EBE /* MoreParsersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B517D0737AF58F543236E2C /* MoreParsersTests.swift */; };
 		BC6D115AA760636FC2BC377B /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEC79E64E0250F6EA6379ADB /* Store.swift */; };
 		BE59E284E5E0ACC89C90CF5E /* Exploits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F9A579FC2D99FAC5CC47DAA /* Exploits.swift */; };
+		D69789E784C4FEF7824CB407 /* VendorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07CDA56CEAE551D7A08778B3 /* VendorTests.swift */; };
 		D956F18751C529B0535F1BBA /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5676719FB5E3D3C5D89FA4 /* Views.swift */; };
 		D9E0AB86FAB7C8157A8B9C50 /* Triage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF388762A2A1BCE49FD71097 /* Triage.swift */; };
 		DA2EC2A986AF4CFB5D5FC797 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73013683F39E8BD1622E0FC0 /* WidgetSnapshot.swift */; };
@@ -79,10 +84,12 @@
 
 /* Begin PBXFileReference section */
 		027A43B7709A3C7A78049D5B /* ExploitViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploitViews.swift; sourceTree = "<group>"; };
+		07CDA56CEAE551D7A08778B3 /* VendorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VendorTests.swift; sourceTree = "<group>"; };
 		0829AC5D021AEECDDC0ADD76 /* VigilApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VigilApp.swift; sourceTree = "<group>"; };
 		0834BC51A6DB68D8C211A02A /* ExplainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplainTests.swift; sourceTree = "<group>"; };
 		0D6DF68453EFD70CA78D0EC1 /* FeedService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedService.swift; sourceTree = "<group>"; };
 		0E84E4F1FC40410A0902B3A8 /* WidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridge.swift; sourceTree = "<group>"; };
+		2AF2A6EDB16DD39D44B12E75 /* Vendors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vendors.swift; sourceTree = "<group>"; };
 		2D40855707931B1A72B7EBF8 /* DigestTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DigestTests.swift; sourceTree = "<group>"; };
 		2F5676719FB5E3D3C5D89FA4 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
 		2F9A579FC2D99FAC5CC47DAA /* Exploits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exploits.swift; sourceTree = "<group>"; };
@@ -99,7 +106,9 @@
 		960E192B83735D58ECB169F1 /* GitHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHub.swift; sourceTree = "<group>"; };
 		A3A079141EE3396A0D619BED /* VigilTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VigilTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A3DD9B26C986C403F220B489 /* VigilWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VigilWidget.entitlements; sourceTree = "<group>"; };
+		A5BE562FFE8B6F64DBABCA91 /* PythonGradleParsers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PythonGradleParsers.swift; sourceTree = "<group>"; };
 		A5FC31769E433CC1B671B39D /* TriageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriageTests.swift; sourceTree = "<group>"; };
+		A6A10245A5686D103CD631E1 /* PythonGradleParsersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PythonGradleParsersTests.swift; sourceTree = "<group>"; };
 		AF388762A2A1BCE49FD71097 /* Triage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Triage.swift; sourceTree = "<group>"; };
 		B4878F0F292435A2FF98203F /* MatchingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingTests.swift; sourceTree = "<group>"; };
 		B85D36572956AF65600CE196 /* Vigil.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Vigil.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -114,6 +123,7 @@
 		E95EE8806185CC828607D284 /* Explain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Explain.swift; sourceTree = "<group>"; };
 		EB4EAB0C77519C6E9A5B7CDC /* GitHubViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubViews.swift; sourceTree = "<group>"; };
 		EEC79E64E0250F6EA6379ADB /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		F5A676B1801996C58DDEE533 /* VendorViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VendorViews.swift; sourceTree = "<group>"; };
 		F88955E3BB42208ED5A2095B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		F9B4A7E84779B50B7731D785 /* Inventory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inventory.swift; sourceTree = "<group>"; };
 		FC600F8EAEB10D26BDEEC364 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
@@ -166,7 +176,9 @@
 				68678E7D142B648AB17E56AE /* InventoryTests.swift */,
 				B4878F0F292435A2FF98203F /* MatchingTests.swift */,
 				5B517D0737AF58F543236E2C /* MoreParsersTests.swift */,
+				A6A10245A5686D103CD631E1 /* PythonGradleParsersTests.swift */,
 				A5FC31769E433CC1B671B39D /* TriageTests.swift */,
+				07CDA56CEAE551D7A08778B3 /* VendorTests.swift */,
 			);
 			path = VigilTests;
 			sourceTree = "<group>";
@@ -202,9 +214,12 @@
 				C785D15415B9298F9C56307D /* MoreParsers.swift */,
 				FC600F8EAEB10D26BDEEC364 /* Notifier.swift */,
 				7AB484A1F6C542D944595DC4 /* OSV.swift */,
+				A5BE562FFE8B6F64DBABCA91 /* PythonGradleParsers.swift */,
 				EEC79E64E0250F6EA6379ADB /* Store.swift */,
 				F88955E3BB42208ED5A2095B /* Theme.swift */,
 				AF388762A2A1BCE49FD71097 /* Triage.swift */,
+				2AF2A6EDB16DD39D44B12E75 /* Vendors.swift */,
+				F5A676B1801996C58DDEE533 /* VendorViews.swift */,
 				2F5676719FB5E3D3C5D89FA4 /* Views.swift */,
 				0829AC5D021AEECDDC0ADD76 /* VigilApp.swift */,
 				0E84E4F1FC40410A0902B3A8 /* WidgetBridge.swift */,
@@ -364,9 +379,12 @@
 				397ED5CE8BCD8746696BEB87 /* MoreParsers.swift in Sources */,
 				447CBE286D474613239A2A71 /* Notifier.swift in Sources */,
 				F6CA9E7A02550599C819F3AA /* OSV.swift in Sources */,
+				1C925544F0231CB910C39E21 /* PythonGradleParsers.swift in Sources */,
 				BC6D115AA760636FC2BC377B /* Store.swift in Sources */,
 				5D743E1E9F336457B312D6F0 /* Theme.swift in Sources */,
 				D9E0AB86FAB7C8157A8B9C50 /* Triage.swift in Sources */,
+				25D9656CB49279BFF7FFD07C /* VendorViews.swift in Sources */,
+				A8AE5BE2E88AF07B98D0EBE4 /* Vendors.swift in Sources */,
 				D956F18751C529B0535F1BBA /* Views.swift in Sources */,
 				134E77CAEA9CBAAF59E3D3CE /* VigilApp.swift in Sources */,
 				0F343DD237D923AF7D8619E6 /* WidgetBridge.swift in Sources */,
@@ -385,7 +403,9 @@
 				B09AF79A5160CADC833A6A93 /* InventoryTests.swift in Sources */,
 				7936DDF73B070627EB1F2204 /* MatchingTests.swift in Sources */,
 				B7CF7411560BA905A5530EBE /* MoreParsersTests.swift in Sources */,
+				1366DEB80C8984FC8507248E /* PythonGradleParsersTests.swift in Sources */,
 				009A85D077D76C2CF13A9A4E /* TriageTests.swift in Sources */,
+				D69789E784C4FEF7824CB407 /* VendorTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -46,7 +46,7 @@ struct InventoryPackage: Codable, Hashable, Identifiable {
 }
 
 enum InventoryFormat: String, Codable, Hashable {
-    case npmLock, npmManifest, yarnLock, pnpmLock, pipRequirements, goMod, gemfileLock, cargoLock, composerLock, swiftResolved, mavenPom, cycloneDX, spdx, sample
+    case npmLock, npmManifest, yarnLock, pnpmLock, pipRequirements, poetryLock, uvLock, gradleLock, goMod, gemfileLock, cargoLock, composerLock, swiftResolved, mavenPom, cycloneDX, spdx, sample
 
     var title: String {
         switch self {
@@ -56,6 +56,9 @@ enum InventoryFormat: String, Codable, Hashable {
         case .pnpmLock: "pnpm-lock.yaml"
         case .mavenPom: "pom.xml"
         case .pipRequirements: "requirements.txt"
+        case .poetryLock: "poetry.lock"
+        case .uvLock: "uv.lock"
+        case .gradleLock: "gradle.lockfile"
         case .goMod: "go.mod"
         case .gemfileLock: "Gemfile.lock"
         case .cargoLock: "Cargo.lock"
@@ -92,7 +95,7 @@ enum InventoryParser {
         case unsupported, noPackages, tooLarge
         var errorDescription: String? {
             switch self {
-            case .unsupported: String(localized: "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml or a CycloneDX/SPDX JSON SBOM.")
+            case .unsupported: String(localized: "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml, poetry.lock, uv.lock, gradle.lockfile or a CycloneDX/SPDX JSON SBOM.")
             case .noPackages: String(localized: "No packages with exact versions were found in this file.")
             case .tooLarge: String(localized: "The file is larger than 20 MB.")
             }
@@ -130,6 +133,12 @@ enum InventoryParser {
             result = (.pnpmLock, pnpmLock(text))
         } else if lower == "pom.xml" || (text.contains("<project") && text.contains("<artifactId>")) {
             result = (.mavenPom, mavenPom(data))
+        } else if lower == "poetry.lock" || (text.contains("[[package]]") && text.contains("python-versions")) {
+            result = (.poetryLock, tomlPackages(text))
+        } else if lower == "uv.lock" || (text.contains("[[package]]") && text.contains("requires-python")) {
+            result = (.uvLock, tomlPackages(text))
+        } else if lower.hasSuffix(".lockfile") || text.contains("# This is a Gradle generated file") {
+            result = (.gradleLock, gradleLockfile(text))
         } else if lower == "go.mod" || text.hasPrefix("module ") {
             result = (.goMod, goMod(text))
         } else if lower == "gemfile.lock" || text.contains("\nGEM\n") || text.hasPrefix("GEM\n") {

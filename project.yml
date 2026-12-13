@@ -47,7 +47,7 @@ targets:
             UTTypeDescription: Dependency lockfile
             UTTypeConformsTo: [public.plain-text]
             UTTypeTagSpecification:
-              public.filename-extension: [lock, mod, resolved]
+              public.filename-extension: [lock, mod, resolved, lockfile]
         CFBundleURLTypes:
           - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
             CFBundleURLSchemes: [vigil]

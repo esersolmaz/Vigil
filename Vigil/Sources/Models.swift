@@ -136,6 +136,9 @@ struct AlertSettings: Codable, Equatable {
     var notifyInventory = true
     /// Public attack code (Metasploit, Exploit-DB) appeared for a high-scoring or watched CVE.
     var notifyExploit = true
+    /// New vendor advisories from the feeds in `vendorFeeds`.
+    var notifyVendors = true
+    var vendorFeeds: [String] = VendorFeed.defaults.map(\.rawValue)
     /// Collect non-urgent alerts into one notification a day; KEV, critical and Apple updates stay immediate.
     var digestEnabled = false
     var digestHour = 8
@@ -159,11 +162,15 @@ struct AlertSettings: Codable, Equatable {
         keywords = try c.decodeIfPresent([String].self, forKey: .keywords) ?? d.keywords
         notifyInventory = try c.decodeIfPresent(Bool.self, forKey: .notifyInventory) ?? d.notifyInventory
         notifyExploit = try c.decodeIfPresent(Bool.self, forKey: .notifyExploit) ?? d.notifyExploit
+        notifyVendors = try c.decodeIfPresent(Bool.self, forKey: .notifyVendors) ?? d.notifyVendors
+        vendorFeeds = try c.decodeIfPresent([String].self, forKey: .vendorFeeds) ?? d.vendorFeeds
         digestEnabled = try c.decodeIfPresent(Bool.self, forKey: .digestEnabled) ?? d.digestEnabled
         digestHour = try c.decodeIfPresent(Int.self, forKey: .digestHour) ?? d.digestHour
         // 1.0 sürümünden geçiş: ürün eşleştirme metin aramasının yerini alır (liste korunur, kural kapatılır).
         if !c.contains(.products) { notifyKeywords = false }
     }
+
+    var enabledVendors: [VendorFeed] { VendorFeed.allCases.filter { vendorFeeds.contains($0.rawValue) } }
 
     func passesCritical(_ v: Vuln) -> Bool {
         guard let s = v.score, s >= criticalThreshold else { return false }

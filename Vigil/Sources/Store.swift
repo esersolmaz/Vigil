@@ -15,7 +15,11 @@ struct PendingAlert {
 final class VulnStore: ObservableObject {
     static let shared = VulnStore()
 
-    @Published private(set) var items: [Vuln] = []
+    @Published private(set) var items: [Vuln] = [] {
+        didSet { vulnByID = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a }) }
+    }
+    /// Lookup by CVE id.
+    private(set) var vulnByID: [String: Vuln] = [:]
     @Published private(set) var appleUpdates: [AppleUpdate] = []
     @Published private(set) var isLoading = false
     @Published private(set) var lastRefresh: Date?
@@ -55,6 +59,7 @@ final class VulnStore: ObservableObject {
         lastNVDEnd = defaults.object(forKey: Keys.nvdEnd) as? Date
         lastRefresh = defaults.object(forKey: Keys.lastRefresh) as? Date
         items = Self.load([Vuln].self, file: "vulns.json") ?? []
+        vulnByID = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         appleUpdates = Self.load([AppleUpdate].self, file: "apple.json") ?? []
     }
 
@@ -81,6 +86,7 @@ final class VulnStore: ObservableObject {
         let previousKEV = items.filter(\.inKEV)
 
         async let exploitTask: Void = ExploitIndex.shared.refresh(force: trigger == .manual)
+        async let vendorTask = VendorStore.shared.refresh(feeds: settings.enabledVendors, force: trigger == .manual)
         async let kevTask = feed.fetchKEV()
         async let appleTask = feed.fetchAppleUpdates()
         let now = Date()
@@ -136,6 +142,7 @@ final class VulnStore: ObservableObject {
         }
 
         await exploitTask
+        let freshVendor = await vendorTask
         if byID.isEmpty && !errors.isEmpty {
             lastError = errors.joined(separator: "\n")
             return 0
@@ -151,10 +158,21 @@ final class VulnStore: ObservableObject {
         Self.store(items, file: "vulns.json")
 
         let alerts = await processAlerts()
+        await notifyVendors(freshVendor)
         await InventoryStore.shared.scan(force: trigger == .manual, notify: true)
         WidgetBridge.update()
         await Digest.sync(enabled: settings.digestEnabled, hour: settings.digestHour)
         return alerts
+    }
+
+    /// New vendor advisories, grouped per vendor. Feeds turned off since the download are skipped.
+    private func notifyVendors(_ list: [VendorAdvisory]) async {
+        let enabled = Set(settings.enabledVendors)
+        let list = list.filter { enabled.contains($0.vendor) }
+        guard settings.notifyVendors, !list.isEmpty else { return }
+        var insights: [String: VendorInsight] = [:]
+        for a in list { insights[a.id] = VendorInsight.of(a, vulns: vulnByID, exploits: ExploitIndex.shared) }
+        await Notifier.postVendors(list, insights: insights, settings: settings)
     }
 
     /// Kritik kural adayları ve son KEV kayıtları için EPSS'i günde bir kez günceller.
