@@ -34,7 +34,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 - **Security dashboard** — one-glance status, counters, a daily CVE chart by severity, your products and the riskiest new entries.
 - **CISA KEV alerts** — get notified when a vulnerability is added to the Known Exploited Vulnerabilities catalog.
 - **EPSS-aware critical alerts** — "CVSS ≥ 9 *and* EPSS ≥ 3%" instead of every critical CVE (thresholds are adjustable). On a 3-day sample of live data this cut 161 critical CVEs down to fewer than 20.
-- **Product matching** — follow vendors/products (e.g. *Apple iOS*, *Google Chrome*, *Microsoft Windows*). Matching uses the CNA-reported affected products, NVD CPE data and KEV — not fragile keyword search. Bursts for one product are grouped into a single notification.
+- **Product matching** — follow vendors/products (e.g. *Apple iOS*, *Google Chrome*, *Microsoft Windows*). Matching uses the CNA-reported affected products, NVD CPE data and KEV — not fragile keyword search. Bursts for one product are grouped into a single notification. *Add Product* searches the official NVD CPE dictionary, so you can pick the exact vendor/product names CVE records use, even for products with no CVE this week.
 - **Dependency inventory** — import a lockfile or SBOM (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `poetry.lock`, `uv.lock`, `go.mod`, `Gemfile.lock`, `Cargo.lock`, `composer.lock`, `Package.resolved`, Maven `pom.xml`, `gradle.lockfile`, NuGet `packages.lock.json`, `packages.config`, `.csproj` / `Directory.Packages.props`, CycloneDX or SPDX JSON) — from the Files app or with *Open in Vigil* from the share sheet — and Vigil checks every package version against [OSV.dev](https://osv.dev). You see which packages are vulnerable, the fixed version to upgrade to, and whether the bug is in CISA KEV or has a high EPSS score. New advisories for your packages trigger a notification.
 - **Public exploit badge** — Vigil keeps a local index of the CVEs that have a Metasploit module, an Exploit-DB entry or a Nuclei detection template (about 33,000 CVEs). Rows show an *Exploit* badge, the detail screen links to the modules, and you are notified when attack code appears for a high-scoring or watched CVE that is not in KEV yet, or for an advisory in your inventory. The lists are refreshed twice a day with conditional requests; the 10 MB Exploit-DB list is only downloaded on Wi-Fi.
 - **Plain-language explanations** — on iPhones with Apple Intelligence, tap *Explain in plain language* to get a short summary of what a vulnerability lets an attacker do, who is affected and what to do, in the app's language. It runs entirely on the device with Apple's on-device model; nothing is sent to a server.
@@ -55,6 +55,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 |---|---|
 | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Actively exploited vulnerabilities |
 | [NVD CVE API 2.0](https://nvd.nist.gov/developers/vulnerabilities) | New CVEs, CVSS, CNA affected products, CPE |
+| [NVD Products API 2.0](https://nvd.nist.gov/developers/products) | CPE dictionary search when adding a product (only the typed term is sent) |
 | [FIRST EPSS](https://www.first.org/epss/) | Exploitation probability (30 days) |
 | [OSV.dev](https://osv.dev) | Advisories for imported packages (GitHub, PyPI, Go, RustSec and more) |
 | [GitHub REST API](https://docs.github.com/rest) | Inventory files from repositories you add (optional) |
@@ -111,6 +112,7 @@ Vigil/Sources
 ├── Report.swift            # report snapshot, ordering and paginated PDF rendering
 ├── ReportViews.swift       # report page blocks, options and preview sheet
 ├── Intents.swift           # App Intents, CVE entity and Siri phrases
+├── CPESearch.swift         # NVD CPE dictionary search, grouping by vendor/product
 ├── InventoryStore.swift    # inventory persistence, scanning, finding grouping
 ├── InventoryViews.swift    # inventory screens and dashboard card
 ├── GitHub.swift            # GitHub repository sync: file discovery, conditional fetches, Keychain token

@@ -31,9 +31,11 @@
 		5D743E1E9F336457B312D6F0 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88955E3BB42208ED5A2095B /* Theme.swift */; };
 		640CAD4868363C1EB1DBAE74 /* Inventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9B4A7E84779B50B7731D785 /* Inventory.swift */; };
 		663ADC1599ECBBE3D5B6607D /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88955E3BB42208ED5A2095B /* Theme.swift */; };
+		6C4C3DBB36554E9FCA2348DC /* CPESearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DFB9B7AACB22195C4B06877 /* CPESearchTests.swift */; };
 		6C863C99B598301E5F8BAB41 /* GitHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 960E192B83735D58ECB169F1 /* GitHub.swift */; };
 		711698A910D8EFA6F70FAD40 /* ReportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E323DE2BFE66A721B687C935 /* ReportViews.swift */; };
 		763331CA9596B0FEB89C3AD6 /* InventoryViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B399A62854D8B5CD91D827 /* InventoryViews.swift */; };
+		77BF5FD9CAA24FFAA451789C /* CPESearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6D42739EA366F0ABA8A9F9E /* CPESearch.swift */; };
 		7936DDF73B070627EB1F2204 /* MatchingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4878F0F292435A2FF98203F /* MatchingTests.swift */; };
 		832B0C3551D57AF50B6B677F /* ExplainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0834BC51A6DB68D8C211A02A /* ExplainTests.swift */; };
 		8338F1F61B71BB2828691525 /* ReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D03A56C23A0274E449C3EDFB /* ReportTests.swift */; };
@@ -105,6 +107,7 @@
 		35B624095855ECFEBCB18AE1 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		369927BA9806699732931E98 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		38CE12A70D05A4551FF9DA2F /* NuGetParsers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuGetParsers.swift; sourceTree = "<group>"; };
+		3DFB9B7AACB22195C4B06877 /* CPESearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPESearchTests.swift; sourceTree = "<group>"; };
 		3FBC8F56CD3F00C68BDD3836 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		559536703CFD2802B7F5CB7E /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		5B517D0737AF58F543236E2C /* MoreParsersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreParsersTests.swift; sourceTree = "<group>"; };
@@ -126,6 +129,7 @@
 		B4878F0F292435A2FF98203F /* MatchingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingTests.swift; sourceTree = "<group>"; };
 		B85D36572956AF65600CE196 /* Vigil.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Vigil.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BFC52C7B0A38A9A9CAAA3405 /* ExploitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploitTests.swift; sourceTree = "<group>"; };
+		C6D42739EA366F0ABA8A9F9E /* CPESearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPESearch.swift; sourceTree = "<group>"; };
 		C785D15415B9298F9C56307D /* MoreParsers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreParsers.swift; sourceTree = "<group>"; };
 		C873704BAC0A19EE4F52CB2A /* Digest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Digest.swift; sourceTree = "<group>"; };
 		D03A56C23A0274E449C3EDFB /* ReportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportTests.swift; sourceTree = "<group>"; };
@@ -185,6 +189,7 @@
 		9A7263839FC67DB70B23A6C6 /* VigilTests */ = {
 			isa = PBXGroup;
 			children = (
+				3DFB9B7AACB22195C4B06877 /* CPESearchTests.swift */,
 				2D40855707931B1A72B7EBF8 /* DigestTests.swift */,
 				0834BC51A6DB68D8C211A02A /* ExplainTests.swift */,
 				BFC52C7B0A38A9A9CAAA3405 /* ExploitTests.swift */,
@@ -218,6 +223,7 @@
 		CD21C291B6B947F6BDB11741 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				C6D42739EA366F0ABA8A9F9E /* CPESearch.swift */,
 				D218035668623275A71D69CB /* Dashboard.swift */,
 				C873704BAC0A19EE4F52CB2A /* Digest.swift */,
 				E95EE8806185CC828607D284 /* Explain.swift */,
@@ -389,6 +395,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				77BF5FD9CAA24FFAA451789C /* CPESearch.swift in Sources */,
 				3D407BAB769A90E1E88D8083 /* Dashboard.swift in Sources */,
 				36E19A3E9765D5F96FDD2952 /* Digest.swift in Sources */,
 				EC1519A56CD9F6A554CF48D9 /* Explain.swift in Sources */,
@@ -425,6 +432,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6C4C3DBB36554E9FCA2348DC /* CPESearchTests.swift in Sources */,
 				36DA1B4D664EE842398C979B /* DigestTests.swift in Sources */,
 				832B0C3551D57AF50B6B677F /* ExplainTests.swift in Sources */,
 				018F2AB0989FD4C741D91015 /* ExploitTests.swift in Sources */,

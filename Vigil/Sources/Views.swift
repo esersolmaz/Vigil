@@ -619,6 +619,31 @@ struct SettingsView: View {
     }
 }
 
+struct CPEProductRow: View {
+    let item: CPEProduct
+    let watched: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(item.productTitle).foregroundStyle(.primary)
+                    Text("\(item.vendorTitle) · \(item.part.title)").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                if watched {
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.good)
+                        .accessibilityLabel("Already watched")
+                } else {
+                    Text("\(item.count) versions").font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .disabled(watched)
+    }
+}
+
 struct ProductPickerView: View {
     @EnvironmentObject var store: VulnStore
     @Environment(\.dismiss) private var dismiss
@@ -626,11 +651,20 @@ struct ProductPickerView: View {
     @State private var product = ""
     @State private var query = ""
     @State private var known: [(ref: ProductRef, count: Int)] = []
+    @State private var cpe: [CPEProduct] = []
+    @State private var cpeState: CPEState = .idle
+
+    enum CPEState: Equatable { case idle, searching, done, failed(String) }
+
+    private var watchedIDs: Set<String> {
+        Set(store.settings.products.map { Norm.key($0.vendor) + "/" + Norm.key($0.product ?? "") })
+    }
 
     private var suggestions: [(ref: ProductRef, count: Int)] {
-        let q = query.trimmingCharacters(in: .whitespaces)
+        let q = CPESearch.normalizedQuery(query)
         let list = q.isEmpty ? known : known.filter {
-            $0.ref.vendor.localizedCaseInsensitiveContains(q) || $0.ref.product.localizedCaseInsensitiveContains(q)
+            CPESearch.normalizedQuery($0.ref.vendor + " " + $0.ref.product).contains(q)
+                || CPESearch.normalizedQuery($0.ref.product).contains(q)
         }
         return Array(list.prefix(60))
     }
@@ -645,6 +679,28 @@ struct ProductPickerView: View {
                     .disabled(vendor.trimmingCharacters(in: .whitespaces).isEmpty)
             } header: { Text("Add manually") } footer: {
                 Text("Product names match word by word: \"Windows\" covers \"Windows 11\" and \"Windows Server 2025\".")
+            }
+            if CPESearch.normalizedQuery(query).count >= 2 {
+                Section {
+                    switch cpeState {
+                    case .searching where cpe.isEmpty:
+                        HStack { ProgressView(); Text("Searching the NVD CPE dictionary…").foregroundStyle(.secondary) }
+                    case .failed(let message):
+                        Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.secondary)
+                    case .done where cpe.isEmpty:
+                        Text("No products found in the NVD CPE dictionary.").foregroundStyle(.secondary)
+                    default:
+                        ForEach(cpe.prefix(40)) { item in
+                            CPEProductRow(item: item, watched: watchedIDs.contains(item.id)) {
+                                add(ProductWatch(vendor: item.vendorTitle, product: item.productTitle))
+                            }
+                        }
+                    }
+                } header: {
+                    HStack { Text("NVD CPE dictionary"); if cpeState == .searching && !cpe.isEmpty { ProgressView().controlSize(.mini) } }
+                } footer: {
+                    Text("Official product names used in CVE records. Each version is a separate entry; the first 1,000 matches are grouped by product.")
+                }
             }
             Section("Products seen in recent data") {
                 ForEach(suggestions, id: \.ref) { item in
@@ -661,13 +717,39 @@ struct ProductPickerView: View {
                 }
             }
         }
-        .searchable(text: $query, prompt: "Search products or vendors")
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search products or vendors")
         .navigationTitle("Add product")
         .task { known = store.knownProducts() }
+        .task(id: CPESearch.normalizedQuery(query)) { await searchCPE() }
+    }
+
+    /// Waits until typing pauses, then asks NVD; results for the same words come from memory.
+    private func searchCPE() async {
+        let q = CPESearch.normalizedQuery(query)
+        guard q.count >= 2 else { cpe = []; cpeState = .idle; return }
+        cpeState = .searching
+        do {
+            try await Task.sleep(for: .milliseconds(700))
+            let result = try await CPESearch.shared.search(q)
+            try Task.checkCancellation()
+            cpe = result
+            cpeState = .done
+        } catch is CancellationError {
+        } catch let error as URLError where error.code == .cancelled {
+        } catch {
+            cpe = []
+            cpeState = .failed(error.localizedDescription)
+        }
     }
 
     private func add(_ w: ProductWatch) {
-        if !store.settings.products.contains(where: { $0.id == w.id }) { store.settings.products.append(w) }
-        dismiss()
+        let key = { (p: ProductWatch) in Norm.key(p.vendor) + "/" + Norm.key(p.product ?? "") }
+        if !store.settings.products.contains(where: { key($0) == key(w) }) { store.settings.products.append(w) }
+        // Close the search first, or its field can stay on screen over the settings after going back.
+        query = ""
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(250))
+            dismiss()
+        }
     }
 }

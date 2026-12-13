@@ -333,6 +333,16 @@
         }
       }
     },
+    "%lld versions": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sürüm"
+          }
+        }
+      }
+    },
     "%lld vulnerabilities": {
       "localizations": {
         "tr": {
@@ -696,6 +706,16 @@
         }
       }
     },
+    "Already watched": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaten takipte"
+          }
+        }
+      }
+    },
     "Apple": {
       "shouldTranslate": false
     },
@@ -725,6 +745,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple güncellemeleri"
+          }
+        }
+      }
+    },
+    "Application": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama"
           }
         }
       }
@@ -1414,6 +1444,16 @@
         }
       }
     },
+    "Hardware": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donanım"
+          }
+        }
+      }
+    },
     "High": {
       "localizations": {
         "tr": {
@@ -1864,12 +1904,42 @@
         }
       }
     },
+    "NVD CPE dictionary": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NVD CPE sözlüğü"
+          }
+        }
+      }
+    },
     "NVD entry": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "NVD kaydı"
+          }
+        }
+      }
+    },
+    "NVD is limiting requests. Try again in half a minute.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NVD istekleri sınırlıyor. Yarım dakika sonra tekrar dene."
+          }
+        }
+      }
+    },
+    "NVD returned HTTP %lld.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NVD HTTP %lld döndürdü."
           }
         }
       }
@@ -2124,6 +2194,16 @@
         }
       }
     },
+    "No products found in the NVD CPE dictionary.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NVD CPE sözlüğünde ürün bulunamadı."
+          }
+        }
+      }
+    },
     "No supported files were found in this branch.": {
       "localizations": {
         "tr": {
@@ -2294,6 +2374,16 @@
         }
       }
     },
+    "Official product names used in CVE records. Each version is a separate entry; the first 1,000 matches are grouped by product.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CVE kayıtlarında kullanılan resmi ürün adları. Her sürüm ayrı bir kayıttır; ilk 1.000 eşleşme ürüne göre gruplanır."
+          }
+        }
+      }
+    },
     "Only platforms I follow": {
       "localizations": {
         "tr": {
@@ -2410,6 +2500,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listeyi açar"
+          }
+        }
+      }
+    },
+    "Operating system": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşletim sistemi"
           }
         }
       }
@@ -2960,6 +3060,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açıklama metninde tam kelime arar. Ürün eşleştirmeye göre daha çok yanlış eşleşme üretir."
+          }
+        }
+      }
+    },
+    "Searching the NVD CPE dictionary…": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NVD CPE sözlüğünde aranıyor…"
           }
         }
       }
