@@ -61,13 +61,14 @@ extension RootView {
 // MARK: Feed
 
 enum FeedFilter: String, CaseIterable, Identifiable {
-    case alerts, products, kev, critical, all
+    case alerts, products, kev, exploit, critical, all
     var id: String { rawValue }
     var title: String {
         switch self {
         case .alerts: String(localized: "Alerts")
         case .products: String(localized: "Products")
         case .kev: "KEV"
+        case .exploit: "Exploit"
         case .critical: String(localized: "Critical")
         case .all: String(localized: "All")
         }
@@ -76,6 +77,7 @@ enum FeedFilter: String, CaseIterable, Identifiable {
 
 struct FeedView: View {
     @EnvironmentObject var store: VulnStore
+    @EnvironmentObject var exploits: ExploitIndex
     @EnvironmentObject var triage: TriageStore
     @State private var query = ""
     @AppStorage("feed.showClosed") private var showClosed = false
@@ -86,9 +88,10 @@ struct FeedView: View {
         let s = store.settings
         let base: [Vuln]
         switch store.feedFilter {
-        case .alerts: base = store.items.filter { !s.reasons(for: $0).isEmpty && $0.activityDate >= weekAgo }
+        case .alerts: base = store.items.filter { !s.reasons(for: $0, exploit: exploits.info($0.id)).isEmpty && $0.activityDate >= weekAgo }
         case .products: base = store.items.filter { !s.matchedProducts(for: $0).isEmpty }
         case .kev: base = store.items.filter(\.inKEV)
+        case .exploit: base = store.items.filter { exploits.info($0.id)?.hasAttackCode == true }
         case .critical: base = store.items.filter { ($0.score ?? 0) >= s.criticalThreshold }
         case .all: base = store.items.filter { $0.activityDate >= monthAgo }
         }
@@ -110,12 +113,9 @@ struct FeedView: View {
                     IOSUpdateBanner(update: u, installed: store.installedIOS)
                 }
                 Section {
-                    Picker("Filter", selection: $store.feedFilter) {
-                        ForEach(FeedFilter.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
+                    FilterChips(selection: $store.feedFilter)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
                 } footer: {
                     StatusFooter(count: list.count, hidden: all.count - list.count)
                 }
@@ -151,6 +151,35 @@ struct FeedView: View {
                     .accessibilityLabel("List options")
                 }
             }
+        }
+    }
+}
+
+/// Scrollable filter row; six segments do not fit a segmented control in Turkish.
+struct FilterChips: View {
+    @Binding var selection: FeedFilter
+
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(FeedFilter.allCases) { f in
+                        let on = f == selection
+                        Button { withAnimation(.snappy) { selection = f } } label: {
+                            Text(f.title).font(.subheadline.weight(.semibold))
+                                .padding(.horizontal, 14).padding(.vertical, 8)
+                                .foregroundStyle(on ? Color.white : Color.primary)
+                                .background(on ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(.thinMaterial), in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(on ? .isSelected : [])
+                        .id(f)
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+            .onAppear { proxy.scrollTo(selection, anchor: .center) }
+            .onChange(of: selection) { proxy.scrollTo(selection, anchor: .center) }
         }
     }
 }
@@ -198,12 +227,20 @@ struct VulnRow: View {
             ScoreRing(score: vuln.score)
             VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 6) {
-                    Text(vuln.id).font(.subheadline.monospaced().weight(.semibold))
-                    if vuln.inKEV { Badge(text: "KEV", color: Theme.critical) }
-                    if vuln.ransomware { Badge(text: String(localized: "Ransomware"), color: .purple) }
-                    TriageBadge(key: TriageBook.key(vuln))
-                    Spacer(minLength: 0)
-                    if let e = vuln.epss { EPSSBadge(epss: e) }
+                    Text(vuln.id).font(.subheadline.monospaced().weight(.semibold)).lineLimit(1).fixedSize()
+                    RowBadges {
+                        badges(compact: false)
+                        Spacer(minLength: 0)
+                        if let e = vuln.epss { EPSSBadge(epss: e) }
+                    } compact: {
+                        badges(compact: true)
+                        Spacer(minLength: 0)
+                        if let e = vuln.epss { EPSSBadge(epss: e) }
+                    } minimal: {
+                        badges(compact: true)
+                        Spacer(minLength: 0)
+                        if let e = vuln.epss { EPSSBadge(epss: e, short: true) }
+                    }
                 }
                 Text(vuln.title).font(.subheadline).lineLimit(2)
                 HStack(spacing: 6) {
@@ -218,6 +255,20 @@ struct VulnRow: View {
             }
         }
         .padding(.vertical, 4)
+    }
+
+    @ViewBuilder private func badges(compact: Bool) -> some View {
+        if vuln.inKEV { Badge(text: "KEV", color: Theme.critical) }
+        if vuln.ransomware {
+            if compact {
+                Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.purple)
+                    .accessibilityLabel(Text("Ransomware"))
+            } else {
+                Badge(text: String(localized: "Ransomware"), color: .purple)
+            }
+        }
+        ExploitBadge(ids: [vuln.id], compact: compact)
+        TriageBadge(key: TriageBook.key(vuln))
     }
 }
 
@@ -242,8 +293,11 @@ struct ScoreBadge: View {
 
 struct EPSSBadge: View {
     let epss: Double
+    /// Percentage only, for narrow rows.
+    var short = false
     var body: some View {
-        Badge(text: "EPSS " + Self.percent(epss), color: epss >= 0.03 ? Theme.accent : .secondary)
+        Badge(text: (short ? "" : "EPSS ") + Self.percent(epss), color: epss >= 0.03 ? Theme.accent : .secondary)
+            .accessibilityLabel(Text("EPSS " + Self.percent(epss)))
     }
     /// Yerel ayara uygun yüzde: "4%" (en), "%4" (tr).
     static func percent(_ e: Double) -> String {
@@ -286,6 +340,7 @@ struct VulnDetailView: View {
                     LabeledContent("Alert reason", value: reasons.map(\.title).joined(separator: ", "))
                 }
             }
+            ExploitSection(ids: [vuln.id])
             TriageSection(key: TriageBook.key(vuln), reminder: .vuln(vuln))
             let products = vuln.allProducts
             if !products.isEmpty {
@@ -434,6 +489,8 @@ struct SettingsView: View {
                     Text("EPSS is the probability that a vulnerability will be exploited in the next 30 days (FIRST). New CVEs usually get an EPSS score the next day and are notified once they pass the threshold. Only entries from the last 3 days are notified, each one only once.")
                 }
 
+                ExploitIndexSection()
+
                 Section {
                     Toggle("Daily digest", isOn: $store.settings.digestEnabled)
                     if store.settings.digestEnabled {
@@ -445,7 +502,7 @@ struct SettingsView: View {
                         }
                     }
                 } header: { Text("Digest") } footer: {
-                    Text("Matches for your products and keywords and non-critical inventory advisories arrive together once a day. Actively exploited (KEV) and critical entries and Apple updates are still notified right away.")
+                    Text("Matches for your products and keywords and non-critical inventory advisories arrive together once a day. Actively exploited (KEV) and critical entries, public exploit code and Apple updates are still notified right away.")
                 }
                 .onChange(of: store.settings.digestEnabled) { syncDigest() }
                 .onChange(of: store.settings.digestHour) { syncDigest() }
@@ -502,7 +559,7 @@ struct SettingsView: View {
                     }
                     .disabled(store.isLoading)
                 } header: { Text("Updates") } footer: {
-                    Text("Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.")
+                    Text("Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.")
                 }
             }
             .scrollContentBackground(.hidden)

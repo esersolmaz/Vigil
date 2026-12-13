@@ -24,6 +24,16 @@
         }
       }
     },
+    "%@ list could not be read.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ listesi okunamadı."
+          }
+        }
+      }
+    },
     "%@ pending": {
       "localizations": {
         "tr": {
@@ -279,6 +289,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld zafiyetli paket"
+          }
+        }
+      }
+    },
+    "%lld with public exploit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tanesinin istismar kodu açık"
           }
         }
       }
@@ -569,6 +589,16 @@
         }
       }
     },
+    "Attack code is public, so attempts are more likely. Patch first. Use these links only on systems you are allowed to test.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saldırı kodu herkese açık, bu yüzden saldırı girişimi olasılığı daha yüksek. Önce yamayı uygula. Bu bağlantıları yalnızca test etme yetkin olan sistemlerde kullan."
+          }
+        }
+      }
+    },
     "Branch": {
       "localizations": {
         "tr": {
@@ -622,6 +652,16 @@
         }
       }
     },
+    "CVEs with code": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodu olan CVE"
+          }
+        }
+      }
+    },
     "CVSS": {
       "shouldTranslate": false
     },
@@ -644,6 +684,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Check exploit lists": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstismar listelerini denetle"
           }
         }
       }
@@ -808,6 +858,16 @@
         }
       }
     },
+    "Detection template": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tespit şablonu"
+          }
+        }
+      }
+    },
     "Digest": {
       "localizations": {
         "tr": {
@@ -911,22 +971,22 @@
         }
       }
     },
+    "Exploits": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstismar kodu"
+          }
+        }
+      }
+    },
     "Feed": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Akış"
-          }
-        }
-      }
-    },
-    "Filter": {
-      "localizations": {
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filtre"
           }
         }
       }
@@ -1354,12 +1414,12 @@
         }
       }
     },
-    "Matches for your products and keywords and non-critical inventory advisories arrive together once a day. Actively exploited (KEV) and critical entries and Apple updates are still notified right away.": {
+    "Matches for your products and keywords and non-critical inventory advisories arrive together once a day. Actively exploited (KEV) and critical entries, public exploit code and Apple updates are still notified right away.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ürün ve anahtar kelime eşleşmeleri ile kritik olmayan envanter duyuruları günde bir kez birlikte gelir. Aktif olarak istismar edilen (KEV) ve kritik kayıtlar ile Apple güncellemeleri yine anında bildirilir."
+            "value": "Ürün ve anahtar kelime eşleşmeleri ile kritik olmayan envanter duyuruları günde bir kez birlikte gelir. Aktif olarak istismar edilen (KEV) ve kritik kayıtlar, açık istismar kodları ve Apple güncellemeleri yine anında bildirilir."
           }
         }
       }
@@ -1370,6 +1430,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Orta"
+          }
+        }
+      }
+    },
+    "Metasploit, Exploit-DB and Nuclei are checked twice a day; unchanged lists are not downloaded again. Exploit-DB (about 10 MB) is only downloaded on Wi-Fi. You are notified when attack code appears for a CVE that is not in KEV yet and has CVSS 7+ or matches your products, and for advisories in your inventory.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metasploit, Exploit-DB ve Nuclei günde iki kez denetlenir; değişmeyen listeler yeniden indirilmez. Exploit-DB (yaklaşık 10 MB) yalnızca Wi-Fi'da indirilir. Henüz KEV'de olmayan, CVSS 7+ olan veya ürünlerinle eşleşen bir CVE için ve envanterindeki kayıtlar için saldırı kodu yayımlandığında bildirim alırsın."
           }
         }
       }
@@ -1480,6 +1550,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz KEV kaydı yok."
+          }
+        }
+      }
+    },
+    "No attack code is listed, but scanners can already find this flaw remotely.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listelenmiş saldırı kodu yok, ancak tarayıcılar bu açığı uzaktan bulabiliyor."
           }
         }
       }
@@ -1854,6 +1934,46 @@
         }
       }
     },
+    "Public exploit": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık istismar kodu"
+          }
+        }
+      }
+    },
+    "Public exploit code": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık istismar kodu"
+          }
+        }
+      }
+    },
+    "Public exploit: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık istismar kodu: %@"
+          }
+        }
+      }
+    },
+    "Public exploit: %lld inventory advisories": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık istismar kodu: %lld envanter kaydı"
+          }
+        }
+      }
+    },
     "Public repositories need no token. A token is needed for private repositories and raises the hourly limit.": {
       "localizations": {
         "tr": {
@@ -1870,6 +1990,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yayımlanma"
+          }
+        }
+      }
+    },
+    "Published proof-of-concept code": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayımlanmış kavram kanıtı (PoC) kodu"
           }
         }
       }
@@ -1900,6 +2030,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fidye yazılımı kullanımı"
+          }
+        }
+      }
+    },
+    "Ready-to-use attack module": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanıma hazır saldırı modülü"
           }
         }
       }
@@ -2070,6 +2210,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtlı"
+          }
+        }
+      }
+    },
+    "Scanner template that detects the flaw remotely": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açığı uzaktan tespit eden tarama şablonu"
           }
         }
       }
@@ -2274,12 +2424,12 @@
         }
       }
     },
-    "Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.": {
+    "Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaynaklar: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev ve Apple güvenlik sürümleri sayfası. Arka plan kontrollerinin ne sıklıkla çalışacağına iOS karar verir (genellikle günde birkaç kez). Arka Planda Uygulama Yenileme’yi açık tut ve uygulamayı uygulama değiştiriciden kaydırarak kapatma."
+            "value": "Kaynaklar: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei ve Apple güvenlik sürümleri sayfası. Arka plan kontrollerinin ne sıklıkla çalışacağına iOS karar verir (genellikle günde birkaç kez). Arka Planda Uygulama Yenileme’yi açık tut ve uygulamayı uygulama değiştiriciden kaydırarak kapatma."
           }
         }
       }
@@ -2556,6 +2706,16 @@
     },
     "Vigil": {
       "shouldTranslate": false
+    },
+    "Vigil first saw it on %@.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil bunu ilk kez %@ tarihinde gördü."
+          }
+        }
+      }
     },
     "Vigil looks for lockfiles, requirements.txt, go.mod, Package.resolved and SBOMs in the repository and checks them again on every refresh.": {
       "localizations": {

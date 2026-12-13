@@ -49,7 +49,8 @@ struct DashboardStats {
         let kevRecent = items.filter { ($0.kevDateAdded ?? .distantPast) >= d7 }
         kev7d = kevRecent.count
         let triage = TriageStore.shared
-        alerts3d = items.filter { $0.activityDate >= d7 && !s.reasons(for: $0).isEmpty && !triage.isClosed($0) }.count
+        let exploits = ExploitIndex.shared
+        alerts3d = items.filter { $0.activityDate >= d7 && !s.reasons(for: $0, exploit: exploits.info($0.id)).isEmpty && !triage.isClosed($0) }.count
 
         // Günlük önem dağılımı (son 5 takvim günü, bugün dahil)
         // Yalnızca verisi tam olan günler: indirilen en eski kaydın günü yarımsa o gün atlanır.

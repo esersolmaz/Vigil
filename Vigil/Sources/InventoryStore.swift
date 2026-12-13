@@ -37,6 +37,7 @@ final class InventoryStore: ObservableObject {
     private let defaults = UserDefaults.standard
     private var seen: Set<String>
     private static let seenKey = "inventorySeen.v1"
+    private static func exploitKey(_ id: String) -> String { "exploit|\(id)" }
     /// Background refreshes rescan at most this often; OSV data changes slowly.
     private let rescanInterval: TimeInterval = 3 * 3600
 
@@ -287,10 +288,32 @@ final class InventoryStore: ObservableObject {
 
         let fresh = findings.filter { f in !f.allIDs.contains { seen.contains($0) } }
         fresh.forEach { seen.formUnion($0.allIDs) }
-        if seen.count > 20_000 { seen.formIntersection(Set(findings.flatMap(\.allIDs))) }
+
+        // Attack code that appeared after Vigil's first download of the exploit lists, for findings seen before.
+        let index = ExploitIndex.shared
+        var withCode: [String: ExploitInfo] = [:]
+        for f in findings {
+            if let info = index.info(anyOf: f.allIDs + f.advisory.aliases), info.hasAttackCode { withCode[f.id] = info }
+        }
+        let freshIDs = Set(fresh.map(\.id))
+        let newCode = findings.compactMap { f -> (finding: Finding, info: ExploitInfo)? in
+            guard let info = withCode[f.id], info.firstSeen != nil, !freshIDs.contains(f.id),
+                  !seen.contains(Self.exploitKey(f.id)) else { return nil }
+            return (f, info)
+        }
+        withCode.keys.forEach { seen.insert(Self.exploitKey($0)) }
+
+        if seen.count > 20_000 {
+            let ids = findings.flatMap(\.allIDs)
+            seen.formIntersection(Set(ids + findings.map { Self.exploitKey($0.id) }))
+        }
         defaults.set(Array(seen), forKey: Self.seenKey)
-        if notify && VulnStore.shared.settings.notifyInventory && !fresh.isEmpty {
-            await Notifier.postInventory(fresh, settings: VulnStore.shared.settings)
+        let settings = VulnStore.shared.settings
+        if notify && settings.notifyInventory && !fresh.isEmpty {
+            await Notifier.postInventory(fresh, exploits: withCode, settings: settings)
+        }
+        if notify && settings.notifyInventory && settings.notifyExploit {
+            await Notifier.postInventoryExploits(newCode)
         }
     }
 

@@ -206,11 +206,26 @@ struct FindingRow: View {
             ScoreRing(score: a.score, fallback: a.score == nil ? a.effectiveScore.map { ($0, a.severityText ?? "") } : nil)
             VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 6) {
-                    Text(a.displayID).font(.subheadline.monospaced().weight(.semibold)).lineLimit(1)
-                    if a.inKEV { Badge(text: "KEV", color: Theme.critical) }
-                    TriageBadge(key: TriageBook.key(finding))
-                    Spacer(minLength: 0)
-                    if let e = a.epss { EPSSBadge(epss: e) }
+                    Text(a.displayID).font(.subheadline.monospaced().weight(.semibold)).lineLimit(1).fixedSize()
+                    RowBadges {
+                        if a.inKEV { Badge(text: "KEV", color: Theme.critical) }
+                        ExploitBadge(ids: finding.allIDs + a.aliases)
+                        TriageBadge(key: TriageBook.key(finding))
+                        Spacer(minLength: 0)
+                        if let e = a.epss { EPSSBadge(epss: e) }
+                    } compact: {
+                        if a.inKEV { Badge(text: "KEV", color: Theme.critical) }
+                        ExploitBadge(ids: finding.allIDs + a.aliases, compact: true)
+                        TriageBadge(key: TriageBook.key(finding))
+                        Spacer(minLength: 0)
+                        if let e = a.epss { EPSSBadge(epss: e) }
+                    } minimal: {
+                        if a.inKEV { Badge(text: "KEV", color: Theme.critical) }
+                        ExploitBadge(ids: finding.allIDs + a.aliases, compact: true)
+                        TriageBadge(key: TriageBook.key(finding))
+                        Spacer(minLength: 0)
+                        if let e = a.epss { EPSSBadge(epss: e, short: true) }
+                    }
                 }
                 Text(a.title).font(.subheadline).lineLimit(2)
                 if let p = finding.packages.first {
@@ -266,6 +281,7 @@ struct FindingDetailView: View {
                 if let p = a.published { LabeledContent("Published", value: p.formatted(date: .abbreviated, time: .omitted)) }
                 LabeledContent("IDs", value: ([a.id] + finding.otherIDs + a.aliases).uniqued().joined(separator: ", "))
             }
+            ExploitSection(ids: finding.allIDs + a.aliases)
             TriageSection(key: TriageBook.key(finding), reminder: .finding(finding))
             Section("Affected packages") {
                 ForEach(finding.packages) { p in

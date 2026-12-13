@@ -80,6 +80,7 @@ final class VulnStore: ObservableObject {
         }
         let previousKEV = items.filter(\.inKEV)
 
+        async let exploitTask: Void = ExploitIndex.shared.refresh(force: trigger == .manual)
         async let kevTask = feed.fetchKEV()
         async let appleTask = feed.fetchAppleUpdates()
         let now = Date()
@@ -134,6 +135,7 @@ final class VulnStore: ObservableObject {
             errors.append("Apple: \(error.localizedDescription)")
         }
 
+        await exploitTask
         if byID.isEmpty && !errors.isEmpty {
             lastError = errors.joined(separator: "\n")
             return 0
@@ -188,9 +190,16 @@ final class VulnStore: ObservableObject {
     private func processAlerts() async -> Int {
         let windowStart = Date().addingTimeInterval(-alertWindow)
         var fresh: [PendingAlert] = []
+        let exploits = ExploitIndex.shared
         for v in items {
-            let reasons = settings.reasons(for: v).filter { reason in
-                let date = reason == .kev ? v.kevDateAdded : v.published
+            let exploit = exploits.info(v.id)
+            let reasons = settings.reasons(for: v, exploit: exploit).filter { reason in
+                let date: Date? = switch reason {
+                case .kev: v.kevDateAdded
+                // Only exploits Vigil saw appear after its first download; the CVE itself may be older.
+                case .exploit: exploit?.firstSeen
+                default: v.published
+                }
                 return (date ?? .distantPast) >= windowStart && !seenAlerts.contains(Self.key(v.id, reason.rawValue))
             }
             if !reasons.isEmpty {
@@ -246,7 +255,7 @@ final class VulnStore: ObservableObject {
         seenAlerts.formIntersection(live)
     }
 
-    func alertReasons(for v: Vuln) -> [AlertReason] { settings.reasons(for: v) }
+    func alertReasons(for v: Vuln) -> [AlertReason] { settings.reasons(for: v, exploit: ExploitIndex.shared.info(v.id)) }
 
     /// Ürün seçici için yerel verideki üretici/ürün çiftleri, en sık görülenden başlayarak.
     func knownProducts() -> [(ref: ProductRef, count: Int)] {

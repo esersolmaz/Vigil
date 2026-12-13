@@ -66,6 +66,7 @@ enum Notifier {
             case .critical: tags.append(String(localized: "Critical"))
             case .product: tags += a.products.map(\.label)
             case .keyword: tags += settings.matchedKeywords(for: v).map { "“\($0)”" }
+            case .exploit: tags.append(String(localized: "Public exploit code"))
             }
         }
         let score = v.score.map { String(format: "CVSS %.1f", $0) }
@@ -118,15 +119,19 @@ enum Notifier {
 
     /// New advisories for imported packages: up to three individually, otherwise one summary.
     /// KEV and critical entries are never held back for the digest.
-    static func isUrgent(_ a: PendingAlert) -> Bool { a.reasons.contains(.kev) || a.reasons.contains(.critical) }
+    static func isUrgent(_ a: PendingAlert) -> Bool { a.reasons.contains(.kev) || a.reasons.contains(.critical) || a.reasons.contains(.exploit) }
 
-    static func isUrgent(_ f: InventoryStore.Finding) -> Bool { f.advisory.inKEV || (f.advisory.effectiveScore ?? 0) >= 9 }
+    static func isUrgent(_ f: InventoryStore.Finding, exploit: Bool = false) -> Bool {
+        exploit || f.advisory.inKEV || (f.advisory.effectiveScore ?? 0) >= 9
+    }
 
-    static func postInventory(_ findings: [InventoryStore.Finding], settings: AlertSettings) async {
+    /// `exploits`: finding id → collections with public attack code.
+    static func postInventory(_ findings: [InventoryStore.Finding], exploits: [String: ExploitInfo] = [:], settings: AlertSettings) async {
         var findings = findings
         if settings.digestEnabled {
-            let later = findings.filter { !isUrgent($0) }
-            findings = findings.filter(isUrgent)
+            let urgent = { (f: InventoryStore.Finding) in isUrgent(f, exploit: exploits[f.id] != nil) }
+            let later = findings.filter { !urgent($0) }
+            findings = findings.filter(urgent)
             await Digest.enqueue(later.map { .init(id: $0.advisory.displayID, title: $0.advisory.title, kind: .advisory,
                                                     score: $0.advisory.effectiveScore, added: Date()) },
                                  hour: settings.digestHour)
@@ -142,6 +147,7 @@ enum Notifier {
                 content.title = String(localized: "Inventory: \(pkg)")
                 var parts = [a.displayID]
                 if a.inKEV { parts.append(String(localized: "Actively exploited (KEV)")) }
+                else if exploits[f.id] != nil { parts.append(String(localized: "Public exploit code")) }
                 if let s = a.score { parts.append(String(format: "CVSS %.1f", s)) } else if let t = a.severityText { parts.append(t) }
                 if let fix = f.packages.first?.fixed { parts.append(String(localized: "fixed in \(fix)")) }
                 content.subtitle = parts.joined(separator: " · ")
@@ -158,6 +164,8 @@ enum Notifier {
             let critical = findings.filter { ($0.advisory.effectiveScore ?? 0) >= 9 }.count
             var parts: [String] = []
             if kev > 0 { parts.append(String(localized: "\(kev) actively exploited")) }
+            let withCode = findings.filter { exploits[$0.id] != nil && !$0.advisory.inKEV }.count
+            if withCode > 0 { parts.append(String(localized: "\(withCode) with public exploit")) }
             if critical > 0 { parts.append(String(localized: "\(critical) critical")) }
             content.subtitle = parts.joined(separator: " · ")
             content.body = Array(Set(findings.flatMap { $0.packages.map(\.package.name) })).sorted().prefix(5).joined(separator: ", ")
@@ -166,6 +174,31 @@ enum Notifier {
             content.userInfo = ["tab": "inventory"]
             try? await center.add(UNNotificationRequest(identifier: "inv-summary-\(stamp)", content: content, trigger: nil))
         }
+    }
+
+    /// Attack code appeared for advisories already in the inventory. Always sent right away.
+    static func postInventoryExploits(_ list: [(finding: InventoryStore.Finding, info: ExploitInfo)]) async {
+        guard !list.isEmpty else { return }
+        let center = UNUserNotificationCenter.current()
+        let stamp = Date().timeIntervalSince1970
+        let content = UNMutableNotificationContent()
+        if list.count == 1, let (f, info) = list.first {
+            let a = f.advisory
+            let pkg = f.packages.first.map { "\($0.package.name) \($0.package.version)" } ?? a.displayID
+            content.title = String(localized: "Public exploit: \(pkg)")
+            var parts = [a.displayID, info.sources.filter(\.isAttackCode).map(\.title).joined(separator: ", ")]
+            if let fix = f.packages.first?.fixed { parts.append(String(localized: "fixed in \(fix)")) }
+            content.subtitle = parts.joined(separator: " · ")
+            content.body = a.title
+            content.userInfo = ["advisory": a.id]
+        } else {
+            content.title = String(localized: "Public exploit: \(list.count) inventory advisories")
+            content.body = list.map(\.finding.advisory.displayID).prefix(5).joined(separator: ", ")
+            content.userInfo = ["tab": "inventory"]
+        }
+        content.sound = .default
+        content.threadIdentifier = "inventory"
+        try? await center.add(UNNotificationRequest(identifier: "inv-exploit-\(stamp)", content: content, trigger: nil))
     }
 
     static func sendTest() async {

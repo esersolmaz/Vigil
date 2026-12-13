@@ -36,6 +36,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 - **EPSS-aware critical alerts** — "CVSS ≥ 9 *and* EPSS ≥ 3%" instead of every critical CVE (thresholds are adjustable). On a 3-day sample of live data this cut 161 critical CVEs down to fewer than 20.
 - **Product matching** — follow vendors/products (e.g. *Apple iOS*, *Google Chrome*, *Microsoft Windows*). Matching uses the CNA-reported affected products, NVD CPE data and KEV — not fragile keyword search. Bursts for one product are grouped into a single notification.
 - **Dependency inventory** — import a lockfile or SBOM (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `go.mod`, `Gemfile.lock`, `Cargo.lock`, `composer.lock`, `Package.resolved`, Maven `pom.xml`, CycloneDX or SPDX JSON) — from the Files app or with *Open in Vigil* from the share sheet — and Vigil checks every package version against [OSV.dev](https://osv.dev). You see which packages are vulnerable, the fixed version to upgrade to, and whether the bug is in CISA KEV or has a high EPSS score. New advisories for your packages trigger a notification.
+- **Public exploit badge** — Vigil keeps a local index of the CVEs that have a Metasploit module, an Exploit-DB entry or a Nuclei detection template (about 33,000 CVEs). Rows show an *Exploit* badge, the detail screen links to the modules, and you are notified when attack code appears for a high-scoring or watched CVE that is not in KEV yet, or for an advisory in your inventory. The lists are refreshed twice a day with conditional requests; the 10 MB Exploit-DB list is only downloaded on Wi-Fi.
 - **Plain-language explanations** — on iPhones with Apple Intelligence, tap *Explain in plain language* to get a short summary of what a vulnerability lets an attacker do, who is affected and what to do, in the app's language. It runs entirely on the device with Apple's on-device model; nothing is sent to a server.
 - **GitHub sync** — add a repository (`owner/repo` or a link); Vigil finds its lockfiles, manifests and SBOMs and checks them again on every refresh. Unchanged files are not downloaded again (ETag). Public repositories need no token; for private ones, a fine-grained read-only token is stored in the device Keychain and sent only to api.github.com.
 - **Widgets** — a lock screen widget (circular, inline, rectangular) with your status shield and open count, and home screen widgets for your status and the newest actively exploited vulnerabilities with the iOS update state. Tapping opens the matching screen.
@@ -54,6 +55,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 | [FIRST EPSS](https://www.first.org/epss/) | Exploitation probability (30 days) |
 | [OSV.dev](https://osv.dev) | Advisories for imported packages (GitHub, PyPI, Go, RustSec and more) |
 | [GitHub REST API](https://docs.github.com/rest) | Inventory files from repositories you add (optional) |
+| [Metasploit](https://github.com/rapid7/metasploit-framework), [Exploit-DB](https://gitlab.com/exploit-database/exploitdb), [Nuclei templates](https://github.com/projectdiscovery/nuclei-templates) | Which CVEs have public exploit or detection code |
 | [Apple security releases](https://support.apple.com/en-us/100100) | Apple OS security updates |
 
 *This product uses the NVD API but is not endorsed or certified by the NVD.*
@@ -104,12 +106,14 @@ Vigil/Sources
 ├── GitHubViews.swift       # add-from-GitHub sheet, token screen, sync status
 ├── Digest.swift            # daily digest queue and scheduled notification
 ├── WidgetBridge.swift      # writes the widget snapshot to the App Group
+├── Exploits.swift          # Metasploit / Exploit-DB / Nuclei index: download, parsers, cache
+├── ExploitViews.swift      # exploit badge, detail section, settings
 ├── Explain.swift           # on-device plain-language explanations (Foundation Models)
 ├── Triage.swift            # fixed / not affected / snooze state, reminders, row actions
 └── Theme.swift             # colors, glass cards, background
 Shared/WidgetSnapshot.swift  # summary shared between the app and its widgets
 VigilWidget/                # lock screen and home screen widgets (WidgetKit)
-VigilTests/                 # unit tests for matching, rules, parsers, CVSS, digest
+VigilTests/                 # unit tests for matching, rules, parsers, CVSS, digest, exploits
 ```
 
 ## Roadmap
@@ -118,6 +122,7 @@ VigilTests/                 # unit tests for matching, rules, parsers, CVSS, dig
 - [x] Sync inventory files from GitHub repositories
 - [x] `yarn.lock`, `pnpm-lock.yaml` and `pom.xml`; "Open in Vigil" from the share sheet
 - [ ] More inventory formats: Gradle lockfiles, `poetry.lock`, `uv.lock`, Homebrew list
+- [x] Public exploit badge (Metasploit, Exploit-DB, Nuclei)
 - [ ] More sources: vendor advisories
 - [x] Home Screen and Lock Screen widgets, daily digest
 - [ ] Optional self-hosted notifier (ntfy / Telegram) for near real-time alerts

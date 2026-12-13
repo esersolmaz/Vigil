@@ -63,6 +63,7 @@ enum AlertReason: String, Codable, CaseIterable, Hashable {
     case critical = "Kritik"
     case product = "Ürün"
     case keyword = "Anahtar kelime"
+    case exploit = "Exploit"
     // Ham değerler "görüldü" anahtarlarında kullanılır; değiştirmeyin. Ekranda `title` gösterilir.
 
     var title: String {
@@ -71,6 +72,7 @@ enum AlertReason: String, Codable, CaseIterable, Hashable {
         case .critical: String(localized: "Critical")
         case .product: String(localized: "Product")
         case .keyword: String(localized: "Keyword")
+        case .exploit: String(localized: "Public exploit")
         }
     }
 }
@@ -132,6 +134,8 @@ struct AlertSettings: Codable, Equatable {
     var notifyKeywords = false
     var keywords: [String] = []
     var notifyInventory = true
+    /// Public attack code (Metasploit, Exploit-DB) appeared for a high-scoring or watched CVE.
+    var notifyExploit = true
     /// Collect non-urgent alerts into one notification a day; KEV, critical and Apple updates stay immediate.
     var digestEnabled = false
     var digestHour = 8
@@ -154,6 +158,7 @@ struct AlertSettings: Codable, Equatable {
         notifyKeywords = try c.decodeIfPresent(Bool.self, forKey: .notifyKeywords) ?? d.notifyKeywords
         keywords = try c.decodeIfPresent([String].self, forKey: .keywords) ?? d.keywords
         notifyInventory = try c.decodeIfPresent(Bool.self, forKey: .notifyInventory) ?? d.notifyInventory
+        notifyExploit = try c.decodeIfPresent(Bool.self, forKey: .notifyExploit) ?? d.notifyExploit
         digestEnabled = try c.decodeIfPresent(Bool.self, forKey: .digestEnabled) ?? d.digestEnabled
         digestHour = try c.decodeIfPresent(Int.self, forKey: .digestHour) ?? d.digestHour
         // 1.0 sürümünden geçiş: ürün eşleştirme metin aramasının yerini alır (liste korunur, kural kapatılır).
@@ -167,13 +172,21 @@ struct AlertSettings: Codable, Equatable {
         return (v.epss ?? 0) >= epssThreshold
     }
 
-    func reasons(for v: Vuln) -> [AlertReason] {
+    func reasons(for v: Vuln, exploit: ExploitInfo? = nil) -> [AlertReason] {
         var r: [AlertReason] = []
         if notifyKEV && v.inKEV { r.append(.kev) }
         if notifyCritical && passesCritical(v) { r.append(.critical) }
         if notifyProducts && !matchedProducts(for: v).isEmpty { r.append(.product) }
         if notifyKeywords && !matchedKeywords(for: v).isEmpty { r.append(.keyword) }
+        if passesExploit(v, exploit) { r.append(.exploit) }
         return r
+    }
+
+    /// Attack code for a CVE that is not yet in KEV (KEV already says "exploited") and is either
+    /// high-scoring (CVSS 7+) or affects a watched product. Detection templates alone do not count.
+    func passesExploit(_ v: Vuln, _ exploit: ExploitInfo?) -> Bool {
+        guard notifyExploit, !v.inKEV, let exploit, exploit.hasAttackCode else { return false }
+        return (v.score ?? 0) >= 7 || !matchedProducts(for: v).isEmpty
     }
 
     func matchedProducts(for v: Vuln) -> [ProductWatch] {
