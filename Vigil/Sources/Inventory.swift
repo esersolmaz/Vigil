@@ -46,7 +46,7 @@ struct InventoryPackage: Codable, Hashable, Identifiable {
 }
 
 enum InventoryFormat: String, Codable, Hashable {
-    case npmLock, npmManifest, yarnLock, pnpmLock, pipRequirements, poetryLock, uvLock, gradleLock, goMod, gemfileLock, cargoLock, composerLock, swiftResolved, mavenPom, cycloneDX, spdx, sample
+    case npmLock, npmManifest, yarnLock, pnpmLock, pipRequirements, poetryLock, uvLock, gradleLock, nugetLock, nugetConfig, msbuildProject, goMod, gemfileLock, cargoLock, composerLock, swiftResolved, mavenPom, cycloneDX, spdx, sample
 
     var title: String {
         switch self {
@@ -59,6 +59,9 @@ enum InventoryFormat: String, Codable, Hashable {
         case .poetryLock: "poetry.lock"
         case .uvLock: "uv.lock"
         case .gradleLock: "gradle.lockfile"
+        case .nugetLock: "packages.lock.json"
+        case .nugetConfig: "packages.config"
+        case .msbuildProject: String(localized: ".NET project file")
         case .goMod: "go.mod"
         case .gemfileLock: "Gemfile.lock"
         case .cargoLock: "Cargo.lock"
@@ -74,7 +77,7 @@ enum InventoryFormat: String, Codable, Hashable {
     var isApproximate: Bool { self == .npmManifest }
 
     /// Files that list only direct dependencies, not the full resolved tree.
-    var isDirectOnly: Bool { self == .mavenPom }
+    var isDirectOnly: Bool { self == .mavenPom || self == .msbuildProject }
 }
 
 /// One imported file (or the built-in sample).
@@ -95,7 +98,7 @@ enum InventoryParser {
         case unsupported, noPackages, tooLarge
         var errorDescription: String? {
             switch self {
-            case .unsupported: String(localized: "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml, poetry.lock, uv.lock, gradle.lockfile or a CycloneDX/SPDX JSON SBOM.")
+            case .unsupported: String(localized: "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml, poetry.lock, uv.lock, gradle.lockfile, packages.lock.json, packages.config, a .csproj file or a CycloneDX/SPDX JSON SBOM.")
             case .noPackages: String(localized: "No packages with exact versions were found in this file.")
             case .tooLarge: String(localized: "The file is larger than 20 MB.")
             }
@@ -122,6 +125,8 @@ enum InventoryParser {
                 result = (.swiftResolved, swiftResolved(json))
             } else if json["content-hash"] != nil || (json["packages"] is [Any] && json["packages-dev"] != nil) {
                 result = (.composerLock, composerLock(json))
+            } else if isNuGetLock(json) {
+                result = (.nugetLock, nugetLock(json))
             } else if json["dependencies"] != nil || json["devDependencies"] != nil {
                 result = (.npmManifest, npmManifest(json))
             } else {
@@ -131,6 +136,10 @@ enum InventoryParser {
             result = (.yarnLock, yarnLock(text))
         } else if lower == "pnpm-lock.yaml" || text.hasPrefix("lockfileVersion:") {
             result = (.pnpmLock, pnpmLock(text))
+        } else if lower == "packages.config" || (text.contains("<packages") && text.contains("<package id=")) {
+            result = (.nugetConfig, nugetXML(data))
+        } else if isNuGetProject(lower) || text.contains("<PackageReference") || text.contains("<PackageVersion") {
+            result = (.msbuildProject, nugetXML(data))
         } else if lower == "pom.xml" || (text.contains("<project") && text.contains("<artifactId>")) {
             result = (.mavenPom, mavenPom(data))
         } else if lower == "poetry.lock" || (text.contains("[[package]]") && text.contains("python-versions")) {

@@ -92,6 +92,11 @@
 					<string>mod</string>
 					<string>resolved</string>
 					<string>lockfile</string>
+					<string>csproj</string>
+					<string>fsproj</string>
+					<string>vbproj</string>
+					<string>props</string>
+					<string>config</string>
 				</array>
 			</dict>
 		</dict>

@@ -70,7 +70,7 @@ struct InventoryView: View {
                         Button("Import a file") { importing = true }.buttonStyle(.glassProminent)
                         Button("Add from GitHub") { addingGitHub = true }.buttonStyle(.glass)
                         Button("Try a sample") { inventory.addSample() }.buttonStyle(.glass)
-                        Text("Supported: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, poetry.lock, uv.lock, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, gradle.lockfile, CycloneDX and SPDX JSON.")
+                        Text("Supported: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, poetry.lock, uv.lock, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, gradle.lockfile, packages.lock.json, packages.config, .csproj, CycloneDX and SPDX JSON.")
                             .font(.caption).foregroundStyle(.secondary).padding(.top, 8)
                         PrivacyNote()
                     }

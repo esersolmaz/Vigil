@@ -416,6 +416,16 @@
         }
       }
     },
+    ".NET project file": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ".NET proje dosyası"
+          }
+        }
+      }
+    },
     "Active exploitation in your products": {
       "localizations": {
         "tr": {
@@ -3204,12 +3214,12 @@
         }
       }
     },
-    "Supported: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, poetry.lock, uv.lock, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, gradle.lockfile, CycloneDX and SPDX JSON.": {
+    "Supported: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, poetry.lock, uv.lock, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, gradle.lockfile, packages.lock.json, packages.config, .csproj, CycloneDX and SPDX JSON.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desteklenenler: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, poetry.lock, uv.lock, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, gradle.lockfile, CycloneDX ve SPDX JSON."
+            "value": "Desteklenenler: package-lock.json, yarn.lock, pnpm-lock.yaml, package.json, requirements.txt, poetry.lock, uv.lock, go.mod, Gemfile.lock, Cargo.lock, composer.lock, Package.resolved, pom.xml, gradle.lockfile, packages.lock.json, packages.config, .csproj, CycloneDX ve SPDX JSON."
           }
         }
       }
@@ -3354,12 +3364,12 @@
         }
       }
     },
-    "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml, poetry.lock, uv.lock, gradle.lockfile or a CycloneDX/SPDX JSON SBOM.": {
+    "This file type is not supported. Use a lockfile, requirements.txt, go.mod, pom.xml, poetry.lock, uv.lock, gradle.lockfile, packages.lock.json, packages.config, a .csproj file or a CycloneDX/SPDX JSON SBOM.": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu dosya türü desteklenmiyor. Bir lockfile, requirements.txt, go.mod, pom.xml, poetry.lock, uv.lock, gradle.lockfile ya da CycloneDX/SPDX JSON SBOM kullan."
+            "value": "Bu dosya türü desteklenmiyor. Bir lockfile, requirements.txt, go.mod, pom.xml, poetry.lock, uv.lock, gradle.lockfile, packages.lock.json, packages.config, .csproj dosyası ya da CycloneDX/SPDX JSON SBOM kullan."
           }
         }
       }

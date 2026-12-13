@@ -47,7 +47,7 @@ targets:
             UTTypeDescription: Dependency lockfile
             UTTypeConformsTo: [public.plain-text]
             UTTypeTagSpecification:
-              public.filename-extension: [lock, mod, resolved, lockfile]
+              public.filename-extension: [lock, mod, resolved, lockfile, csproj, fsproj, vbproj, props, config]
         CFBundleURLTypes:
           - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
             CFBundleURLSchemes: [vigil]

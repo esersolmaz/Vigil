@@ -35,7 +35,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 - **CISA KEV alerts** — get notified when a vulnerability is added to the Known Exploited Vulnerabilities catalog.
 - **EPSS-aware critical alerts** — "CVSS ≥ 9 *and* EPSS ≥ 3%" instead of every critical CVE (thresholds are adjustable). On a 3-day sample of live data this cut 161 critical CVEs down to fewer than 20.
 - **Product matching** — follow vendors/products (e.g. *Apple iOS*, *Google Chrome*, *Microsoft Windows*). Matching uses the CNA-reported affected products, NVD CPE data and KEV — not fragile keyword search. Bursts for one product are grouped into a single notification.
-- **Dependency inventory** — import a lockfile or SBOM (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `poetry.lock`, `uv.lock`, `go.mod`, `Gemfile.lock`, `Cargo.lock`, `composer.lock`, `Package.resolved`, Maven `pom.xml`, `gradle.lockfile`, CycloneDX or SPDX JSON) — from the Files app or with *Open in Vigil* from the share sheet — and Vigil checks every package version against [OSV.dev](https://osv.dev). You see which packages are vulnerable, the fixed version to upgrade to, and whether the bug is in CISA KEV or has a high EPSS score. New advisories for your packages trigger a notification.
+- **Dependency inventory** — import a lockfile or SBOM (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `requirements.txt`, `poetry.lock`, `uv.lock`, `go.mod`, `Gemfile.lock`, `Cargo.lock`, `composer.lock`, `Package.resolved`, Maven `pom.xml`, `gradle.lockfile`, NuGet `packages.lock.json`, `packages.config`, `.csproj` / `Directory.Packages.props`, CycloneDX or SPDX JSON) — from the Files app or with *Open in Vigil* from the share sheet — and Vigil checks every package version against [OSV.dev](https://osv.dev). You see which packages are vulnerable, the fixed version to upgrade to, and whether the bug is in CISA KEV or has a high EPSS score. New advisories for your packages trigger a notification.
 - **Public exploit badge** — Vigil keeps a local index of the CVEs that have a Metasploit module, an Exploit-DB entry or a Nuclei detection template (about 33,000 CVEs). Rows show an *Exploit* badge, the detail screen links to the modules, and you are notified when attack code appears for a high-scoring or watched CVE that is not in KEV yet, or for an advisory in your inventory. The lists are refreshed twice a day with conditional requests; the 10 MB Exploit-DB list is only downloaded on Wi-Fi.
 - **Plain-language explanations** — on iPhones with Apple Intelligence, tap *Explain in plain language* to get a short summary of what a vulnerability lets an attacker do, who is affected and what to do, in the app's language. It runs entirely on the device with Apple's on-device model; nothing is sent to a server.
 - **GitHub sync** — add a repository (`owner/repo` or a link); Vigil finds its lockfiles, manifests and SBOMs and checks them again on every refresh. Unchanged files are not downloaded again (ETag). Public repositories need no token; for private ones, a fine-grained read-only token is stored in the device Keychain and sent only to api.github.com.
@@ -105,6 +105,7 @@ Vigil/Sources
 ├── OSV.swift               # OSV.dev client and advisory model
 ├── MoreParsers.swift       # yarn.lock, pnpm-lock.yaml and pom.xml parsers
 ├── PythonGradleParsers.swift # poetry.lock, uv.lock and gradle.lockfile parsers
+├── NuGetParsers.swift      # packages.lock.json, packages.config and MSBuild project parsers
 ├── Vendors.swift           # vendor advisory feeds: RSS/Atom reader, per-vendor parsing, store
 ├── VendorViews.swift       # Bulletins tab vendor list, advisory detail, settings
 ├── Report.swift            # report snapshot, ordering and paginated PDF rendering
@@ -132,7 +133,7 @@ VigilTests/                 # unit tests for matching, rules, parsers, CVSS, dig
 - [x] Sync inventory files from GitHub repositories
 - [x] `yarn.lock`, `pnpm-lock.yaml` and `pom.xml`; "Open in Vigil" from the share sheet
 - [x] More inventory formats: `poetry.lock`, `uv.lock`, `gradle.lockfile`
-- [ ] Homebrew list, NuGet `packages.lock.json`
+- [x] NuGet: `packages.lock.json`, `packages.config`, `.csproj`, central package management
 - [x] Public exploit badge (Metasploit, Exploit-DB, Nuclei)
 - [x] Vendor advisories (Microsoft, Cisco, Fortinet, Palo Alto Networks, Chrome, Ivanti, Ubuntu)
 - [x] Home Screen and Lock Screen widgets, daily digest

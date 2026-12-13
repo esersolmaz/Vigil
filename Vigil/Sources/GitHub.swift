@@ -56,10 +56,11 @@ enum GitHubFiles {
         guard let name = parts.last, !parts.dropLast().contains(where: skippedFolders.contains) else { return false }
         switch name {
         case "package-lock.json", "package.json", "yarn.lock", "pnpm-lock.yaml", "pom.xml", "go.mod", "gemfile.lock", "cargo.lock", "composer.lock", "package.resolved", "bom.json",
-             "poetry.lock", "uv.lock", "gradle.lockfile":
+             "poetry.lock", "uv.lock", "gradle.lockfile", "packages.lock.json", "packages.config", "directory.packages.props":
             return true
         default:
             return name.hasSuffix(".cdx.json") || name.hasSuffix(".spdx.json")
+                || name.hasSuffix(".csproj") || name.hasSuffix(".fsproj") || name.hasSuffix(".vbproj")
                 || (name.hasSuffix(".lockfile") && parts.dropLast().last == "dependency-locks")
                 || (name.hasPrefix("requirements") && name.hasSuffix(".txt"))
         }
@@ -69,9 +70,17 @@ enum GitHubFiles {
     static func select(_ paths: [String], limit: Int = 40) -> [String] {
         let supported = paths.filter(isSupported)
         let lockNames = ["package-lock.json", "yarn.lock", "pnpm-lock.yaml"]
-        let locked = Set(supported.filter { p in lockNames.contains { p.hasSuffix($0) } }.map { ($0 as NSString).deletingLastPathComponent })
+        let folder = { (p: String) in (p as NSString).deletingLastPathComponent }
+        let locked = Set(supported.filter { p in lockNames.contains { p.hasSuffix($0) } }.map(folder))
+        // A NuGet lockfile has the full tree; the project file next to it only adds direct references.
+        let nugetLocked = Set(supported.filter { $0.lowercased().hasSuffix("packages.lock.json") }.map(folder))
+        let isProjectFile = { (p: String) in [".csproj", ".fsproj", ".vbproj"].contains { p.lowercased().hasSuffix($0) } }
+        // With central package management the versions live in Directory.Packages.props, not in the projects below it.
+        let central = supported.filter { $0.lowercased().hasSuffix("directory.packages.props") }.map(folder)
+        let underCentral = { (p: String) in central.contains { root in root.isEmpty || p.hasPrefix(root + "/") } }
         return supported
-            .filter { !($0.hasSuffix("package.json") && locked.contains(($0 as NSString).deletingLastPathComponent)) }
+            .filter { !($0.hasSuffix("package.json") && locked.contains(folder($0))) }
+            .filter { !(isProjectFile($0) && (nugetLocked.contains(folder($0)) || underCentral($0))) }
             .sorted { ($0.components(separatedBy: "/").count, $0) < ($1.components(separatedBy: "/").count, $1) }
             .prefix(limit).map { $0 }
     }
