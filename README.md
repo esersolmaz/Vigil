@@ -18,9 +18,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/dashboard-light.png" width="250" alt="Security dashboard">
-  <img src="docs/screenshots/feed-light.png" width="250" alt="Vulnerability feed">
-  <img src="docs/screenshots/trends-dark.png" width="250" alt="Daily CVE trend and products, dark mode">
+  <img src="docs/screenshots/dashboard-light.jpg" width="250" alt="Security dashboard">
+  <img src="docs/screenshots/feed-light.jpg" width="250" alt="Vulnerability feed">
+  <img src="docs/screenshots/trends-dark.jpg" width="250" alt="Daily CVE trend and products, dark mode">
 </p>
 
 ## Why
