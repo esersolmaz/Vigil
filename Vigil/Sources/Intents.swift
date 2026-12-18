@@ -257,9 +257,10 @@ struct CreateReportIntent: AppIntent {
         options.inventory = inventory
         options.vendors = vendors
         options.includeClosed = includeClosed
+        if inventory { await UpgradePlanStore.shared.check() }
         let data = ReportBuilder.build(options: options)
         let pdf = ReportPDF.render(data)
-        let name = "Vigil-\(DateParsing.day.string(from: data.generated)).pdf"
+        let name = ReportPDF.filename(data.generated)
         let pages = PDFDocument(data: pdf)?.pageCount ?? 0
         let text = String(localized: "Report created: \(pages) pages. Add a Share or Save File action after this one to send it.")
         return .result(value: IntentFile(data: pdf, filename: name, type: .pdf), dialog: IntentDialog(stringLiteral: text))

@@ -38,6 +38,13 @@ enum ReportBlocks {
             for r in d.alerts { add(VulnLine(row: r)) }
         }
 
+        if d.options.inventory && !d.upgrades.isEmpty {
+            add(SectionTitle(title: String(localized: "Upgrade plan"),
+                             note: String(localized: "lowest version that closes the known vulnerabilities")), keep: true)
+            if d.upgrades.count < d.upgradesTotal { add(EmptyLine(text: shownNote(d.upgrades.count, d.upgradesTotal)), keep: true) }
+            for r in d.upgrades { add(UpgradeLine(row: r)) }
+        }
+
         if d.options.inventory {
             add(SectionTitle(title: String(localized: "Inventory"),
                              note: String(localized: "\(d.inventorySources) files · \(d.inventoryPackages) packages · \(d.inventoryVulnerable) vulnerable")),
@@ -285,6 +292,23 @@ private struct DeadlineLine: View {
     }
 }
 
+private struct UpgradeLine: View {
+    let row: ReportData.UpgradeRow
+    var body: some View {
+        Line(score: row.score) {
+            HStack(spacing: 4) {
+                Text("\(row.package) \(row.from) → \(row.to)").font(.system(size: 9.5, weight: .semibold))
+                if row.kev { Flag(text: "KEV", color: Theme.critical) }
+                if row.exploit { Flag(text: "Exploit", color: Theme.warning) }
+                Spacer(minLength: 0)
+                if !row.verified { Text("not checked").font(.system(size: 8)).foregroundStyle(muted) }
+                Text("closes \(row.closes)").font(.system(size: 8)).foregroundStyle(muted)
+                if row.remaining > 0 { Flag(text: String(localized: "\(row.remaining) stay open"), color: Theme.warning) }
+            }
+        }
+    }
+}
+
 private struct VendorLine: View {
     let row: ReportData.VendorRow
     var body: some View {
@@ -402,6 +426,7 @@ struct ReportSheet: View {
         // Let the progress indicator appear before the (main-thread) rendering starts.
         Task {
             try? await Task.sleep(for: .milliseconds(50))
+            if options.inventory { await UpgradePlanStore.shared.check() }
             let data = ReportBuilder.build(options: options)
             let pdf = ReportPDF.render(data)
             do {

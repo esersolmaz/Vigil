@@ -60,6 +60,14 @@ final class ReportTests: XCTestCase {
         XCTAssertTrue(last.contains("\(large.pageCount)"), "footer shows the page number")
     }
 
+    func testFilenameUsesTheLocalDay() {
+        var istanbul = Calendar(identifier: .gregorian)
+        istanbul.timeZone = TimeZone(identifier: "Europe/Istanbul")!
+        // 18 December 22:30 UTC is already 19 December in Istanbul.
+        let date = ISO8601DateFormatter().date(from: "2026-12-18T22:30:00Z")!
+        XCTAssertEqual(ReportPDF.filename(date, calendar: istanbul), "Vigil-2026-12-19.pdf")
+    }
+
     func testWritesShareableFile() throws {
         let pdf = ReportPDF.render(data())
         let url = try ReportPDF.write(pdf, generated: Date(timeIntervalSince1970: 1_797_000_000))

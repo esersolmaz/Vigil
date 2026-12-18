@@ -63,6 +63,18 @@ struct ReportData: Equatable {
         var overdue: Bool
     }
 
+    struct UpgradeRow: Equatable {
+        var package: String
+        var from: String
+        var to: String
+        var score: Double?
+        var kev: Bool
+        var exploit: Bool
+        var closes: Int
+        var remaining: Int
+        var verified: Bool
+    }
+
     struct ProductRow: Equatable { var label: String; var count: Int; var maxScore: Double?; var kev: Int }
 
     var generated: Date
@@ -86,6 +98,8 @@ struct ReportData: Equatable {
     /// Overdue or due within 7 days.
     var deadlines: [DeadlineRow] = []
     var deadlinesTotal = 0
+    var upgrades: [UpgradeRow] = []
+    var upgradesTotal = 0
 }
 
 // MARK: Building
@@ -96,6 +110,7 @@ enum ReportBuilder {
     static let findingLimit = 60
     static let vendorLimit = 20
     static let deadlineLimit = 40
+    static let upgradeLimit = 40
 
     static func build(options: ReportData.Options, now: Date = Date()) -> ReportData {
         let store = VulnStore.shared
@@ -163,6 +178,13 @@ enum ReportBuilder {
                 score: d.maxScore, kev: d.hasKEV, due: d.first.day, label: d.first.label, overdue: d.isOverdue)
         }
 
+        let upgrades = UpgradePlanStore.shared.items.filter { $0.target != nil }
+        let upgradeRows = upgrades.prefix(upgradeLimit).map { i in
+            ReportData.UpgradeRow(package: i.package.name, from: i.package.version, to: i.target ?? "", score: i.maxScore,
+                                  kev: i.hasKEV, exploit: i.hasExploit, closes: i.closed.count,
+                                  remaining: i.result.remaining.count, verified: i.check == .verified)
+        }
+
         var triageCounts: [String: Int] = [:]
         for key in triage.book.entries.keys {
             if let e = triage.entry(key) { triageCounts[e.state.title, default: 0] += 1 }
@@ -193,7 +215,9 @@ enum ReportBuilder {
             vendorRows: Array(vendorRows),
             triageCounts: triageCounts,
             deadlines: deadlineRows,
-            deadlinesTotal: deadlines.count)
+            deadlinesTotal: deadlines.count,
+            upgrades: upgradeRows,
+            upgradesTotal: upgrades.count)
     }
 
     /// KEV first, then public exploit, then CVSS, then EPSS.
@@ -288,10 +312,17 @@ enum ReportPDF {
         }
     }
 
+    /// Uses the local day; DateParsing.day is UTC and gives yesterday's date shortly after midnight.
+    nonisolated static func filename(_ date: Date, calendar: Calendar = .current) -> String {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = calendar.timeZone
+        let d = c.dateComponents([.year, .month, .day], from: date)
+        return String(format: "Vigil-%04d-%02d-%02d.pdf", d.year ?? 0, d.month ?? 0, d.day ?? 0)
+    }
+
     /// Writes the PDF to a temporary file named after the date, for sharing.
     static func write(_ data: Data, generated: Date) throws -> URL {
-        let day = DateParsing.day.string(from: generated)
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Vigil-\(day).pdf")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(filename(generated))
         try data.write(to: url, options: [.atomic, .completeFileProtection])
         return url
     }

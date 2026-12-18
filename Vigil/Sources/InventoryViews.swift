@@ -21,6 +21,7 @@ struct InventoryView: View {
                     if let err = inventory.lastError {
                         Label(err, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.orange)
                     }
+                    Section { UpgradePlanLink() }
                     let open = triage.open(inventory.findings)
                     let closed = inventory.findings.filter { triage.isClosed($0) }
                     Section {
