@@ -19,10 +19,10 @@ struct RootView: View {
         .tint(Theme.accent)
         .fontDesign(.rounded)
         .sheet(item: Binding(
-            get: { store.openCVE.flatMap { store.vulnByID[$0] ?? DeadlineStore.shared.vuln($0) } },
+            get: { store.openCVE.map(LinkedCVE.init) },
             set: { if $0 == nil { store.openCVE = nil } }
-        )) { v in
-            NavigationStack { VulnDetailView(vuln: v) }
+        )) { link in
+            NavigationStack { LinkedVulnView(id: link.id) }
         }
         .sheet(item: Binding(
             get: { inventory.openAdvisory.flatMap { inventory.finding(for: $0) } },
@@ -32,6 +32,38 @@ struct RootView: View {
         }
         .sheet(item: Binding(get: { backups.pending.map(IdentifiedBackup.init) }, set: { if $0 == nil { backups.pending = nil } })) {
             RestoreSheet(backup: $0.backup)
+        }
+    }
+}
+
+private struct LinkedCVE: Identifiable { let id: String }
+
+/// The page a notification, widget or shortcut opens. Entries that left the feed are loaded from NVD.
+struct LinkedVulnView: View {
+    @EnvironmentObject var store: VulnStore
+    let id: String
+    @State private var loaded: Vuln?
+    @State private var failed = false
+
+    var body: some View {
+        if let v = store.vulnByID[id] ?? loaded ?? DeadlineStore.shared.vuln(id) {
+            VulnDetailView(vuln: v)
+        } else if failed {
+            ContentUnavailableView {
+                Label(id, systemImage: "exclamationmark.magnifyingglass")
+            } description: {
+                Text("The details could not be loaded from NVD.")
+            } actions: {
+                Button("Try again") { failed = false }.buttonStyle(.borderedProminent)
+                Link("Open on cve.org", destination: URL(string: "https://www.cve.org/CVERecord")!.appending(queryItems: [.init(name: "id", value: id)]))
+            }
+        } else {
+            ProgressView("Loading \(id)")
+                .task {
+                    loaded = try? await store.lookUp(id)
+                    // A dismissed sheet cancels the request; that is not a failure.
+                    if loaded == nil && !Task.isCancelled { failed = true }
+                }
         }
     }
 }

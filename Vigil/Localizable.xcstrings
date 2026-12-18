@@ -2436,6 +2436,16 @@
         }
       }
     },
+    "Loading %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yükleniyor"
+          }
+        }
+      }
+    },
     "Loading data": {
       "localizations": {
         "tr": {
@@ -3272,6 +3282,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub’da aç"
+          }
+        }
+      }
+    },
+    "Open on cve.org": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cve.org'da aç"
           }
         }
       }
@@ -4526,6 +4546,16 @@
         }
       }
     },
+    "The details could not be loaded from NVD.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar NVD'den alınamadı."
+          }
+        }
+      }
+    },
     "The file is larger than 20 MB.": {
       "localizations": {
         "tr": {
@@ -4722,6 +4752,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Örnekle dene"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
           }
         }
       }

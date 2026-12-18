@@ -153,6 +153,14 @@ struct FeedService {
         return result
     }
 
+    /// A single CVE, for links to entries the feed no longer holds. nil when NVD does not know it.
+    func fetchNVD(cve: String) async throws -> Vuln? {
+        var comps = URLComponents(url: Self.nvdURL, resolvingAgainstBaseURL: false)!
+        comps.queryItems = [.init(name: "cveId", value: cve)]
+        let data = try await get(comps.url!, source: "NVD")
+        return try JSONDecoder().decode(NVDResponse.self, from: data).vulnerabilities.compactMap(Self.map).first
+    }
+
     static func map(_ item: NVDResponse.Item) -> Vuln? {
         let c = item.cve
         if c.vulnStatus == "Rejected" { return nil }

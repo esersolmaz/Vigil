@@ -292,6 +292,16 @@ final class VulnStore: ObservableObject {
         Self.store(appleUpdates, file: "apple.json")
     }
 
+    /// The stored entry, or a fresh copy from NVD when the feed no longer holds it.
+    func lookUp(_ cve: String) async throws -> Vuln? {
+        if let v = vulnByID[cve] ?? DeadlineStore.shared.vuln(cve) { return v }
+        guard var v = try await feed.fetchNVD(cve: cve) else { return nil }
+        if let s = try? await feed.fetchEPSS(cves: [cve])[cve] {
+            v.epss = s.epss; v.epssPercentile = s.percentile; v.epssDate = s.date
+        }
+        return v
+    }
+
     private static func key(_ id: String, _ reason: String) -> String { "\(id)|\(reason)" }
     private static func searchKey(_ id: String, _ search: SavedSearch.ID) -> String { "\(id)|search-\(search.uuidString)" }
 

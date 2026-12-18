@@ -314,42 +314,47 @@ enum Notifier {
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     static let shared = NotificationDelegate()
 
-    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        [.banner, .list, .sound]
+    // Completion handler versions on purpose: the async ones answer iOS from a background thread,
+    // and UIKit then aborts the app while it opens from a tapped notification.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .list, .sound])
     }
 
-    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
         let info = response.notification.request.content.userInfo
+        DispatchQueue.main.async {
+            Self.open(info)
+            completionHandler()
+        }
+    }
+
+    /// Shows what a notification is about.
+    @MainActor static func open(_ info: [AnyHashable: Any]) {
+        let store = VulnStore.shared
         if let cve = info["cve"] as? String {
-            await MainActor.run { VulnStore.shared.openCVE = cve }
+            store.openCVE = cve
         } else if let id = (info["search"] as? String).flatMap(UUID.init) {
-            await MainActor.run {
-                SavedSearchStore.shared.active = id
-                VulnStore.shared.selectedTab = .feed
-            }
+            SavedSearchStore.shared.active = id
+            store.selectedTab = .feed
         } else if let id = info["advisory"] as? String {
-            await MainActor.run {
-                VulnStore.shared.selectedTab = .inventory
-                InventoryStore.shared.openAdvisory = id
-            }
-        } else if info["tab"] as? String == "inventory" {
-            await MainActor.run { VulnStore.shared.selectedTab = .inventory }
-        } else if info["tab"] as? String == "deadlines" {
-            await MainActor.run {
-                VulnStore.shared.selectedTab = .dashboard
-                VulnStore.shared.openDeadlines = true
-            }
-        } else if info["tab"] as? String == "settings" {
-            await MainActor.run { VulnStore.shared.selectedTab = .settings }
-        } else if info["tab"] as? String == "vendors" {
-            await MainActor.run {
+            store.selectedTab = .inventory
+            InventoryStore.shared.openAdvisory = id
+        } else {
+            switch info["tab"] as? String {
+            case "inventory": store.selectedTab = .inventory
+            case "deadlines":
+                store.selectedTab = .dashboard
+                store.openDeadlines = true
+            case "settings": store.selectedTab = .settings
+            case "vendors":
                 UserDefaults.standard.set(AdvisoryScope.vendors.rawValue, forKey: AdvisoryScope.key)
-                VulnStore.shared.selectedTab = .apple
-            }
-        } else if info["tab"] as? String == "feed" {
-            await MainActor.run {
-                VulnStore.shared.feedFilter = .alerts
-                VulnStore.shared.selectedTab = .feed
+                store.selectedTab = .apple
+            case "feed":
+                store.feedFilter = .alerts
+                store.selectedTab = .feed
+            default: break
             }
         }
     }
