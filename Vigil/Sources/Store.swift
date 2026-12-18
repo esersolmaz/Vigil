@@ -38,6 +38,7 @@ final class VulnStore: ObservableObject {
                 || a.deadlinesEnabled != b.deadlinesEnabled || a.notifyDeadlines != b.notifyDeadlines || a.products != b.products {
                 DeadlineStore.shared.settingsChanged()
             }
+            if a.notifySigning != b.notifySigning { Task { await Notifier.scheduleSigning(enabled: a.notifySigning) } }
         }
     }
 

@@ -140,6 +140,7 @@ struct DashboardView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     HeroCard(stats: stats)
+                    SigningCard()
                     StatGrid(stats: stats)
                     if !stats.deadlines.isEmpty { DeadlineCard(items: stats.deadlines) }
                     TrendCard(stats: stats, selectedDay: $selectedDay)

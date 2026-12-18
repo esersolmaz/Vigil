@@ -958,6 +958,16 @@
         }
       }
     },
+    "An app installed from Xcode stops opening when its signature expires: after 7 days with a free Apple ID, after a year with a paid one. Installing it again from your Mac renews it and keeps your data. Reminders arrive at 10:00, two days and one day before.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xcode'dan yüklenen bir uygulama, imzası bitince açılmaz: ücretsiz Apple hesabıyla 7 gün, ücretli hesapla bir yıl sonra. Mac'inden yeniden yüklemek imzayı yeniler, verilerin korunur. Hatırlatmalar iki gün ve bir gün önce saat 10.00'da gelir."
+          }
+        }
+      }
+    },
     "Any": {
       "localizations": {
         "tr": {
@@ -974,6 +984,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tüm zamanlar"
+          }
+        }
+      }
+    },
+    "App signature": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama imzası"
           }
         }
       }
@@ -1689,6 +1709,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kayıtlar"
+          }
+        }
+      }
+    },
+    "Expired": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süresi doldu"
+          }
+        }
+      }
+    },
+    "Expires today": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün bitiyor"
+          }
+        }
+      }
+    },
+    "Expires tomorrow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarın bitiyor"
           }
         }
       }
@@ -3666,6 +3716,26 @@
         }
       }
     },
+    "Remaining": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan süre"
+          }
+        }
+      }
+    },
+    "Remind me before it expires": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitmeden önce hatırlat"
+          }
+        }
+      }
+    },
     "Remind me in 30 days": {
       "localizations": {
         "tr": {
@@ -4736,6 +4806,16 @@
         }
       }
     },
+    "Valid until": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerlilik sonu"
+          }
+        }
+      }
+    },
     "Vendor": {
       "localizations": {
         "tr": {
@@ -4849,12 +4929,42 @@
         }
       }
     },
+    "Vigil will not open after %@. Connect your iPhone to your Mac and install it again; your data is kept.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil %@ tarihinden sonra açılmaz. iPhone'unu Mac'ine bağlayıp yeniden yükle; verilerin korunur."
+          }
+        }
+      }
+    },
     "Vigil · %@": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Vigil · %@"
+          }
+        }
+      }
+    },
+    "Vigil's signature expires in %lld days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil'in imzası %lld gün sonra bitiyor"
+          }
+        }
+      }
+    },
+    "Vigil's signature expires tomorrow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigil'in imzası yarın bitiyor"
           }
         }
       }

@@ -339,6 +339,8 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
                 VulnStore.shared.selectedTab = .dashboard
                 VulnStore.shared.openDeadlines = true
             }
+        } else if info["tab"] as? String == "settings" {
+            await MainActor.run { VulnStore.shared.selectedTab = .settings }
         } else if info["tab"] as? String == "vendors" {
             await MainActor.run {
                 UserDefaults.standard.set(AdvisoryScope.vendors.rawValue, forKey: AdvisoryScope.key)

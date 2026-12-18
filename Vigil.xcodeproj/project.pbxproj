@@ -30,6 +30,7 @@
 		418DF1014E1F76B35A2AE218 /* Notes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94CB2D94F3429B042421AD5E /* Notes.swift */; };
 		4479F9F7CEC6383B4811BCDE /* IntentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6037126C9C054136AB25DB5 /* IntentTests.swift */; };
 		447CBE286D474613239A2A71 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC600F8EAEB10D26BDEEC364 /* Notifier.swift */; };
+		5957F0F326E08AD95C7577B1 /* Signing.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4750E1AE7F74AC3DEC77F44 /* Signing.swift */; };
 		5A30411C704716E3CEE60B6A /* InventoryLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D6B148378306A11CA9DAD48 /* InventoryLinks.swift */; };
 		5D743E1E9F336457B312D6F0 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88955E3BB42208ED5A2095B /* Theme.swift */; };
 		640CAD4868363C1EB1DBAE74 /* Inventory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9B4A7E84779B50B7731D785 /* Inventory.swift */; };
@@ -64,6 +65,7 @@
 		D2A07C30006269D61C267D5E /* SavedSearches.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEF49A171B3F544B0F84758D /* SavedSearches.swift */; };
 		D69789E784C4FEF7824CB407 /* VendorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07CDA56CEAE551D7A08778B3 /* VendorTests.swift */; };
 		D956F18751C529B0535F1BBA /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5676719FB5E3D3C5D89FA4 /* Views.swift */; };
+		D971B1219022B554BBAA3D2F /* SigningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EAFA66E5793A69945E65AEB /* SigningTests.swift */; };
 		D9E0AB86FAB7C8157A8B9C50 /* Triage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF388762A2A1BCE49FD71097 /* Triage.swift */; };
 		DA2EC2A986AF4CFB5D5FC797 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73013683F39E8BD1622E0FC0 /* WidgetSnapshot.swift */; };
 		DF2B43B6DDC5C7EE01C96D53 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73013683F39E8BD1622E0FC0 /* WidgetSnapshot.swift */; };
@@ -130,6 +132,7 @@
 		68678E7D142B648AB17E56AE /* InventoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryTests.swift; sourceTree = "<group>"; };
 		6CCF0A50062350C353D4AFBB /* VigilWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = VigilWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		6D6B148378306A11CA9DAD48 /* InventoryLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryLinks.swift; sourceTree = "<group>"; };
+		6EAFA66E5793A69945E65AEB /* SigningTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SigningTests.swift; sourceTree = "<group>"; };
 		73013683F39E8BD1622E0FC0 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		78609A2D3C115AD291A0E08F /* SavedSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedSearchTests.swift; sourceTree = "<group>"; };
 		7AB484A1F6C542D944595DC4 /* OSV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSV.swift; sourceTree = "<group>"; };
@@ -167,6 +170,7 @@
 		EB4EAB0C77519C6E9A5B7CDC /* GitHubViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitHubViews.swift; sourceTree = "<group>"; };
 		EE148952A81BBA3CDA18265C /* ProductVersionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductVersionsTests.swift; sourceTree = "<group>"; };
 		EEC79E64E0250F6EA6379ADB /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		F4750E1AE7F74AC3DEC77F44 /* Signing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Signing.swift; sourceTree = "<group>"; };
 		F5A676B1801996C58DDEE533 /* VendorViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VendorViews.swift; sourceTree = "<group>"; };
 		F88955E3BB42208ED5A2095B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		F9B4A7E84779B50B7731D785 /* Inventory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inventory.swift; sourceTree = "<group>"; };
@@ -230,6 +234,7 @@
 				A6A10245A5686D103CD631E1 /* PythonGradleParsersTests.swift */,
 				D03A56C23A0274E449C3EDFB /* ReportTests.swift */,
 				78609A2D3C115AD291A0E08F /* SavedSearchTests.swift */,
+				6EAFA66E5793A69945E65AEB /* SigningTests.swift */,
 				A5FC31769E433CC1B671B39D /* TriageTests.swift */,
 				07CDA56CEAE551D7A08778B3 /* VendorTests.swift */,
 			);
@@ -280,6 +285,7 @@
 				A6F510FC2D6835B08FD71218 /* Report.swift */,
 				E323DE2BFE66A721B687C935 /* ReportViews.swift */,
 				CEF49A171B3F544B0F84758D /* SavedSearches.swift */,
+				F4750E1AE7F74AC3DEC77F44 /* Signing.swift */,
 				EEC79E64E0250F6EA6379ADB /* Store.swift */,
 				F88955E3BB42208ED5A2095B /* Theme.swift */,
 				AF388762A2A1BCE49FD71097 /* Triage.swift */,
@@ -459,6 +465,7 @@
 				3FA629F427234E4302272329 /* Report.swift in Sources */,
 				711698A910D8EFA6F70FAD40 /* ReportViews.swift in Sources */,
 				D2A07C30006269D61C267D5E /* SavedSearches.swift in Sources */,
+				5957F0F326E08AD95C7577B1 /* Signing.swift in Sources */,
 				BC6D115AA760636FC2BC377B /* Store.swift in Sources */,
 				5D743E1E9F336457B312D6F0 /* Theme.swift in Sources */,
 				D9E0AB86FAB7C8157A8B9C50 /* Triage.swift in Sources */,
@@ -492,6 +499,7 @@
 				1366DEB80C8984FC8507248E /* PythonGradleParsersTests.swift in Sources */,
 				8338F1F61B71BB2828691525 /* ReportTests.swift in Sources */,
 				906D9912AC29CF4E2C78AB34 /* SavedSearchTests.swift in Sources */,
+				D971B1219022B554BBAA3D2F /* SigningTests.swift in Sources */,
 				009A85D077D76C2CF13A9A4E /* TriageTests.swift in Sources */,
 				D69789E784C4FEF7824CB407 /* VendorTests.swift in Sources */,
 			);

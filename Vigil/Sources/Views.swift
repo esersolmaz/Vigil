@@ -678,6 +678,8 @@ struct SettingsView: View {
                     Text("Sources: CISA KEV, NVD CVE API, FIRST EPSS, OSV.dev, Metasploit, Exploit-DB, Nuclei, vendor advisory feeds and the Apple security releases page. iOS decides how often background checks run (usually a few times a day). Keep Background App Refresh on and do not swipe the app away in the app switcher.")
                 }
 
+                SigningSettingsSection()
+
                 BackupSection()
             }
             .scrollContentBackground(.hidden)

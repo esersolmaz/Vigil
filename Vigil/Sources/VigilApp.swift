@@ -30,6 +30,7 @@ struct VigilApp: App {
                     InventoryStore.followInventory(inventory.sources)
                     _ = await Notifier.requestAuthorization()
                     BackgroundRefresh.schedule()
+                    await Notifier.scheduleSigning(enabled: store.settings.notifySigning)
                     await store.refresh(trigger: .launch)
                 }
         }
@@ -41,6 +42,7 @@ struct VigilApp: App {
         }
         .backgroundTask(.appRefresh(BackgroundRefresh.identifier)) {
             BackgroundRefresh.schedule()
+            await Notifier.scheduleSigning(enabled: VulnStore.shared.settings.notifySigning)
             await VulnStore.shared.refresh(trigger: .background)
         }
     }

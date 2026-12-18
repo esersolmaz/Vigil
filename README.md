@@ -43,6 +43,7 @@ or **affects the products you use** — and tells you when your iPhone needs a s
 - **Daily digest** — optional: matches for your products and keywords and non-critical inventory advisories arrive together at a time you pick; KEV, critical entries and Apple updates are still notified right away.
 - **Triage** — mark a vulnerability as *fixed* or *not affecting you*, or snooze it for 7 or 30 days with a reminder. Closed items drop out of the lists and dashboard counts; swipe a row or use the status section on the detail screen.
 - **Patch deadlines** — new vulnerabilities in your products and inventory get a due date: CISA's own date for KEV entries, otherwise a number of days per severity (critical 7, high 30 by default; adjustable, counted from the day Vigil first saw the entry). The dashboard shows what is overdue and what is due within 7 days, reminders arrive the day before and the day after a deadline, and the PDF report lists them. Entries are grouped by product and package, so one update closes all of its CVEs with a tap; you can also pick another date for any entry.
+- **Signature reminder** — installed with a free Apple ID, an app stops opening after 7 days. Settings shows how long Vigil's signature is valid; you are reminded two days and one day before it ends, and the dashboard shows a notice.
 - **Vendor advisories** — follow the security feeds of Microsoft, Cisco, Fortinet, Palo Alto Networks, Google Chrome, Ivanti and Ubuntu. The *Bulletins* tab lists the last 30 days with severity, CVEs and whether any of them are actively exploited or have public exploit code; new advisories are notified per vendor. Feeds are read every two hours with conditional requests; the 3 MB Microsoft feed only on Wi-Fi.
 - **PDF report** — one tap on the dashboard builds an A4 report of the current status, open alerts, inventory findings with fixed versions, high-severity vendor advisories and triage counts, most urgent first. It is created on the device and shared only when you choose to.
 - **Saved searches** — save a feed filter with search text, a minimum CVSS score and a period (e.g. *KEV · “fortinet” · last 7 days*) and open it from the Feed's list menu. A saved search can notify you when a new entry matches it; entries another rule already notified are not repeated. Saved searches are included in backups.
@@ -121,6 +122,7 @@ Vigil/Sources
 ├── Notes.swift             # notes on CVEs and findings: model, store, note section
 ├── Deadlines.swift         # patch deadlines: rules, tracked entries, reminder planning
 ├── DeadlineViews.swift     # deadline card, list, detail and settings sections
+├── Signing.swift           # signature expiry: profile reading, reminders, settings and card
 ├── SavedSearches.swift     # saved feed searches: model, store, editor, notifications
 ├── Backup.swift            # JSON backup: export, restore with merge, open-in restore sheet
 ├── InventoryStore.swift    # inventory persistence, scanning, finding grouping

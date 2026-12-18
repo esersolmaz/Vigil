@@ -157,6 +157,8 @@ struct AlertSettings: Codable, Equatable {
     var deadlineCritical = 7
     var deadlineHigh = 30
     var deadlineMedium = 0
+    /// Reminders before the app's own signature expires.
+    var notifySigning = true
 
     init() {}
 
@@ -186,6 +188,7 @@ struct AlertSettings: Codable, Equatable {
         deadlineCritical = try c.decodeIfPresent(Int.self, forKey: .deadlineCritical) ?? d.deadlineCritical
         deadlineHigh = try c.decodeIfPresent(Int.self, forKey: .deadlineHigh) ?? d.deadlineHigh
         deadlineMedium = try c.decodeIfPresent(Int.self, forKey: .deadlineMedium) ?? d.deadlineMedium
+        notifySigning = try c.decodeIfPresent(Bool.self, forKey: .notifySigning) ?? d.notifySigning
         // 1.0 sürümünden geçiş: ürün eşleştirme metin aramasının yerini alır (liste korunur, kural kapatılır).
         if !c.contains(.products) { notifyKeywords = false }
     }
