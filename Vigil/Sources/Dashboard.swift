@@ -31,6 +31,7 @@ struct DashboardStats {
     let products: [ProductSummary]
     let topEPSS: [Vuln]
     let recentKEV: [Vuln]
+    let deadlines: [DeadlineGroup]
     let level: Level
     let headline: String
     let detail: String
@@ -82,6 +83,9 @@ struct DashboardStats {
             .sorted { ($0.epss ?? 0) > ($1.epss ?? 0) }.prefix(3).map { $0 }
         recentKEV = kevRecent.sorted { ($0.kevDateAdded ?? .distantPast) > ($1.kevDateAdded ?? .distantPast) }.prefix(3).map { $0 }
 
+        deadlines = DeadlineStore.shared.open
+        let overdue = deadlines.filter(\.isOverdue).count
+
         let myKEV = kevRecent.filter { !s.matchedProducts(for: $0).isEmpty && !triage.isClosed($0) }
         let invFindings = triage.open(InventoryStore.shared.findings)
         let invKEV = Set(invFindings.filter(\.advisory.inKEV).flatMap { $0.packages.map(\.package.id) }).count
@@ -102,6 +106,10 @@ struct DashboardStats {
             level = .action
             headline = String(localized: "Exploited vulnerability in your inventory")
             detail = String(localized: "\(invKEV) packages you use have vulnerabilities in the CISA KEV catalog. Update them.")
+        } else if overdue > 0 {
+            level = .attention
+            headline = String(localized: "\(overdue) patch deadlines passed")
+            detail = String(localized: "Update the affected products or mark the entries as fixed.")
         } else if alerts3d > 0 {
             level = .attention
             headline = String(localized: "\(alerts3d) alerts to review")
@@ -122,6 +130,7 @@ struct DashboardView: View {
     @EnvironmentObject var store: VulnStore
     @EnvironmentObject var inventory: InventoryStore
     @EnvironmentObject var triage: TriageStore
+    @ObservedObject private var deadlines = DeadlineStore.shared
     @State private var selectedDay: Date?
     @State private var showReport = false
 
@@ -132,6 +141,7 @@ struct DashboardView: View {
                 VStack(spacing: 16) {
                     HeroCard(stats: stats)
                     StatGrid(stats: stats)
+                    if !stats.deadlines.isEmpty { DeadlineCard(items: stats.deadlines) }
                     TrendCard(stats: stats, selectedDay: $selectedDay)
                     if !stats.products.isEmpty { ProductStrip(products: stats.products) }
                     InventoryCard()
@@ -153,6 +163,7 @@ struct DashboardView: View {
             .background { AuroraBackground() }
             .navigationTitle("Security Dashboard")
             .navigationDestination(for: Vuln.self) { VulnDetailView(vuln: $0) }
+            .navigationDestination(isPresented: $store.openDeadlines) { DeadlineListView() }
             .refreshable { await store.refresh(trigger: .manual) }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

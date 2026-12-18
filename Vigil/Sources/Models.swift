@@ -151,6 +151,12 @@ struct AlertSettings: Codable, Equatable {
     /// Collect non-urgent alerts into one notification a day; KEV, critical and Apple updates stay immediate.
     var digestEnabled = false
     var digestHour = 8
+    /// Patch deadlines: days allowed per severity, counted from the day Vigil first saw the item; 0 = none.
+    var deadlinesEnabled = true
+    var notifyDeadlines = true
+    var deadlineCritical = 7
+    var deadlineHigh = 30
+    var deadlineMedium = 0
 
     init() {}
 
@@ -175,6 +181,11 @@ struct AlertSettings: Codable, Equatable {
         vendorFeeds = try c.decodeIfPresent([String].self, forKey: .vendorFeeds) ?? d.vendorFeeds
         digestEnabled = try c.decodeIfPresent(Bool.self, forKey: .digestEnabled) ?? d.digestEnabled
         digestHour = try c.decodeIfPresent(Int.self, forKey: .digestHour) ?? d.digestHour
+        deadlinesEnabled = try c.decodeIfPresent(Bool.self, forKey: .deadlinesEnabled) ?? d.deadlinesEnabled
+        notifyDeadlines = try c.decodeIfPresent(Bool.self, forKey: .notifyDeadlines) ?? d.notifyDeadlines
+        deadlineCritical = try c.decodeIfPresent(Int.self, forKey: .deadlineCritical) ?? d.deadlineCritical
+        deadlineHigh = try c.decodeIfPresent(Int.self, forKey: .deadlineHigh) ?? d.deadlineHigh
+        deadlineMedium = try c.decodeIfPresent(Int.self, forKey: .deadlineMedium) ?? d.deadlineMedium
         // 1.0 sürümünden geçiş: ürün eşleştirme metin aramasının yerini alır (liste korunur, kural kapatılır).
         if !c.contains(.products) { notifyKeywords = false }
     }

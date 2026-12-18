@@ -123,6 +123,15 @@ final class TriageStore: ObservableObject {
         }
     }
 
+    /// Closes several items at once.
+    func set(_ keys: Set<String>, _ state: TriageState) {
+        for key in keys {
+            book.set(key, state)
+            cancelReminder(key)
+        }
+        save()
+    }
+
     /// Restored decisions; reminders for snoozes are not scheduled again.
     func merge(_ other: TriageBook) {
         book.merge(other)

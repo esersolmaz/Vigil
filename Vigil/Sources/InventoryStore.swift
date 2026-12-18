@@ -244,6 +244,7 @@ final class InventoryStore: ObservableObject {
         advisories = advisories.filter { ids.contains($0.key) }
         saveCache()
         rebuildFindings()
+        DeadlineStore.shared.syncInventory(complete: true)
         WidgetBridge.update()
     }
 
@@ -315,6 +316,9 @@ final class InventoryStore: ObservableObject {
         lastError = errors.isEmpty ? nil : errors.joined(separator: "\n")
         saveCache()
         rebuildFindings()
+        // Not in rebuildFindings(): right after an import, findings are missing until the scan ends,
+        // and dropping their records would restart the deadlines.
+        DeadlineStore.shared.syncInventory(complete: failures == 0)
         WidgetBridge.update()
 
         let fresh = findings.filter { f in !f.allIDs.contains { seen.contains($0) } }

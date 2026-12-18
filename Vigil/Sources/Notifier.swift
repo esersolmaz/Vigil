@@ -84,6 +84,36 @@ enum Notifier {
         }
     }
 
+    /// Replaces the planned patch deadline notifications.
+    static func scheduleDeadlines(_ notices: [DeadlineBook.Notice]) async {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: (0..<DeadlineBook.noticeDays).map { "deadline-\($0)" })
+        func ids(_ list: [String]) -> String {
+            list.prefix(3).joined(separator: ", ") + (list.count > 3 ? " +\(list.count - 3)" : "")
+        }
+        for (i, n) in notices.enumerated() {
+            let content = UNMutableNotificationContent()
+            content.title = if !n.passed.isEmpty {
+                String(localized: "\(n.passed.count) patch deadlines passed")
+            } else if !n.dueToday.isEmpty {
+                String(localized: "\(n.dueToday.count) patches due today")
+            } else {
+                String(localized: "\(n.dueTomorrow.count) patches due tomorrow")
+            }
+            var lines: [String] = []
+            if !n.passed.isEmpty { lines.append(String(localized: "Overdue: \(ids(n.passed))")) }
+            if !n.dueToday.isEmpty { lines.append(String(localized: "Due today: \(ids(n.dueToday))")) }
+            if !n.dueTomorrow.isEmpty { lines.append(String(localized: "Due tomorrow: \(ids(n.dueTomorrow))")) }
+            content.body = lines.joined(separator: "\n")
+            content.sound = .default
+            content.threadIdentifier = "deadlines"
+            content.userInfo = ["tab": "deadlines"]
+            let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: n.date)
+            try? await center.add(UNNotificationRequest(identifier: "deadline-\(i)", content: content,
+                                                        trigger: UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)))
+        }
+    }
+
     private static func vulnContent(_ a: PendingAlert, settings: AlertSettings) -> UNMutableNotificationContent {
         let v = a.vuln
         let content = UNMutableNotificationContent()
@@ -304,6 +334,11 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
             }
         } else if info["tab"] as? String == "inventory" {
             await MainActor.run { VulnStore.shared.selectedTab = .inventory }
+        } else if info["tab"] as? String == "deadlines" {
+            await MainActor.run {
+                VulnStore.shared.selectedTab = .dashboard
+                VulnStore.shared.openDeadlines = true
+            }
         } else if info["tab"] as? String == "vendors" {
             await MainActor.run {
                 UserDefaults.standard.set(AdvisoryScope.vendors.rawValue, forKey: AdvisoryScope.key)

@@ -19,7 +19,7 @@ struct RootView: View {
         .tint(Theme.accent)
         .fontDesign(.rounded)
         .sheet(item: Binding(
-            get: { store.openCVE.flatMap { id in store.items.first { $0.id == id } } },
+            get: { store.openCVE.flatMap { store.vulnByID[$0] ?? DeadlineStore.shared.vuln($0) } },
             set: { if $0 == nil { store.openCVE = nil } }
         )) { v in
             NavigationStack { VulnDetailView(vuln: v) }
@@ -337,6 +337,7 @@ struct VulnRow: View {
         ExploitBadge(ids: [vuln.id], compact: compact)
         TriageBadge(key: TriageBook.key(vuln))
         NoteBadge(key: TriageBook.key(vuln))
+        DeadlineBadge(key: TriageBook.key(vuln))
     }
 }
 
@@ -410,6 +411,7 @@ struct VulnDetailView: View {
             }
             ExploitSection(ids: [vuln.id])
             TriageSection(key: TriageBook.key(vuln), reminder: .vuln(vuln))
+            DeadlineSection(record: DeadlineRecord(vuln: vuln, start: Date()))
             NoteSection(key: TriageBook.key(vuln))
             // Watched products first, so the 12 shown include them.
             let watchedFirst = vuln.allProducts.enumerated().sorted { a, b in
@@ -596,6 +598,8 @@ struct SettingsView: View {
                 } header: { Text("General rules") } footer: {
                     Text("EPSS is the probability that a vulnerability will be exploited in the next 30 days (FIRST). New CVEs usually get an EPSS score the next day and are notified once they pass the threshold. Only entries from the last 3 days are notified, each one only once.")
                 }
+
+                DeadlineSettingsSection()
 
                 SavedSearchesSection()
 

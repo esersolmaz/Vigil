@@ -243,6 +243,64 @@
         }
       }
     },
+    "%lld days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gün"
+          }
+        }
+      }
+    },
+    "%lld days for this severity, counted from the day Vigil first saw it.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu önem derecesi için %lld gün; süre Vigil'in kaydı ilk gördüğü günden başlar."
+          }
+        }
+      }
+    },
+    "%lld days left": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gün kaldı"
+          }
+        }
+      }
+    },
+    "%lld days overdue": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day overdue"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days overdue"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gün gecikti"
+          }
+        }
+      }
+    },
     "%lld entries": {
       "localizations": {
         "tr": {
@@ -379,6 +437,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullandığın %lld paketin CISA KEV kataloğunda yer alan zafiyeti var. Bu paketleri güncelle."
+          }
+        }
+      }
+    },
+    "%lld patch deadlines passed": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld patch deadline passed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld patch deadlines passed"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld yamanın son tarihi geçti"
+          }
+        }
+      }
+    },
+    "%lld patches due today": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld patch due today"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld patches due today"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld yamanın son tarihi bugün"
+          }
+        }
+      }
+    },
+    "%lld patches due tomorrow": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld patch due tomorrow"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld patches due tomorrow"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld yamanın son tarihi yarın"
           }
         }
       }
@@ -949,6 +1091,16 @@
         }
       }
     },
+    "CISA's due date for this actively exploited vulnerability.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktif olarak istismar edilen bu zafiyet için CISA'nın belirlediği son tarih."
+          }
+        }
+      }
+    },
     "CVE": {
       "shouldTranslate": false
     },
@@ -1034,6 +1186,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "Change date": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarihi değiştir"
           }
         }
       }
@@ -1248,6 +1410,16 @@
         }
       }
     },
+    "Critical (CVSS 9+)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kritik (CVSS 9+)"
+          }
+        }
+      }
+    },
     "Critical CVSS": {
       "localizations": {
         "tr": {
@@ -1308,12 +1480,32 @@
         }
       }
     },
+    "Deadline reminders": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son tarih hatırlatmaları"
+          }
+        }
+      }
+    },
     "Denied": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Reddedildi"
+          }
+        }
+      }
+    },
+    "Details appear after the next inventory check.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar bir sonraki envanter kontrolünden sonra görünür."
           }
         }
       }
@@ -1374,6 +1566,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son tarih (ABD federal)"
+          }
+        }
+      }
+    },
+    "Due today": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son gün bugün"
+          }
+        }
+      }
+    },
+    "Due today: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son gün bugün: %@"
+          }
+        }
+      }
+    },
+    "Due tomorrow": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son gün yarın"
+          }
+        }
+      }
+    },
+    "Due tomorrow: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son gün yarın: %@"
           }
         }
       }
@@ -1447,6 +1679,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ tarihinde düzenlendi. Notlar bu iPhone'da kalır ve yedeklere eklenir."
+          }
+        }
+      }
+    },
+    "Entries": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlar"
           }
         }
       }
@@ -1744,6 +1986,16 @@
         }
       }
     },
+    "High (CVSS 7–8.9)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek (CVSS 7–8,9)"
+          }
+        }
+      }
+    },
     "Highest CVSS %@": {
       "localizations": {
         "tr": {
@@ -1770,6 +2022,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Düzelttim"
+          }
+        }
+      }
+    },
+    "I updated it: mark all as fixed": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncelledim: tümünü düzeltildi say"
           }
         }
       }
@@ -2044,6 +2306,16 @@
         }
       }
     },
+    "Later": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha sonra"
+          }
+        }
+      }
+    },
     "Latest KEV additions": {
       "localizations": {
         "tr": {
@@ -2160,6 +2432,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Orta"
+          }
+        }
+      }
+    },
+    "Medium (CVSS 4–6.9)": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orta (CVSS 4–6,9)"
           }
         }
       }
@@ -2364,6 +2646,36 @@
         }
       }
     },
+    "New vulnerabilities in your products and inventory get a deadline, counted from the day Vigil first saw them. Actively exploited (KEV) entries use CISA's due date. Reminders arrive at 9:00 on the day before a deadline and the day after it passes.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürünlerindeki ve envanterindeki yeni zafiyetlere, Vigil'in onları ilk gördüğü günden başlayan bir son tarih verilir. Aktif istismar edilen (KEV) kayıtlarda CISA'nın son tarihi kullanılır. Hatırlatmalar son tarihten bir gün önce ve geçtikten bir gün sonra saat 9.00'da gelir."
+          }
+        }
+      }
+    },
+    "New vulnerabilities in your products and inventory get a patch deadline based on severity.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ürünlerindeki ve envanterindeki yeni zafiyetlere önem derecesine göre yama son tarihi verilir."
+          }
+        }
+      }
+    },
+    "Next 7 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 gün içinde"
+          }
+        }
+      }
+    },
     "No CVEs": {
       "localizations": {
         "tr": {
@@ -2440,6 +2752,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz veri yok"
+          }
+        }
+      }
+    },
+    "No deadline": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son tarih yok"
+          }
+        }
+      }
+    },
+    "No details yet": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz ayrıntı yok"
           }
         }
       }
@@ -2534,6 +2866,16 @@
         }
       }
     },
+    "No open deadlines": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık son tarih yok"
+          }
+        }
+      }
+    },
     "No packages with exact versions were found in this file.": {
       "localizations": {
         "tr": {
@@ -2580,6 +2922,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yok"
+          }
+        }
+      }
+    },
+    "None of them affect me": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbiri beni etkilemiyor"
           }
         }
       }
@@ -2944,6 +3296,26 @@
         }
       }
     },
+    "Overdue": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecikmiş"
+          }
+        }
+      }
+    },
+    "Overdue: %@": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gecikti: %@"
+          }
+        }
+      }
+    },
     "Package": {
       "localizations": {
         "tr": {
@@ -2990,6 +3362,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Token’ını yapıştır"
+          }
+        }
+      }
+    },
+    "Patch deadline": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yama son tarihi"
+          }
+        }
+      }
+    },
+    "Patch deadlines": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yama son tarihleri"
           }
         }
       }
@@ -3330,6 +3722,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ kaldırılsın mı?"
+          }
+        }
+      }
+    },
+    "Remove deadline": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son tarihi kaldır"
           }
         }
       }
@@ -3700,6 +4102,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test bildirimi gönder"
+          }
+        }
+      }
+    },
+    "Set a patch deadline": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yama son tarihi belirle"
           }
         }
       }
@@ -4204,6 +4616,16 @@
         }
       }
     },
+    "Track patch deadlines": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yama son tarihlerini takip et"
+          }
+        }
+      }
+    },
     "Triage": {
       "localizations": {
         "tr": {
@@ -4284,12 +4706,32 @@
         }
       }
     },
+    "Update the affected products or mark the entries as fixed.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkilenen ürünleri güncelle veya kayıtları düzeltildi olarak işaretle."
+          }
+        }
+      }
+    },
     "Updates": {
       "localizations": {
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Güncelleme"
+          }
+        }
+      }
+    },
+    "Use the default date": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsayılan tarihi kullan"
           }
         }
       }
@@ -4493,6 +4935,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kimler etkileniyor"
+          }
+        }
+      }
+    },
+    "You picked this date.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu tarihi sen seçtin."
           }
         }
       }
@@ -4706,6 +5158,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ hariç"
+          }
+        }
+      }
+    },
+    "overdue or due within 7 days": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gecikmiş veya 7 gün içinde dolacak"
           }
         }
       }

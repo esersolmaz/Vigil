@@ -25,10 +25,20 @@ final class VulnStore: ObservableObject {
     @Published private(set) var lastRefresh: Date?
     @Published private(set) var lastError: String?
     @Published var openCVE: String?
+    /// Pushes the patch deadline list on the dashboard.
+    @Published var openDeadlines = false
     @Published var selectedTab: AppTab = .dashboard
     @Published var feedFilter: FeedFilter = .alerts
     @Published var settings: AlertSettings {
-        didSet { if settings != oldValue { save(settings, key: Keys.settings) } }
+        didSet {
+            guard settings != oldValue else { return }
+            save(settings, key: Keys.settings)
+            let (a, b) = (settings, oldValue)
+            if (a.deadlineCritical, a.deadlineHigh, a.deadlineMedium) != (b.deadlineCritical, b.deadlineHigh, b.deadlineMedium)
+                || a.deadlinesEnabled != b.deadlinesEnabled || a.notifyDeadlines != b.notifyDeadlines || a.products != b.products {
+                DeadlineStore.shared.settingsChanged()
+            }
+        }
     }
 
     let installedIOS = UIDevice.current.systemVersion
@@ -85,7 +95,7 @@ final class VulnStore: ObservableObject {
         }
         let previousKEV = items.filter(\.inKEV)
 
-        async let exploitTask: Void = ExploitIndex.shared.refresh(force: trigger == .manual)
+        async let exploitTask: Void = ExploitIndex.shared.refresh(force: trigger == .manual, waitingAtMost: .seconds(15))
         async let vendorTask = VendorStore.shared.refresh(feeds: settings.enabledVendors, force: trigger == .manual)
         async let kevTask = feed.fetchKEV()
         async let appleTask = feed.fetchAppleUpdates()
@@ -159,7 +169,10 @@ final class VulnStore: ObservableObject {
 
         let alerts = await processAlerts()
         await notifyVendors(freshVendor)
+        DeadlineStore.shared.syncVulns()
         await InventoryStore.shared.scan(force: trigger == .manual, notify: true)
+        // The scan skips itself if the last one is recent; the known findings still need their deadlines.
+        DeadlineStore.shared.syncInventory(complete: false)
         WidgetBridge.update()
         await Digest.sync(enabled: settings.digestEnabled, hour: settings.digestHour)
         return alerts

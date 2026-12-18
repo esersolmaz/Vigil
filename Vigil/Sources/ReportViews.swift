@@ -24,6 +24,13 @@ enum ReportBlocks {
             for p in d.products { add(ProductLine(row: p)) }
         }
 
+        if d.options.deadlines && !d.deadlines.isEmpty {
+            add(SectionTitle(title: String(localized: "Patch deadlines"),
+                             note: String(localized: "overdue or due within 7 days")), keep: true)
+            if d.deadlines.count < d.deadlinesTotal { add(EmptyLine(text: shownNote(d.deadlines.count, d.deadlinesTotal)), keep: true) }
+            for r in d.deadlines { add(DeadlineLine(row: r)) }
+        }
+
         if d.options.alerts {
             add(SectionTitle(title: String(localized: "Open alerts"),
                              note: shownNote(d.alerts.count, d.alertsTotal)), keep: true)
@@ -262,6 +269,22 @@ private struct FindingLine: View {
     }
 }
 
+private struct DeadlineLine: View {
+    let row: ReportData.DeadlineRow
+    var body: some View {
+        Line(score: row.score) {
+            HStack(spacing: 4) {
+                Text(row.id).font(.system(size: 9.5, weight: .semibold))
+                if row.kev { Flag(text: "KEV", color: Theme.critical) }
+                Spacer(minLength: 0)
+                Text(row.due.formatted(date: .abbreviated, time: .omitted)).font(.system(size: 8)).foregroundStyle(muted)
+                Flag(text: row.label, color: row.overdue ? Theme.critical : Theme.warning)
+            }
+            Text(row.title).font(.system(size: 9)).lineLimit(2)
+        }
+    }
+}
+
 private struct VendorLine: View {
     let row: ReportData.VendorRow
     var body: some View {
@@ -344,6 +367,7 @@ struct ReportSheet: View {
                 } else {
                     Form {
                         Section {
+                            Toggle("Patch deadlines", isOn: $options.deadlines)
                             Toggle("Open alerts", isOn: $options.alerts)
                             Toggle("Inventory", isOn: $options.inventory)
                             Toggle("Vendor advisories", isOn: $options.vendors)

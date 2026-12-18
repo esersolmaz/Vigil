@@ -212,6 +212,7 @@ struct FindingRow: View {
                         ExploitBadge(ids: finding.allIDs + a.aliases)
                         TriageBadge(key: TriageBook.key(finding))
                         NoteBadge(key: TriageBook.key(finding))
+                        DeadlineBadge(key: TriageBook.key(finding))
                         Spacer(minLength: 0)
                         if let e = a.epss { EPSSBadge(epss: e) }
                     } compact: {
@@ -219,6 +220,7 @@ struct FindingRow: View {
                         ExploitBadge(ids: finding.allIDs + a.aliases, compact: true)
                         TriageBadge(key: TriageBook.key(finding))
                         NoteBadge(key: TriageBook.key(finding))
+                        DeadlineBadge(key: TriageBook.key(finding))
                         Spacer(minLength: 0)
                         if let e = a.epss { EPSSBadge(epss: e) }
                     } minimal: {
@@ -226,6 +228,7 @@ struct FindingRow: View {
                         ExploitBadge(ids: finding.allIDs + a.aliases, compact: true)
                         TriageBadge(key: TriageBook.key(finding))
                         NoteBadge(key: TriageBook.key(finding))
+                        DeadlineBadge(key: TriageBook.key(finding))
                         Spacer(minLength: 0)
                         if let e = a.epss { EPSSBadge(epss: e, short: true) }
                     }
@@ -286,6 +289,9 @@ struct FindingDetailView: View {
             }
             ExploitSection(ids: finding.allIDs + a.aliases)
             TriageSection(key: TriageBook.key(finding), reminder: .finding(finding))
+            DeadlineSection(record: DeadlineRecord(finding: finding,
+                                                   cisaDue: a.cveID.flatMap { VulnStore.shared.vulnByID[$0]?.kevDueDate },
+                                                   start: Date()))
             NoteSection(key: TriageBook.key(finding))
             Section("Affected packages") {
                 ForEach(finding.packages) { p in

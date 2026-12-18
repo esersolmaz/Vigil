@@ -18,6 +18,7 @@ struct VigilBackup: Codable, Equatable {
     var notes: NoteBook
     var inventory: [InventorySource]?
     var savedSearches: [SavedSearch]?
+    var deadlines: DeadlineBook?
 
     private struct Header: Decodable { let format: String?; let version: Int? }
 
@@ -84,7 +85,8 @@ enum BackupManager {
                     triage: TriageStore.shared.book,
                     notes: NoteStore.shared.book,
                     inventory: includeInventory ? InventoryStore.shared.sources : nil,
-                    savedSearches: SavedSearchStore.shared.searches)
+                    savedSearches: SavedSearchStore.shared.searches,
+                    deadlines: DeadlineStore.shared.book)
     }
 
     struct RestoreOptions {
@@ -103,6 +105,7 @@ enum BackupManager {
         if options.decisions {
             TriageStore.shared.merge(b.triage)
             NoteStore.shared.merge(b.notes)
+            if let d = b.deadlines { DeadlineStore.shared.merge(d) }
         }
         if options.inventory, let sources = b.inventory, !sources.isEmpty {
             InventoryStore.shared.restore(sources)

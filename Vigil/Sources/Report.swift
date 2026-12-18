@@ -6,6 +6,7 @@ import UIKit
 /// Everything a report shows, copied out of the stores so it can be built, tested and rendered on its own.
 struct ReportData: Equatable {
     struct Options: Equatable {
+        var deadlines = true
         var alerts = true
         var inventory = true
         var vendors = true
@@ -52,6 +53,16 @@ struct ReportData: Equatable {
         var exploit: Int
     }
 
+    struct DeadlineRow: Equatable {
+        var id: String
+        var title: String
+        var score: Double?
+        var kev: Bool
+        var due: Date
+        var label: String
+        var overdue: Bool
+    }
+
     struct ProductRow: Equatable { var label: String; var count: Int; var maxScore: Double?; var kev: Int }
 
     var generated: Date
@@ -72,6 +83,9 @@ struct ReportData: Equatable {
     var findingsTotal: Int
     var vendorRows: [VendorRow]
     var triageCounts: [String: Int]   // state title → count
+    /// Overdue or due within 7 days.
+    var deadlines: [DeadlineRow] = []
+    var deadlinesTotal = 0
 }
 
 // MARK: Building
@@ -81,6 +95,7 @@ enum ReportBuilder {
     static let alertLimit = 40
     static let findingLimit = 60
     static let vendorLimit = 20
+    static let deadlineLimit = 40
 
     static func build(options: ReportData.Options, now: Date = Date()) -> ReportData {
         let store = VulnStore.shared
@@ -139,6 +154,15 @@ enum ReportBuilder {
                                      cves: a.cves.count, kev: i.kevCount, exploit: i.exploitCount)
             }
 
+        let deadlines = stats.deadlines.filter { $0.isOverdue || $0.isSoon }
+        let deadlineRows = deadlines.prefix(deadlineLimit).map { d in
+            ReportData.DeadlineRow(
+                id: d.name,
+                title: d.items.prefix(4).map(\.record.displayID).joined(separator: ", ")
+                    + (d.items.count > 4 ? " +\(d.items.count - 4)" : ""),
+                score: d.maxScore, kev: d.hasKEV, due: d.first.day, label: d.first.label, overdue: d.isOverdue)
+        }
+
         var triageCounts: [String: Int] = [:]
         for key in triage.book.entries.keys {
             if let e = triage.entry(key) { triageCounts[e.state.title, default: 0] += 1 }
@@ -167,7 +191,9 @@ enum ReportBuilder {
             findings: Array(findings.prefix(findingLimit)),
             findingsTotal: findings.count,
             vendorRows: Array(vendorRows),
-            triageCounts: triageCounts)
+            triageCounts: triageCounts,
+            deadlines: deadlineRows,
+            deadlinesTotal: deadlines.count)
     }
 
     /// KEV first, then public exploit, then CVSS, then EPSS.
