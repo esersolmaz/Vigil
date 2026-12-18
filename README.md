@@ -84,7 +84,7 @@ open Vigil.xcodeproj
 Select your iPhone and press **Run**. On first launch, trust your developer profile in
 *Settings › General › VPN & Device Management*.
 
-> With a free Apple ID, apps signed by Xcode expire after 7 days — just run it again from Xcode.
+> With a free Apple ID, apps signed by Xcode expire after 7 days. Connect your iPhone and run `scripts/install-on-iphone.command` (or double-click it in Finder) to renew the signature for another 7 days and reinstall; app data is kept.
 
 ## How alerts work
 
